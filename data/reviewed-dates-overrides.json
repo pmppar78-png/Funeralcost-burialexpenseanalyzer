@@ -20,6 +20,10 @@
   "burial-costs-georgia.html": {
    "date": "2026-10-30",
    "why": "9085ef7 replaced the unsourced 30-50% church/family cemetery plot claim (under the 20-word rule)"
+  },
+  "average-funeral-cost-2026.html": {
+   "date": "2026-11-29",
+   "why": "Title, H1 and answer box updated for the 'average cost of funeral' query, with an NFDA 2023 median qualifier so $8,300/$6,280 are not read as the 2026 50-state average of $7,736"
   }
  }
 }
