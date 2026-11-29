@@ -263,6 +263,46 @@ if (auditQuoteBtn) {
 }
 
 /* ----------------------------------------------------------
+   Prefill from a homepage starter link (chat.html?q=<key>).
+   Only fixed, known prompts are used; nothing from the URL is
+   inserted as text, and nothing is sent until the visitor
+   presses Send.
+   ---------------------------------------------------------- */
+
+var PREFILL_PROMPTS = {
+  "first-call": "What questions should I ask on my first call to a funeral home? Please give me a short list I can read from during the call.",
+  "assistance": "What funeral payment assistance is available in my state? My state is: "
+};
+
+function applyPrefillFromUrl() {
+  if (!userInput || isSending) return;
+  var key = "";
+  try {
+    key = (new URLSearchParams(window.location.search).get("q") || "")
+      .toLowerCase().replace(/[^a-z-]/g, "").slice(0, 24);
+  } catch (err) {
+    return;
+  }
+  if (!key) return;
+  if (key === "quote") {
+    handleAuditQuote();
+    return;
+  }
+  if (!Object.prototype.hasOwnProperty.call(PREFILL_PROMPTS, key)) return;
+  var text = PREFILL_PROMPTS[key];
+  userInput.value = text;
+  resizeInput();
+  updateCharCount();
+  userInput.focus();
+  try {
+    userInput.setSelectionRange(text.length, text.length);
+  } catch (err) {}
+  if (userInput.scrollIntoView) {
+    userInput.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+/* ----------------------------------------------------------
    Welcome message on page load
    ---------------------------------------------------------- */
 
@@ -335,3 +375,5 @@ if (chatForm && userInput) {
 if (chatWindow) {
   showWelcomeMessage();
 }
+
+applyPrefillFromUrl();

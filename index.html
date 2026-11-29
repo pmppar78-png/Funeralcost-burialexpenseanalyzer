@@ -2176,6 +2176,20 @@ img {
 .gpl-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--space-md,1rem)}
 .gpl-actions .btn-secondary{white-space:normal}
 .gpl-print-head,.gpl-print-note{display:none}
+.gpl-rights{margin:0 0 var(--space-md,1rem);padding:var(--space-md,1rem) var(--space-lg,1.5rem);border-left:4px solid var(--gold-400,#d4af6a);background:var(--warm-50,#faf7f3);border-radius:var(--radius-md,.75rem)}
+.gpl-rights h4{font-family:var(--font-heading);font-size:.95rem;color:var(--brown-800,#432818);margin:0 0 .4rem}
+.gpl-rights ul{margin:0;padding-left:1.1rem}
+.gpl-rights li{font-size:.85rem;line-height:1.55;margin:0 0 .3rem}
+.gpl-panel p.gpl-rights-src{font-size:.75rem;color:var(--warm-600,#7a6652);margin:.4rem 0 0}
+.ai-guide-card{margin-top:var(--space-xl,2rem);padding:var(--space-lg,1.5rem) var(--space-xl,2rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:linear-gradient(155deg,var(--gold-50,#fbf6ed) 0%,var(--warm-50,#faf7f3) 100%)}
+.ai-guide-title{font-family:var(--font-heading);font-size:1.05rem;color:var(--brown-800,#432818);margin:0 0 .35rem}
+.ai-guide-desc{font-size:.875rem;line-height:1.6;color:var(--warm-700,#5e4d3d);margin:0 0 .75rem}
+.ai-guide-prompts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.ai-guide-prompts li{margin:0;flex:1 1 14rem}
+.ai-guide-prompt{display:flex;align-items:center;min-height:44px;height:100%;box-sizing:border-box;padding:.6rem .9rem;border:1px solid var(--gold-300,#e0c48d);border-radius:var(--radius-md,.75rem);background:var(--bg-card,#fffefb);color:var(--brown-800,#432818);font-size:.875rem;font-weight:600;line-height:1.4;text-decoration:none}
+.ai-guide-prompt:hover,.ai-guide-prompt:focus{border-color:var(--gold-400,#d4af6a);background:#fff;text-decoration:underline}
+.ai-guide-prompt:focus-visible{outline:2px solid var(--gold-400,#d4af6a);outline-offset:2px}
+@media (max-width:640px){.ai-guide-card,.gpl-rights{padding:var(--space-md,1rem)}}
 .estimator-field--zip{grid-column:1 / -1}
 .est-zip-input{width:100%;max-width:14rem;padding:.6rem .75rem;border-radius:var(--radius-sm,.5rem);border:1px solid var(--warm-200,#e4d9cc);font-size:16px;font-family:var(--font-body);color:var(--text-heading,#432818);background:var(--bg-card,#fffefb)}
 .est-zip-input:focus{outline:none;border-color:var(--gold-400,#d4af6a);box-shadow:0 0 0 3px rgba(196,154,82,.12)}
@@ -2191,7 +2205,8 @@ img {
 .est-state-list li.is-match{font-weight:700;color:var(--brown-900,#3b2314)}
 .est-state-baseline p{margin:.3rem 0 0}
 @media (max-width:768px){.est-state-baseline{padding:var(--space-md,1rem) var(--space-lg,1.5rem)}}
-@media (max-width:768px){.gpl-panel{scroll-margin-top:68px}}
+#calculator{scroll-margin-top:80px}
+@media (max-width:768px){.gpl-panel,#calculator{scroll-margin-top:68px}}
 @media (max-width:640px){
   .gpl-panel{padding:var(--space-md,1rem)}
   .gpl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -2237,6 +2252,7 @@ img {
   html.fca-print-calc .gpl-compare{margin:0!important}
   html.fca-print-calc .gpl-toggle,html.fca-print-calc .gpl-actions,html.fca-print-calc .gpl-basis,html.fca-print-calc .gpl-intro{display:none!important}
   html.fca-print-calc .gpl-panel{border:0;padding:0;margin:0}
+  html.fca-print-calc .gpl-rights{display:none!important}
   html.fca-print-calc .gpl-print-head{display:block;font-size:8pt;margin:0 0 3pt}
   html.fca-print-calc .gpl-note{display:none!important}
   html.fca-print-calc .gpl-print-note{display:block;font-size:7pt;margin-top:3pt;color:#444}
@@ -2723,6 +2739,16 @@ img {
           <div class="gpl-print-head" id="gplPrintHead"></div>
           <h3 id="gplHeading">Itemized price list: compare a funeral home quote</h3>
           <p class="gpl-intro">Each line starts at our estimate for the region, service type, casket and extras chosen above. If you have a funeral home&#39;s General Price List, type its prices over ours and each line will show how it compares. Everything is worked out in your browser. Nothing you type is saved, stored in cookies or sent anywhere.</p>
+          <aside class="gpl-rights" aria-labelledby="gplRightsHeading">
+            <h4 id="gplRightsHeading">Know Your Federal Rights (FTC Funeral Rule)</h4>
+            <ul>
+              <li><strong>An itemized price list.</strong> If you ask by phone, the home has to quote its prices, and when you discuss arrangements in person it has to hand you a written, itemized General Price List to keep.</li>
+              <li><strong>A casket or urn from anywhere.</strong> The home must accept one you bought elsewhere and may not add a handling fee for it (16 CFR 453.4(b)).</li>
+              <li><strong>Embalming is usually optional.</strong> No state law requires routine embalming for every death. Some states require embalming or refrigeration only in certain cases, such as when burial or cremation is delayed, and a home&#39;s viewing policy is not a legal requirement.</li>
+              <li><strong>Only what you choose.</strong> You can pick individual goods and services instead of a package. The basic services fee is the one charge you generally cannot decline.</li>
+            </ul>
+            <p class="gpl-rights-src">Source: the FTC&#39;s consumer guide to <a href="https://consumer.ftc.gov/articles/ftc-funeral-rule" target="_blank" rel="noopener">the FTC Funeral Rule</a> and the rule itself, <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener">16 CFR Part 453</a>. Our <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule guide</a> covers the details.</p>
+          </aside>
           <fieldset class="gpl-basis">
             <legend>Compare against:</legend>
             <label><input type="radio" name="gplBasis" value="regional" checked /> Our regional estimate</label>
@@ -2747,6 +2773,16 @@ img {
           </div>
         </div>
       </div>
+
+      <aside class="ai-guide-card" id="aiGuideCard" aria-labelledby="aiGuideHeading">
+        <h3 id="aiGuideHeading" class="ai-guide-title">Ask the free AI guide</h3>
+        <p class="ai-guide-desc">Tap a question to open the guide with it already typed in. Nothing is sent until you press Send, so you can edit it first. Its answers are general information, not professional advice.</p>
+        <ul class="ai-guide-prompts">
+          <li><a class="ai-guide-prompt" href="chat.html?q=quote">Check a funeral home quote for unnecessary fees</a></li>
+          <li><a class="ai-guide-prompt" href="chat.html?q=first-call">Questions to ask on my first call to a funeral home</a></li>
+          <li><a class="ai-guide-prompt" href="chat.html?q=assistance">Find funeral payment assistance in my state</a></li>
+        </ul>
+      </aside>
 
       <div class="section-divider-inner" aria-hidden="true"></div>
 
