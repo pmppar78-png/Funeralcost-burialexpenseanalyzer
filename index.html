@@ -2176,6 +2176,21 @@ img {
 .gpl-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--space-md,1rem)}
 .gpl-actions .btn-secondary{white-space:normal}
 .gpl-print-head,.gpl-print-note{display:none}
+.estimator-field--zip{grid-column:1 / -1}
+.est-zip-input{width:100%;max-width:14rem;padding:.6rem .75rem;border-radius:var(--radius-sm,.5rem);border:1px solid var(--warm-200,#e4d9cc);font-size:16px;font-family:var(--font-body);color:var(--text-heading,#432818);background:var(--bg-card,#fffefb)}
+.est-zip-input:focus{outline:none;border-color:var(--gold-400,#d4af6a);box-shadow:0 0 0 3px rgba(196,154,82,.12)}
+.est-zip-input[aria-invalid="true"]{border-color:#c0705f}
+.est-zip-status{font-size:.8125rem;line-height:1.5;margin-top:.35rem;color:var(--warm-700,#5e4d3d)}
+.est-zip-status:empty{display:none}
+.est-zip-status .est-zip-err{color:#8f2a1c}
+.est-state-baseline{padding:var(--space-md,1rem) var(--space-xl,2rem);background:var(--warm-50,#faf7f3);border-bottom:1px solid var(--gold-200,#eddcb5);font-size:.8125rem;line-height:1.55;color:var(--warm-700,#5e4d3d)}
+.est-state-baseline[hidden]{display:none}
+.est-state-baseline h4{font-size:.875rem;font-weight:600;color:var(--brown-700,#5c3a1e);margin:0 0 .35rem}
+.est-state-list{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:.25rem 0;padding:0;list-style:none}
+.est-state-list li{white-space:nowrap}
+.est-state-list li.is-match{font-weight:700;color:var(--brown-900,#3b2314)}
+.est-state-baseline p{margin:.3rem 0 0}
+@media (max-width:768px){.est-state-baseline{padding:var(--space-md,1rem) var(--space-lg,1.5rem)}}
 @media (max-width:640px){
   .gpl-panel{padding:var(--space-md,1rem)}
   .gpl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -2206,6 +2221,10 @@ img {
   html.fca-print-calc #estResult{margin:0 0 6pt!important;border:1px solid #bbb;border-radius:4pt}
   html.fca-print-calc .estimator-summary,html.fca-print-calc .estimator-breakdown,html.fca-print-calc .estimator-actions{padding:4pt 8pt!important}
   html.fca-print-calc .estimator-save-block{display:none!important}
+  html.fca-print-calc .est-state-baseline{padding:3pt 8pt!important;font-size:7.5pt!important;line-height:1.3}
+  html.fca-print-calc .est-state-baseline h4{font-size:8pt;margin:0 0 1pt}
+  html.fca-print-calc .est-state-baseline p{margin:1pt 0 0}
+  html.fca-print-calc .est-state-list{margin:0}
   html.fca-print-calc.fca-print-gpl .estimator-actions{display:none!important}
   html.fca-print-calc.fca-print-gpl #estSummaryNote{display:none!important}
   html.fca-print-calc .estimator-line-items{columns:2;column-gap:16pt}
@@ -2612,6 +2631,12 @@ img {
       </p>
 
       <div class="estimator-controls">
+        <div class="estimator-field estimator-field--zip">
+          <label for="estZip">ZIP code (optional)</label>
+          <span class="field-hint" id="estZipHint">Sets your region and shows our 2026 estimate for your state. It is not a local funeral-home price.</span>
+          <input id="estZip" class="est-zip-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit U.S. ZIP" aria-describedby="estZipHint estZipStatus" />
+          <div class="est-zip-status" id="estZipStatus" aria-live="polite"></div>
+        </div>
         <div class="estimator-field">
           <label for="estRegion">Your region</label>
           <span class="field-hint">Select the area closest to you</span>
@@ -2674,6 +2699,7 @@ img {
           </div>
           <p class="small muted" id="estSummaryNote">Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.</p>
           </div>
+        <div class="est-state-baseline" id="estStateBaseline" hidden></div>
         <div class="estimator-breakdown">
           <h4>Line-item breakdown</h4>
           <div class="estimator-line-items" id="estLineItems"></div>
@@ -2728,7 +2754,7 @@ img {
         </summary>
         <div class="expandable-content">
           <p class="small">
-            Cost ranges are compiled from publicly available data including NFDA consumer surveys (2021–2023), state funeral board price surveys, Funeral Consumers Alliance reports, and published General Price Lists. Many tools, including a final expenses calculator, start with national medians and average costs before applying regional adjustments; some also fill fields with national figures that may not reflect local prices. Regional adjustments are based on cost-of-living indices and metropolitan vs. rural pricing differentials. All figures represent typical ranges and are for illustrative purposes only; your actual costs will depend on the specific provider, location, and choices you make. Inflation is also considered when projecting current and future estimates.
+            Cost ranges are our own estimates, compiled from publicly available data including the NFDA General Price List Study (the 2023 edition supplies the national medians cited on this page; the 2021 edition gives earlier context), state funeral board price surveys, Funeral Consumers Alliance reports, and published General Price Lists. Many tools, including a final expenses calculator, start with national medians and average costs before applying regional adjustments; some also fill fields with national figures that may not reflect local prices. Regional adjustments are based on cost-of-living indices and metropolitan vs. rural pricing differentials. All figures represent typical ranges and are for illustrative purposes only; your actual costs will depend on the specific provider, location, and choices you make. Inflation is also considered when projecting current and future estimates.
           </p>
           <p class="small muted">
             We update this data periodically; see the methodology page for the change log. For current pricing in your area, always request a General Price List directly from providers.

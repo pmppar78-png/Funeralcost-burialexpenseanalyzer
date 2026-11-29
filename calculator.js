@@ -126,6 +126,14 @@
 
           var totalLow = 0, totalHigh = 0;
           var lineItemsHtml = "";
+          /* One casket/container line only: when a Casket preference is chosen it replaces
+             the service's default casket or container line (the urn stays: it is not a casket). */
+          var casketChoice = casketSelect.value;
+          if (casketChoice && casketCosts[casketChoice]) {
+            delete items["Casket (mid-range)"];
+            delete items["Simple casket or container"];
+            delete items["Alternative container"];
+          }
           for (var label in items) {
             var low = items[label][0];
             var high = items[label][1];
@@ -179,11 +187,103 @@
           if (estNote) estNote.textContent =
             "Estimated range for " + costData[region].name.toLowerCase() + " region. Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.";
           document.getElementById("estLineItems").innerHTML = lineItemsHtml;
+          if (window.fcaRenderStateBaseline) window.fcaRenderStateBaseline();
           resultDiv.classList.remove("estimator-result--hidden");
           resultDiv.style.display = "block";
           resultDiv.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }
+
+      /* Optional ZIP -> state: sets the Region dropdown and shows that state's 2026 package
+         estimates from /funeral-cost-index-2026-by-state.csv as a reference. The state totals
+         are never split into line items or added to the estimate. Client-side only. */
+      (function () {
+        var zipIn = document.getElementById("estZip");
+        var statusEl = document.getElementById("estZipStatus");
+        var box = document.getElementById("estStateBaseline");
+        var regionSel = document.getElementById("estRegion");
+        var serviceSel = document.getElementById("estService");
+        if (!zipIn || !statusEl || !box) return;
+        var current = null;  /* { info, rec } for the last valid ZIP */
+        var pending = [];
+        function withZip(fn) {
+          if (window.FuneralZip) { fn(window.FuneralZip); return; }
+          pending.push(fn);
+          if (pending.length > 1) return;
+          var sc = document.createElement("script");
+          sc.src = "zip-to-state.js";
+          sc.onload = function () { var q = pending; pending = []; q.forEach(function (f) { if (window.FuneralZip) f(window.FuneralZip); }); };
+          sc.onerror = function () { pending = []; statusEl.innerHTML = '<span class="est-zip-err">The ZIP lookup could not load. Choose your region from the list instead.</span>'; };
+          document.body.appendChild(sc);
+        }
+        function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function matchKey(service) {
+          if (service === "traditional" || service === "direct-burial") return "Traditional Funeral";
+          if (service === "cremation-service") return "Cremation w/ Service";
+          if (service === "direct-cremation") return "Direct Cremation";
+          return null;
+        }
+        function render() {
+          if (!current || !current.info) { box.hidden = true; box.innerHTML = ""; return; }
+          var info = current.info, rec = current.rec;
+          if (!rec) {
+            box.innerHTML = "<h4>State reference</h4><p>ZIP " + esc(info.zip) + " is in " + (info.abbr === "DC" ? "the District of Columbia" : esc(info.name)) + ". Our index covers the 50 states, not the District of Columbia or U.S. territories, so there is no state figure to show. A neighboring state&#39;s <a href=\"funeral-costs-by-state.html\">cost guide</a> is the closest reference.</p>";
+            box.hidden = false; return;
+          }
+          var key = matchKey(serviceSel ? serviceSel.value : "");
+          var cols = [["Traditional Funeral", "Traditional funeral"], ["Cremation w/ Service", "Cremation with a service"], ["Direct Cremation", "Direct cremation"], ["Burial Plot", "Burial plot"]];
+          var lis = cols.map(function (c) { return '<li' + (c[0] === key ? ' class="is-match"' : "") + ">" + c[1] + ": " + esc(rec[c[0]] || "\u2014") + "</li>"; }).join("");
+          box.innerHTML = "<h4>State reference: " + esc(rec.State) + " (ZIP " + esc(info.zip) + ")</h4>" +
+            '<ul class="est-state-list">' + lis + "</ul>" +
+            "<p>These are this site&#39;s 2026 planning estimates for the whole state, from our <a href=\"national-funeral-cost-index.html\">National Funeral Cost Index</a>. They are package totals, not added to the line items above, not a funeral-home quote and not official NFDA state figures. The burial plot is listed separately. Cities within a state can cost more or less.</p>";
+          box.hidden = false;
+        }
+        window.fcaRenderStateBaseline = render;
+        function clearZip(msg) {
+          current = null;
+          zipIn.removeAttribute("aria-invalid");
+          statusEl.innerHTML = msg || "";
+          render();
+        }
+        function handle() {
+          var digits = zipIn.value.replace(/\D/g, "");
+          if (!digits) { clearZip(""); return; }
+          if (digits.length < 5) { current = null; zipIn.removeAttribute("aria-invalid"); statusEl.innerHTML = ""; render(); return; }
+          withZip(function (FZ) {
+            var info = FZ.lookupZipState(digits.slice(0, 5));
+            if (zipIn.value.replace(/\D/g, "").slice(0, 5) !== digits.slice(0, 5)) return;
+            if (!info.ok) {
+              current = null;
+              zipIn.setAttribute("aria-invalid", "true");
+              statusEl.innerHTML = '<span class="est-zip-err">We could not match ZIP ' + esc(info.zip) + " to one of the 50 states. Check the five digits, or choose your region from the list.</span>";
+              render(); return;
+            }
+            zipIn.removeAttribute("aria-invalid");
+            var regionNote = "";
+            if (info.region && regionSel && costData[info.region]) {
+              if (regionSel.value !== info.region) {
+                regionSel.value = info.region;
+                regionSel.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+              regionNote = " Region set to " + costData[info.region].name + ".";
+            }
+            current = { info: info, rec: null };
+            var placeName = info.abbr === "DC" ? "the District of Columbia" : info.name;
+            statusEl.textContent = "ZIP " + info.zip + " is in " + placeName + "." + regionNote;
+            FZ.loadStateIndex(function (data) {
+              if (!current || current.info !== info) return;
+              current.rec = data.byName[info.name] || null;
+              render();
+            }, function () {
+              if (!current || current.info !== info) return;
+              statusEl.textContent = "ZIP " + info.zip + " is in " + placeName + "." + regionNote + " The state table could not load right now.";
+            });
+          });
+        }
+        zipIn.addEventListener("input", handle);
+        zipIn.addEventListener("change", handle);
+        if (serviceSel) serviceSel.addEventListener("change", function () { if (current) render(); });
+      })();
 
       /* Itemized GPL / "Compare a Funeral Home Quote" panel.
          100% client-side: no cookies, no storage, no network requests.
