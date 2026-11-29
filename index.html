@@ -2134,6 +2134,116 @@ img {
     <meta name="fo-verify" content="a6446a51-7348-47f5-b71b-5844d46b1aa8" />
     <meta name="fo-verify" content="15a1be9c-d945-4acf-8e0f-a705112b58ff" />
 <script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTpjZDVkZWQ3MS0yOGI4LTQ3MTItOTE2Mi0xYjY0Njc1Yzk3YmU=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>
+<style id="gpl-compare-styles">
+/* Itemized GPL / quote comparison inside the calculator card. Inline so the long-cached style.css does not delay it. */
+.gpl-compare{margin-top:var(--space-xl,2rem)}
+.gpl-toggle{white-space:normal;text-align:center;line-height:1.35;width:100%;max-width:34rem;gap:.5rem}
+.gpl-toggle::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-.2rem;flex:0 0 auto;transition:transform .2s ease}
+.gpl-toggle[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:.25rem}
+.gpl-panel{margin-top:var(--space-lg,1.5rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:var(--bg-card,#fffefb);padding:var(--space-lg,1.5rem) var(--space-xl,2rem)}
+.gpl-panel[hidden]{display:none}
+.gpl-panel h3{font-family:var(--font-heading);font-size:1.05rem;color:var(--brown-800,#432818);margin:0 0 .5rem}
+.gpl-panel p{font-size:.875rem;line-height:1.6}
+.gpl-context{color:var(--warm-600,#7a6652);margin:.25rem 0 .75rem}
+.gpl-basis{border:0;margin:0 0 .75rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;font-size:.85rem}
+.gpl-basis legend{font-weight:600;color:var(--brown-700,#5c3a1e);padding:0;margin-right:.25rem;float:left}
+.gpl-basis label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;min-height:44px}
+.gpl-table-wrap{width:100%;overflow-x:auto}
+.gpl-table{width:100%;border-collapse:collapse;font-size:.8125rem}
+.gpl-table th,.gpl-table td{padding:.45rem .4rem;border-bottom:1px solid var(--warm-100,#f4efe8);vertical-align:middle;text-align:left}
+.gpl-table thead th{font-size:.75rem;font-weight:600;color:var(--brown-700,#5c3a1e);border-bottom:1px solid var(--warm-200,#e4d9cc)}
+.gpl-table .gpl-group th{background:var(--warm-50,#faf7f3);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--warm-600,#7a6652);padding-top:.6rem}
+.gpl-item-name{display:block;font-weight:600;color:var(--brown-800,#432818)}
+.gpl-src{display:block;font-size:.72rem;color:var(--warm-500,#756553)}
+.gpl-input-wrap{display:inline-flex;align-items:center;border:1px solid var(--warm-200,#e4d9cc);border-radius:var(--radius-sm,.5rem);background:#fff;padding:0 .4rem;min-height:40px}
+.gpl-input-wrap:focus-within{border-color:var(--gold-400,#d4af6a);box-shadow:0 0 0 3px rgba(196,154,82,.15)}
+.gpl-input-wrap span{color:var(--warm-500,#756553)}
+.gpl-input{width:5.5rem;border:0;background:transparent;font:inherit;font-size:16px;color:var(--brown-900,#3b2314);padding:.35rem .2rem;outline:none}
+.gpl-input:disabled{color:var(--warm-400,#b5a594)}
+.gpl-decline{display:flex;align-items:center;gap:.35rem;font-size:.75rem;margin-top:.3rem;cursor:pointer;min-height:32px}
+.gpl-base{white-space:nowrap;color:var(--warm-700,#5e4d3d)}
+.gpl-badge{display:inline-block;font-size:.72rem;font-weight:600;line-height:1.3;padding:.2rem .5rem;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.gpl-badge--ok{background:#e7f3ea;color:#24613a;border-color:#b9dcc4}
+.gpl-badge--warn{background:#fdf1dc;color:#7a4b06;border-color:#efd09a}
+.gpl-badge--high{background:#fbe5e1;color:#8f2a1c;border-color:#efbcb3}
+.gpl-badge--none{background:var(--warm-100,#f4efe8);color:var(--warm-600,#7a6652);border-color:var(--warm-200,#e4d9cc)}
+.gpl-summary{margin-top:var(--space-md,1rem);padding:var(--space-md,1rem) var(--space-lg,1.5rem);border-radius:var(--radius-md,.75rem);background:linear-gradient(155deg,var(--gold-50,#fbf6ed) 0%,var(--warm-50,#faf7f3) 100%);border:1px solid var(--gold-200,#eddcb5)}
+.gpl-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem;align-items:end}
+.gpl-summary-label{display:block;font-size:.75rem;color:var(--warm-600,#7a6652)}
+.gpl-summary-value{display:block;font-family:var(--font-heading);font-size:1.15rem;font-weight:700;color:var(--brown-900,#3b2314)}
+.gpl-summary p{margin:.5rem 0 0;font-size:.8rem}
+.gpl-note{font-size:.8rem!important;color:var(--warm-600,#7a6652);margin:.75rem 0 0}
+.gpl-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--space-md,1rem)}
+.gpl-actions .btn-secondary{white-space:normal}
+.gpl-print-head{display:none}
+@media (max-width:640px){
+  .gpl-panel{padding:var(--space-md,1rem)}
+  .gpl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .gpl-table,.gpl-table tbody{display:block}
+  .gpl-table tr{display:grid;grid-template-columns:auto 1fr;gap:.3rem .6rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--warm-100,#f4efe8)}
+  .gpl-table td,.gpl-table th{border:0;padding:0}
+  .gpl-table tr.gpl-group{display:block;padding:0}
+  .gpl-table tr.gpl-group th{display:block;padding:.5rem .4rem}
+  .gpl-table td.gpl-cell-name{grid-column:1 / -1}
+  .gpl-table td.gpl-cell-base{grid-column:1 / -1;font-size:.75rem}
+  .gpl-table td.gpl-cell-base::before{content:attr(data-label) ": ";color:var(--warm-500,#756553)}
+  .gpl-table td.gpl-cell-input{grid-column:1;grid-row:2}
+  .gpl-table td.gpl-cell-diff{grid-column:2;grid-row:2;justify-self:start;align-self:start;padding-top:.55rem}
+  .gpl-table td.gpl-cell-base{grid-row:3}
+  .gpl-badge{white-space:normal}
+  .gpl-summary-grid{grid-template-columns:1fr 1fr}
+  .gpl-summary-grid > div:last-child{grid-column:1 / -1}
+}
+@media print{
+  @page{margin:.35in}
+  html.fca-print-calc body > *:not(main){display:none!important}
+  html.fca-print-calc main > *:not(#calculator){display:none!important}
+  html.fca-print-calc main{padding:0!important;margin:0!important;max-width:100%!important}
+  html.fca-print-calc #calculator{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:#fff!important}
+  html.fca-print-calc #calculator > *:not(h2):not(#estResult):not(.gpl-compare){display:none!important}
+  html.fca-print-calc #calculator h2{font-size:14pt;margin:0 0 4pt}
+  html.fca-print-calc body{font-size:9pt!important;line-height:1.3!important}
+  html.fca-print-calc #estResult{margin:0 0 6pt!important;border:1px solid #bbb;border-radius:4pt}
+  html.fca-print-calc .estimator-summary,html.fca-print-calc .estimator-breakdown,html.fca-print-calc .estimator-actions{padding:4pt 8pt!important}
+  html.fca-print-calc .estimator-save-block{display:none!important}
+  html.fca-print-calc .estimator-line-items{columns:2;column-gap:16pt}
+  html.fca-print-calc .estimator-line{padding:1pt 0;break-inside:avoid}
+  html.fca-print-calc .estimator-line-label,html.fca-print-calc .estimator-line-range,html.fca-print-calc .estimator-next-steps{font-size:8pt!important;line-height:1.3}
+  html.fca-print-calc .estimator-breakdown h4{margin:0 0 2pt!important;padding:0!important;font-size:9pt}
+  html.fca-print-calc .estimator-summary-header{flex-direction:row!important}
+  html.fca-print-calc:not(.fca-print-gpl) .gpl-compare{display:none!important}
+  html.fca-print-calc .gpl-compare{margin:0!important}
+  html.fca-print-calc .gpl-toggle,html.fca-print-calc .gpl-actions,html.fca-print-calc .gpl-basis,html.fca-print-calc .gpl-intro{display:none!important}
+  html.fca-print-calc .gpl-panel{border:0;padding:0;margin:0}
+  html.fca-print-calc .gpl-print-head{display:block;font-size:8pt;margin:0 0 3pt}
+  html.fca-print-calc .gpl-panel h3{font-size:11pt;margin:0 0 2pt}
+  html.fca-print-calc .gpl-context{font-size:8pt!important;margin:0 0 3pt}
+  html.fca-print-calc .gpl-table{font-size:7.5pt}
+  html.fca-print-calc .gpl-table th,html.fca-print-calc .gpl-table td{padding:.5pt 3pt;border-bottom:1px solid #ddd;line-height:1.2}
+  html.fca-print-calc .gpl-table thead{position:static;width:auto;height:auto;clip:auto}
+  html.fca-print-calc .gpl-table{display:table}
+  html.fca-print-calc .gpl-table thead{display:table-header-group}
+  html.fca-print-calc .gpl-table tbody{display:table-row-group}
+  html.fca-print-calc .gpl-table tr{display:table-row}
+  html.fca-print-calc .gpl-table td,html.fca-print-calc .gpl-table th{display:table-cell}
+  html.fca-print-calc .gpl-table td.gpl-cell-base::before{content:none}
+  html.fca-print-calc .gpl-table .gpl-group th{padding-top:2pt;font-size:7pt;background:#f3f3f3}
+  html.fca-print-calc .gpl-src{font-size:6.5pt}
+  html.fca-print-calc .gpl-item-name{display:inline;margin-right:4pt}
+  html.fca-print-calc .gpl-src{display:inline}
+  html.fca-print-calc .gpl-sub{display:none!important}
+  html.fca-print-calc .gpl-input-wrap{border:0;min-height:0;padding:0}
+  html.fca-print-calc .gpl-input{font-size:8pt;width:4.5rem;padding:0;font-weight:600}
+  html.fca-print-calc .gpl-decline{min-height:0;margin:0;font-size:7pt}
+  html.fca-print-calc .gpl-decline input{display:none}
+  html.fca-print-calc .gpl-decline:not(.is-checked){display:none}
+  html.fca-print-calc .gpl-badge{font-size:6.5pt;padding:0 3pt;line-height:1.2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.fca-print-calc .gpl-summary{margin-top:4pt;padding:4pt 8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.fca-print-calc .gpl-summary-grid{grid-template-columns:repeat(3,1fr)}
+  html.fca-print-calc .gpl-summary-value{font-size:11pt}
+  html.fca-print-calc .gpl-summary p,html.fca-print-calc .gpl-note{font-size:7pt!important;margin-top:3pt}
+}
+</style>
 </head>
 <body class="site-body">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -2571,7 +2681,37 @@ img {
         </div>
         <div class="estimator-save estimator-save-block">
           <p class="small muted">Keep this estimate for reference when comparing funeral home prices.</p>
-          <button type="button" class="btn-primary btn-sm" onclick="window.print()">Print This Estimate</button>
+          <button type="button" class="btn-primary btn-sm" onclick="window.fcaPrintCalc ? window.fcaPrintCalc() : window.print()">Print This Estimate</button>
+        </div>
+      </div>
+
+      <div class="gpl-compare" id="gplCompare">
+        <button type="button" class="btn-secondary gpl-toggle" id="gplToggle" aria-expanded="false" aria-controls="gplPanel">Customize Line Items / Compare a Funeral Home Quote</button>
+        <div class="gpl-panel" id="gplPanel" role="region" aria-labelledby="gplHeading" hidden>
+          <p class="gpl-print-head" id="gplPrintHead"></p>
+          <h3 id="gplHeading">Itemized price list: compare a funeral home quote</h3>
+          <p class="gpl-intro">Each line starts at our estimate for the region, service type, casket and extras chosen above. If you have a funeral home&#39;s General Price List, type its prices over ours and each line will show how it compares. Everything is worked out in your browser. Nothing you type is saved, stored in cookies or sent anywhere.</p>
+          <fieldset class="gpl-basis">
+            <legend>Compare against:</legend>
+            <label><input type="radio" name="gplBasis" value="regional" checked /> Our regional estimate</label>
+            <label><input type="radio" name="gplBasis" value="national" /> NFDA 2023 national median</label>
+          </fieldset>
+          <p class="gpl-context small" id="gplContext" aria-live="polite"></p>
+          <div class="gpl-table-wrap">
+            <table class="gpl-table">
+              <caption class="sr-only">Itemized General Price List with your quote compared to a typical price for each line</caption>
+              <thead>
+                <tr><th scope="col">Price-list item</th><th scope="col">Your quote</th><th scope="col" id="gplBaseHead">Compared with</th><th scope="col">Difference</th></tr>
+              </thead>
+              <tbody id="gplBody"></tbody>
+            </table>
+          </div>
+          <div class="gpl-summary" id="gplSummary" aria-live="polite"></div>
+          <p class="gpl-note">Under the <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule</a>, a funeral home has to accept a casket or urn you buy somewhere else and can&#39;t charge a handling fee for it. National medians are from the NFDA 2023 General Price List Study, as listed on our <a href="funeral-cost-breakdown.html">funeral cost breakdown</a> (the basic services fee is $2,459 in NFDA&#39;s viewing-and-burial table and $2,495 in its viewing-and-cremation table; the rental-casket median is from the same study as reprinted in the 2024 Cremation &amp; Burial Report). Regional figures are our own estimates, not NFDA statistics and not a quote. Cemetery, crematory and cash-advance charges are set by third parties and vary widely.</p>
+          <div class="gpl-actions">
+            <button type="button" class="btn-primary btn-sm" onclick="window.fcaPrintCalc ? window.fcaPrintCalc() : window.print()">Print This Estimate</button>
+            <button type="button" class="btn-secondary" id="gplReset">Reset to our estimates</button>
+          </div>
         </div>
       </div>
 
