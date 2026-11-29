@@ -73,7 +73,7 @@ export default async (req, context) => {
   const referer = req.headers.get("referer") || "";
 
   if (req.method === "OPTIONS") {
-    return new Response("", { status: 204, headers: corsHeaders(origin) });
+    return new Response("", { status: 200, headers: corsHeaders(origin) });
   }
 
   if (req.method !== "POST") {
