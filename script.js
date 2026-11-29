@@ -208,6 +208,13 @@ window.handleStarterQuestion = handleStarterQuestion;
 
 var auditQuoteBtn = document.getElementById("auditQuoteBtn");
 var chatCharCount = document.getElementById("chatCharCount");
+if (!chatCharCount && chatForm && chatForm.parentNode) {
+  chatCharCount = document.createElement("p");
+  chatCharCount.id = "chatCharCount";
+  chatCharCount.className = "chat-char-count";
+  chatCharCount.setAttribute("aria-live", "polite");
+  chatForm.parentNode.insertBefore(chatCharCount, chatForm.nextSibling);
+}
 
 function updateCharCount() {
   if (!chatCharCount || !userInput) return;

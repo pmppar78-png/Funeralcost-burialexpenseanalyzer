@@ -695,8 +695,8 @@ a:hover {
   }
 }
 </style><link rel="stylesheet" href="style.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="style.css" /></noscript>
-<style id="chat-bubble-wrap">
-  /* Keep long audit line-items readable at phone width; do not clip inside the bubble. */
+<style id="chat-audit-ui">
+  /* Kept outside data-critical so inline-critical-css.js cannot replace it with purged style.css. */
   #chatWindow { overflow-x: hidden; min-width: 0; }
   #chatWindow .message-row { max-width: 100%; min-width: 0; }
   #chatWindow .message-bubble {
@@ -706,7 +706,53 @@ a:hover {
     min-width: 0;
   }
   .chat-form, .chat-input { min-width: 0; }
+  .chat-input { max-height: 280px; }
+  .chat-input.chat-input-expanded { max-height: 360px; }
   .chat-send { flex-shrink: 0; }
+  .chat-compose { margin-top: var(--space-md); }
+  .chat-audit-bar { margin: 0 0 var(--space-sm); }
+  .audit-quote-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--brown-800);
+    background: var(--gold-50);
+    border: 1px solid var(--gold-300);
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .audit-quote-btn:hover, .audit-quote-btn:focus {
+    background: var(--gold-100, #f6ead0);
+    border-color: var(--gold-400);
+    outline: none;
+  }
+  .chat-audit-hint {
+    margin: 0.4rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--warm-600);
+  }
+  .chat-char-count {
+    margin: 0.35rem 0 0;
+    font-size: 0.75rem;
+    color: var(--warm-600);
+    text-align: right;
+  }
+  .chat-char-count.chat-char-count--warn { color: #8a5a12; font-weight: 600; }
+  .chat-char-count.chat-char-count--over { color: #8b2e1f; font-weight: 600; }
+  @media (max-width: 420px) {
+    .audit-quote-btn { font-size: 0.8125rem; padding: 0.55rem 0.7rem; }
+    .chat-char-count { text-align: left; }
+  }
 </style>
 
 <!-- JSON-LD: WebPage schema -->
@@ -1252,7 +1298,7 @@ a:hover {
         <span id="chat-input-hint" class="sr-only">Press Enter to send, Shift+Enter for a new line. Messages are limited to 8,000 characters.</span>
         <button type="submit" class="btn-primary chat-send" id="chatSendBtn" aria-label="Send message">Send</button>
       </form>
-      <p class="chat-char-count" id="chatCharCount" aria-live="polite"></p>
+      <p class="chat-char-count" id="chatCharCount" aria-live="polite">&#8203;</p>
     </div>
     <p class="source-note"><strong>Trust &amp; safety:</strong> This AI tool provides general educational information; it is not licensed advice. For legal, medical, or funeral-director guidance contact a licensed professional. The chat does not store personally identifiable information. Responses draw on publicly available references including the NFDA 2023 General Price List Study, the FTC Funeral Rule (16 CFR Part 453), U.S. Bureau of Labor Statistics CPI funeral services data, and VA burial-benefit publications. Reviewed by Paul Paradis, Founder &amp; Editor, on 2026-10-22.</p>
       <div class="related-guides crawl-priority-links"><h3>You May Also Need</h3><ul><li><a href="funeral-costs-by-state.html">Funeral Costs by State</a></li><li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li><li><a href="burial-costs-by-state.html">Burial Costs by State</a></li><li><a href="national-funeral-cost-index.html">National Funeral Cost Index</a></li><li><a href="cremation-vs-burial-cost.html">Cremation vs. Burial Cost</a></li><li><a href="cremation-vs-burial-calculator.html">Cremation vs. Burial Calculator</a></li><li><a href="funeral-cost-breakdown.html">Funeral Cost Breakdown</a></li><li><a href="funeral-price-comparison.html">How to Compare Funeral Prices</a></li><li><a href="funeral-cost-comparison-worksheet.html">Funeral Cost Comparison Worksheet</a></li><li><a href="funeral-cost-index-pdf.html">Funeral Cost Index PDF</a></li><li><a href="funeral-cost-widget.html">Funeral Cost Widget</a></li><li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li></ul></div>
@@ -1332,7 +1378,7 @@ a:hover {
     </div>
   </footer>
 
-  <script src="script.js?v=20261129a"></script>
+  <script src="script.js?v=20261129b"></script>
   <script>
     // Mobile nav toggle for chat page header
     (function () {
