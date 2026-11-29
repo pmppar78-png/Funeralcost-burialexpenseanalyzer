@@ -2143,7 +2143,7 @@ img {
 .gpl-panel{margin-top:var(--space-lg,1.5rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:var(--bg-card,#fffefb);padding:var(--space-lg,1.5rem) var(--space-xl,2rem)}
 .gpl-panel[hidden]{display:none}
 .gpl-panel h3{font-family:var(--font-heading);font-size:1.05rem;color:var(--brown-800,#432818);margin:0 0 .5rem}
-.gpl-panel p{font-size:.875rem;line-height:1.6}
+.gpl-panel p,.gpl-context{font-size:.875rem;line-height:1.6}
 .gpl-context{color:var(--warm-600,#7a6652);margin:.25rem 0 .75rem}
 .gpl-basis{border:0;margin:0 0 .75rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;font-size:.85rem}
 .gpl-basis legend{font-weight:600;color:var(--brown-700,#5c3a1e);padding:0;margin-right:.25rem;float:left}
@@ -2681,14 +2681,14 @@ img {
         </div>
         <div class="estimator-save estimator-save-block">
           <p class="small muted">Keep this estimate for reference when comparing funeral home prices.</p>
-          <button type="button" class="btn-primary btn-sm" onclick="window.fcaPrintCalc ? window.fcaPrintCalc() : window.print()">Print This Estimate</button>
+          <button type="button" class="btn-primary btn-sm" onclick="window.print()">Print This Estimate</button>
         </div>
       </div>
 
       <div class="gpl-compare" id="gplCompare">
         <button type="button" class="btn-secondary gpl-toggle" id="gplToggle" aria-expanded="false" aria-controls="gplPanel">Customize Line Items / Compare a Funeral Home Quote</button>
         <div class="gpl-panel" id="gplPanel" role="region" aria-labelledby="gplHeading" hidden>
-          <p class="gpl-print-head" id="gplPrintHead"></p>
+          <div class="gpl-print-head" id="gplPrintHead"></div>
           <h3 id="gplHeading">Itemized price list: compare a funeral home quote</h3>
           <p class="gpl-intro">Each line starts at our estimate for the region, service type, casket and extras chosen above. If you have a funeral home&#39;s General Price List, type its prices over ours and each line will show how it compares. Everything is worked out in your browser. Nothing you type is saved, stored in cookies or sent anywhere.</p>
           <fieldset class="gpl-basis">
@@ -2696,7 +2696,7 @@ img {
             <label><input type="radio" name="gplBasis" value="regional" checked /> Our regional estimate</label>
             <label><input type="radio" name="gplBasis" value="national" /> NFDA 2023 national median</label>
           </fieldset>
-          <p class="gpl-context small" id="gplContext" aria-live="polite"></p>
+          <div class="gpl-context small" id="gplContext" aria-live="polite"></div>
           <div class="gpl-table-wrap">
             <table class="gpl-table">
               <caption class="sr-only">Itemized General Price List with your quote compared to a typical price for each line</caption>
@@ -2709,7 +2709,7 @@ img {
           <div class="gpl-summary" id="gplSummary" aria-live="polite"></div>
           <p class="gpl-note">Under the <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule</a>, a funeral home has to accept a casket or urn you buy somewhere else and can&#39;t charge a handling fee for it. National medians are from the NFDA 2023 General Price List Study, as listed on our <a href="funeral-cost-breakdown.html">funeral cost breakdown</a> (the basic services fee is $2,459 in NFDA&#39;s viewing-and-burial table and $2,495 in its viewing-and-cremation table; the rental-casket median is from the same study as reprinted in the 2024 Cremation &amp; Burial Report). Regional figures are our own estimates, not NFDA statistics and not a quote. Cemetery, crematory and cash-advance charges are set by third parties and vary widely.</p>
           <div class="gpl-actions">
-            <button type="button" class="btn-primary btn-sm" onclick="window.fcaPrintCalc ? window.fcaPrintCalc() : window.print()">Print This Estimate</button>
+            <button type="button" class="btn-primary btn-sm" id="gplPrint">Print This Estimate</button>
             <button type="button" class="btn-secondary" id="gplReset">Reset to our estimates</button>
           </div>
         </div>
