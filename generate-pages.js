@@ -2702,7 +2702,7 @@ const existingPages = [
   'funeral-costs-rising-2026.html', 'burial-plot-cost.html',
   'funeral-costs-near-me.html', 'gpl-request-letter.html', 'funeral-planning-kit.html',
   'funeral-cost-comparisons.html', 'parting-vs-funeral-cost-analyzer.html', 'funeralocity-vs-funeral-cost-analyzer.html',
-  'everplans-vs-funeral-cost-analyzer.html', 'lincoln-heritage-vs-funeral-cost-analyzer.html', 'us-funerals-vs-funeral-cost-analyzer.html', 'honestfarewell-vs-funeral-cost-analyzer.html', 'honest-funeral-co-vs-funeral-cost-analyzer.html', 'funeral-home-prices-new-york-city.html', 'funeral-home-prices-los-angeles.html', 'funeral-home-prices-chicago.html', 'funeral-home-prices-houston.html', 'funeral-home-prices-phoenix.html', 'funeral-home-prices-austin.html', 'funeral-home-prices-san-diego.html', 'funeral-home-prices-dallas.html', 'end-of-life-planner.html'
+  'everplans-vs-funeral-cost-analyzer.html', 'lincoln-heritage-vs-funeral-cost-analyzer.html', 'us-funerals-vs-funeral-cost-analyzer.html', 'honestfarewell-vs-funeral-cost-analyzer.html', 'honest-funeral-co-vs-funeral-cost-analyzer.html', 'funeral-home-prices-new-york-city.html', 'funeral-home-prices-los-angeles.html', 'funeral-home-prices-chicago.html', 'funeral-home-prices-houston.html', 'funeral-home-prices-phoenix.html', 'funeral-home-prices-austin.html', 'funeral-home-prices-san-diego.html', 'funeral-home-prices-dallas.html', 'funeral-home-prices-boston.html', 'funeral-home-prices-philadelphia.html', 'funeral-home-prices-miami.html', 'funeral-home-prices-denver.html', 'funeral-home-prices-las-vegas.html', 'end-of-life-planner.html'
 ];
 
 // Priority tiers: differentiate money pages from support pages
@@ -3000,6 +3000,11 @@ ${metros.filter(m => keepMetro(m, 'cremation')).map(m => { const s = states.find
       <div class="state-grid">
 ${metros.filter(m => keepMetro(m, 'burial')).map(m => { const s = states.find(x => x.slug === m.ss); return s ? `        <a href="burial-costs-${m.slug}.html" class="state-card"><span class="state-name">${m.city}</span><span class="state-cost">${$(m.fig ? m.fig.b : Math.round(s.b * m.mp))}</span></a>` : ''; }).filter(Boolean).join('\n')}
       </div>
+
+      <h2 id="city-prices">Posted Funeral Home Prices by City</h2>
+      <ul class="sitemap-list">
+${existingPages.filter(p => p.startsWith('funeral-home-prices-') && fs.existsSync(path.join(OUT, p))).map(p => { const h = fs.readFileSync(path.join(OUT, p), 'utf8').match(/<h1[^>]*>([^<]+)<\/h1>/); return `        <li><a href="${p}">${h ? h[1].trim() : p}</a></li>`; }).join('\n')}
+      </ul>
 
       <h2 id="guides">Planning &amp; Consumer Guides</h2>
       <ul class="sitemap-list">
