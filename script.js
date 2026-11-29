@@ -18,6 +18,15 @@ var DISCLOSURE_HTML =
 
 /* Maximum conversation messages to send (excluding system prompt) */
 var MAX_FRONTEND_MESSAGES = 20;
+/* Keep in sync with MAX_MESSAGE_CHARS in netlify/functions/ai-chat.mjs */
+var MAX_MESSAGE_CHARS = 8000;
+
+var AUDIT_PROMPT =
+  "Please audit this funeral home quote or General Price List.\n\n" +
+  "I have removed names of the deceased, the family, and any account numbers.\n\n" +
+  "State (if known): \n" +
+  "Service type (if known): traditional burial / viewing + cremation / direct cremation / other:\n\n" +
+  "Paste the itemized quote, email estimate, or GPL text below this line:\n\n";
 
 /* ----------------------------------------------------------
    Linkify — handles plain URLs and markdown-style [text](url)
@@ -197,6 +206,55 @@ function handleStarterQuestion(text) {
 // Expose globally for onclick handlers in HTML
 window.handleStarterQuestion = handleStarterQuestion;
 
+var auditQuoteBtn = document.getElementById("auditQuoteBtn");
+var chatCharCount = document.getElementById("chatCharCount");
+
+function updateCharCount() {
+  if (!chatCharCount || !userInput) return;
+  var len = userInput.value.length;
+  var left = MAX_MESSAGE_CHARS - len;
+  if (len === 0) {
+    chatCharCount.textContent = "";
+    chatCharCount.className = "chat-char-count";
+    return;
+  }
+  chatCharCount.textContent = len.toLocaleString() + " / " + MAX_MESSAGE_CHARS.toLocaleString() + " characters";
+  chatCharCount.className = "chat-char-count";
+  if (len > MAX_MESSAGE_CHARS) {
+    chatCharCount.className = "chat-char-count chat-char-count--over";
+    chatCharCount.textContent = "This is over the " + MAX_MESSAGE_CHARS.toLocaleString() + "-character limit. Please shorten the quote so the later line items are not cut off.";
+  } else if (left <= 800) {
+    chatCharCount.className = "chat-char-count chat-char-count--warn";
+  }
+}
+
+function resizeInput() {
+  if (!userInput) return;
+  userInput.style.height = "auto";
+  var cap = userInput.classList.contains("chat-input-expanded") ? 360 : 280;
+  userInput.style.height = Math.min(userInput.scrollHeight, cap) + "px";
+}
+
+function handleAuditQuote() {
+  if (!userInput || isSending) return;
+  userInput.value = AUDIT_PROMPT;
+  userInput.classList.add("chat-input-expanded");
+  resizeInput();
+  updateCharCount();
+  userInput.focus();
+  try {
+    var pos = AUDIT_PROMPT.length;
+    userInput.setSelectionRange(pos, pos);
+  } catch (err) {}
+  if (userInput.scrollIntoView) {
+    userInput.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+if (auditQuoteBtn) {
+  auditQuoteBtn.addEventListener("click", handleAuditQuote);
+}
+
 /* ----------------------------------------------------------
    Welcome message on page load
    ---------------------------------------------------------- */
@@ -212,6 +270,7 @@ function showWelcomeMessage() {
     "- \"We were quoted $9,000 and it feels high. What should I ask?\"\n" +
     "- \"What help exists when we can't afford a funeral?\"\n" +
     "- \"Is this preneed contract a good idea?\"\n\n" +
+    "If you have a funeral home quote or General Price List, use the \"Audit a Funeral Home Quote / GPL\" button above the box, paste the itemized text, and remove names first.\n\n" +
     "If you prefer, tap one of the suggested questions below, or just tell me a little about your situation in your own words.";
 
   appendMessage("assistant", welcomeText);
@@ -226,7 +285,18 @@ if (chatForm && userInput) {
     event.preventDefault();
     var text = userInput.value.trim();
     if (!text || isSending) return;
+    if (text.length > MAX_MESSAGE_CHARS) {
+      updateCharCount();
+      if (chatCharCount) {
+        chatCharCount.className = "chat-char-count chat-char-count--over";
+        chatCharCount.textContent = "This is over the " + MAX_MESSAGE_CHARS.toLocaleString() + "-character limit. Please shorten the quote so later line items are not cut off.";
+      }
+      userInput.focus();
+      return;
+    }
     userInput.value = "";
+    userInput.classList.remove("chat-input-expanded");
+    updateCharCount();
 
     // Hide starter questions on first message
     var starterSection = document.getElementById("starter-questions");
@@ -246,8 +316,8 @@ if (chatForm && userInput) {
 
   // Auto-resize textarea as user types
   userInput.addEventListener("input", function () {
-    this.style.height = "auto";
-    this.style.height = Math.min(this.scrollHeight, 120) + "px";
+    resizeInput();
+    updateCharCount();
   });
 }
 

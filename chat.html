@@ -9,7 +9,7 @@
     name="description"
     content="Ask about funeral prices, your FTC Funeral Rule rights, veteran and Social Security benefits, or cremation vs. burial. Educational, not advice."
   />
-  <meta name="last-modified" content="2026-11-01" />
+  <meta name="last-modified" content="2026-11-29" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Free AI Guide to Funeral Costs: Plain-Language Answers" />
   <meta property="og:description" content="Ask about funeral prices, your FTC Funeral Rule rights, veteran and Social Security benefits, or cremation vs. burial. Educational, not advice." />
@@ -384,8 +384,11 @@ a:hover {
   background: #ffffff;
   color: var(--text-heading);
   min-height: 44px;
-  max-height: 120px;
+  max-height: 280px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-input.chat-input-expanded {
+  max-height: 360px;
 }
 .chat-input:focus {
   outline: none;
@@ -396,6 +399,74 @@ a:hover {
   padding-inline: 1.3rem;
   height: 44px;
   font-size: 0.8125rem;
+}
+.chat-compose {
+  margin-top: var(--space-md);
+}
+.chat-audit-bar {
+  margin: 0 0 var(--space-sm);
+}
+.audit-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brown-800);
+  background: var(--gold-50);
+  border: 1px solid var(--gold-300);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.35;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.audit-quote-btn:hover,
+.audit-quote-btn:focus {
+  background: var(--gold-100, #f6ead0);
+  border-color: var(--gold-400);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+}
+.audit-quote-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(196, 154, 82, 0.28);
+}
+.chat-audit-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--warm-600);
+}
+.chat-form {
+  margin-top: 0;
+}
+.chat-char-count {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: var(--warm-600);
+  text-align: right;
+}
+.chat-char-count.chat-char-count--warn {
+  color: #8a5a12;
+  font-weight: 600;
+}
+.chat-char-count.chat-char-count--over {
+  color: #8b2e1f;
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .audit-quote-btn {
+    font-size: 0.8125rem;
+    padding: 0.55rem 0.7rem;
+  }
+  .chat-char-count {
+    text-align: left;
+  }
 }
 @media (max-width: 768px) {
   .nav-link {
@@ -1068,7 +1139,7 @@ a:hover {
     <div class="chat-intro">
       <div class="chat-intro-card">
         <h1>Free AI Guide to Funeral Costs: Plain-Language, Compassionate Answers</h1>
-        <p class="article-byline small muted">Maintained by <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Last updated <time datetime="2026-11-01">November 1, 2026</time></p>
+        <p class="article-byline small muted">Maintained by <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Last updated <time datetime="2026-11-29">November 29, 2026</time></p>
         <p>
           This AI assistant has broad knowledge of funeral and burial costs, consumer rights, benefits programs, and planning options. Ask anything about costs, your rights, or what to do next, and get clear, unhurried answers in plain language. It is educational information, not professional advice.
         </p>
@@ -1085,6 +1156,7 @@ a:hover {
           <li>Medicaid and state funeral assistance</li>
           <li>Funeral insurance and preneed contracts</li>
           <li>Questions to ask a funeral home</li>
+          <li>Audit a pasted funeral home quote or General Price List</li>
         </ul>
       </div>
     </div>
@@ -1099,7 +1171,7 @@ a:hover {
     <!-- How the free AI guide works -->
     <div class="chat-disclaimer-enhanced chat-how-it-works">
       <p><strong>How the free AI guide works:</strong> Your question goes from this page to our server, which first checks it for signs of a crisis. If it finds one, you get crisis lines such as 988 and the AI is never called. Otherwise the question and the earlier messages in this chat are sent to OpenAI's gpt-4.1-mini model with instructions we wrote for funeral cost questions, and the reply comes back here.</p>
-      <p><strong>What we keep:</strong> We do not save your conversation; it disappears when you close or reload the page. To stop abuse, the server counts messages per visitor (20 per 10 minutes and 100 per day) using a scrambled code made from your IP address, never the address itself. OpenAI handles the text under its own API terms, so leave out names, account numbers and anything else you would not want a third party to see.</p>
+      <p><strong>What we keep:</strong> We do not save your conversation; it disappears when you close or reload the page. To stop abuse, the server counts messages per visitor (20 per 10 minutes and 100 per day) using a scrambled code made from your IP address, never the address itself. If you paste a quote or General Price List, that text is sent to OpenAI with your other messages so the AI can write a reply; we do not store it. OpenAI handles the text under its own API terms, so leave out names of the deceased and the family, account numbers, and anything else you would not want a third party to see.</p>
       <p><strong>Its limits:</strong> The free AI guide is not a funeral director, lawyer or financial adviser, and no person reviews its answers before you see them. It can be out of date or simply wrong, especially about local prices and state rules. Check anything important against a provider's written General Price List, your state licensing board, or the guides on this site, which <a href="author-paul-paradis.html">Paul Paradis</a> writes and reviews.</p>
     </div>
 
@@ -1145,18 +1217,28 @@ a:hover {
       <!-- Welcome message and conversation messages are appended here by script.js -->
     </div>
 
-    <form id="chatForm" class="chat-form" aria-label="Send a message">
-      <label for="userInput" class="sr-only">Type your message</label>
-      <textarea
-        id="userInput"
-        class="chat-input"
-        rows="1"
-        placeholder="Type your question... (Shift+Enter for a new line)"
-        aria-describedby="chat-input-hint"
-      ></textarea>
-      <span id="chat-input-hint" class="sr-only">Press Enter to send, Shift+Enter for a new line</span>
-      <button type="submit" class="btn-primary chat-send" id="chatSendBtn" aria-label="Send message">Send</button>
-    </form>
+    <div class="chat-compose">
+      <div class="chat-audit-bar">
+        <button type="button" class="audit-quote-btn" id="auditQuoteBtn">
+          Audit a Funeral Home Quote / GPL
+        </button>
+        <p class="chat-audit-hint" id="auditQuoteHint">Opens a guided prompt in the box below so you can paste an itemized quote, email estimate, or General Price List. Remove names of the deceased and the family, and any account numbers, before you send. The pasted text is sent to the AI to write a reply and is not stored by us.</p>
+      </div>
+      <form id="chatForm" class="chat-form" aria-label="Send a message">
+        <label for="userInput" class="sr-only">Type your message</label>
+        <textarea
+          id="userInput"
+          class="chat-input"
+          rows="1"
+          maxlength="8000"
+          placeholder="Type your question... (Shift+Enter for a new line)"
+          aria-describedby="chat-input-hint auditQuoteHint chatCharCount"
+        ></textarea>
+        <span id="chat-input-hint" class="sr-only">Press Enter to send, Shift+Enter for a new line. Messages are limited to 8,000 characters.</span>
+        <button type="submit" class="btn-primary chat-send" id="chatSendBtn" aria-label="Send message">Send</button>
+      </form>
+      <p class="chat-char-count" id="chatCharCount" aria-live="polite"></p>
+    </div>
     <p class="source-note"><strong>Trust &amp; safety:</strong> This AI tool provides general educational information; it is not licensed advice. For legal, medical, or funeral-director guidance contact a licensed professional. The chat does not store personally identifiable information. Responses draw on publicly available references including the NFDA 2023 General Price List Study, the FTC Funeral Rule (16 CFR Part 453), U.S. Bureau of Labor Statistics CPI funeral services data, and VA burial-benefit publications. Reviewed by Paul Paradis, Founder &amp; Editor, on 2026-10-22.</p>
       <div class="related-guides crawl-priority-links"><h3>You May Also Need</h3><ul><li><a href="funeral-costs-by-state.html">Funeral Costs by State</a></li><li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li><li><a href="burial-costs-by-state.html">Burial Costs by State</a></li><li><a href="national-funeral-cost-index.html">National Funeral Cost Index</a></li><li><a href="cremation-vs-burial-cost.html">Cremation vs. Burial Cost</a></li><li><a href="cremation-vs-burial-calculator.html">Cremation vs. Burial Calculator</a></li><li><a href="funeral-cost-breakdown.html">Funeral Cost Breakdown</a></li><li><a href="funeral-price-comparison.html">How to Compare Funeral Prices</a></li><li><a href="funeral-cost-comparison-worksheet.html">Funeral Cost Comparison Worksheet</a></li><li><a href="funeral-cost-index-pdf.html">Funeral Cost Index PDF</a></li><li><a href="funeral-cost-widget.html">Funeral Cost Widget</a></li><li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li></ul></div>
   <div id="chat-explainer">
@@ -1171,7 +1253,7 @@ a:hover {
 <ul>
 <li>It cannot tell you that you must use a particular funeral home, insurer, or casket site. A commercial link on this website never outranks a General Price List.</li>
 <li>It cannot tell you whether a will is valid, whether a policy will pay, or whether a doctor did the right thing. Those are legal, insurance, and medical questions for licensed people.</li>
-<li>It cannot see your contract. If you paste one in, treat the reply as a reading aid and still ask the funeral home to explain each line.</li>
+<li>It cannot see your contract. If you paste a quote or General Price List, treat the reply as a reading aid and still ask the funeral home to explain each line. Remove names and account numbers first. The pasted text is sent to the AI to write a reply and is not stored by us.</li>
 <li>It does not know today's price at a named funeral home. Call and ask for the General Price List.</li>
 <li>It is not a crisis line. If you may hurt yourself, call or text 988. If someone has just died and you need emergency help, call 911.</li>
 </ul>
@@ -1181,11 +1263,11 @@ a:hover {
 <li>"Is cremation cheaper where I live?" Use the <a href="cremation-vs-burial-calculator.html">calculator</a>, then read <a href="cremation-vs-burial-cost.html">why the totals differ</a>.</li>
 <li>"We have no insurance and no savings." Start with <a href="how-to-pay-for-a-funeral-with-no-money.html">how to pay with no money</a>, not with a loan page.</li>
 <li>"Is a burial policy worth it at 75?" Read <a href="burial-insurance-seniors.html">burial insurance for seniors</a> and do the multiplication. The helper should not pick a carrier.</li>
-<li>"The price feels high." Read <a href="what-funeral-homes-dont-tell-you.html">what funeral homes don't tell you</a> and take the <a href="funeral-cost-comparison-worksheet.html">worksheet</a> to two more homes.</li>
+<li>"The price feels high." Read <a href="what-funeral-homes-dont-tell-you.html">what funeral homes don't tell you</a> and take the <a href="funeral-cost-comparison-worksheet.html">worksheet</a> to two more homes. You can also use the Audit a Funeral Home Quote / GPL button above the chat box.</li>
 </ul>
 <p>If the helper and a guide disagree, believe the guide. The guides name the NFDA release, the CFR section, or the government form. The helper is a map to those pages. It was described this way on 2026-10-22.</p>
 <h3>What Happens to What You Type</h3>
-<p>Each message goes from this page to our server, which passes it to OpenAI's API to write the reply. We do not save the conversation, and it is gone when you close or leave the page. To stop abuse, the server keeps a count of requests under a one-way hash of your IP address, not the address itself, and allows 20 messages in 10 minutes and 100 a day. Only the last 20 messages of a conversation are sent, and each is cut off at 2,000 characters. If a message mentions suicide, self-harm or hurting someone, the server skips the AI and replies with the 988 Lifeline and Crisis Text Line numbers. Leave out Social Security numbers and account numbers. The <a href="privacy-policy.html#ai-chat-privacy">privacy policy</a> has the full terms.</p>
+<p>Each message goes from this page to our server, which passes it to OpenAI's API to write the reply. We do not save the conversation, and it is gone when you close or leave the page. To stop abuse, the server keeps a count of requests under a one-way hash of your IP address, not the address itself, and allows 20 messages in 10 minutes and 100 a day. Only the last 20 messages of a conversation are sent, and each is limited to 8,000 characters (enough for a typical itemized quote or a compact General Price List; a long official list may need to be shortened). If you paste a quote or price list, that text is sent to the AI so it can answer, and we do not store it. If a message mentions suicide, self-harm or hurting someone, the server skips the AI and replies with the 988 Lifeline and Crisis Text Line numbers. Leave out names of the deceased and the family, Social Security numbers, and account numbers. The <a href="privacy-policy.html#ai-chat-privacy">privacy policy</a> has the full terms.</p>
 
 </div>
 </main>
@@ -1235,7 +1317,7 @@ a:hover {
     </div>
   </footer>
 
-  <script src="script.js?v=20261022a"></script>
+  <script src="script.js?v=20261129a"></script>
   <script>
     // Mobile nav toggle for chat page header
     (function () {

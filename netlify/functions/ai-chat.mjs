@@ -26,6 +26,7 @@ function hasAffiliateLink(text) {
 
 const MODEL = "gpt-4.1-mini";
 const MAX_CONVERSATION_MESSAGES = 20;
+const MAX_MESSAGE_CHARS = 8000; // Keep in sync with script.js. Raised from 2000 so a typical itemized quote or compact GPL can be pasted with the audit prompt.
 const REQUEST_TIMEOUT_MS = 25000;
 
 function reply(status, text, extra = {}) {
@@ -87,7 +88,7 @@ export default async (req, context) => {
   // dropped and the server-side prompt is used instead.
   let turns = messages
     .filter((msg) => msg && (msg.role === "user" || msg.role === "assistant") && typeof msg.content === "string")
-    .map((msg) => ({ role: msg.role, content: msg.content.slice(0, 2000) }));
+    .map((msg) => ({ role: msg.role, content: msg.content.slice(0, MAX_MESSAGE_CHARS) }));
   if (turns.length > MAX_CONVERSATION_MESSAGES) {
     turns = turns.slice(turns.length - MAX_CONVERSATION_MESSAGES);
   }
@@ -113,7 +114,7 @@ export default async (req, context) => {
         model: MODEL,
         messages: managedMessages,
         temperature: 0.7,
-        max_tokens: 1200
+        max_tokens: 1600
       }),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     });
