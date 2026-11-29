@@ -185,6 +185,271 @@
         });
       }
 
+      /* Itemized GPL / "Compare a Funeral Home Quote" panel.
+         100% client-side: no cookies, no storage, no network requests.
+         Regional figures use the same Northeast-calibrated ranges and region
+         multipliers as the quick estimator above (midpoint of each rounded range).
+         National figures are the NFDA 2023 GPL Study medians cited on this page;
+         lines with no cited median are compared with the regional estimate. */
+      (function () {
+        var toggle = document.getElementById("gplToggle");
+        var panel = document.getElementById("gplPanel");
+        var body = document.getElementById("gplBody");
+        if (!toggle || !panel || !body) return;
+        var summaryEl = document.getElementById("gplSummary");
+        var contextEl = document.getElementById("gplContext");
+        var baseHead = document.getElementById("gplBaseHead");
+        var printHead = document.getElementById("gplPrintHead");
+        var regionSel = document.getElementById("estRegion");
+        var serviceSel = document.getElementById("estService");
+        var casketSel = document.getElementById("estCasket");
+        var extrasBox = document.getElementById("estExtras");
+        var NE = costData.northeast;
+        var REGIONS = ["northeast", "southeast", "midwest", "south", "west", "mountain"];
+        var AVG_MULT = REGIONS.reduce(function (a, r) { return a + costData[r].multiplier; }, 0) / REGIONS.length;
+        var FULL = { "traditional": 1, "cremation-service": 1, "memorial-only": 1 };
+        var CASKET_KINDS = { budget: 1, mid: 1, premium: 1 };
+
+        function money(n) { return "$" + Math.round(Math.abs(n)).toLocaleString("en-US"); }
+        function state() {
+          var region = regionSel && regionSel.value ? regionSel.value : "";
+          var service = serviceSel && serviceSel.value ? serviceSel.value : "";
+          var extras = {};
+          if (extrasBox) extrasBox.querySelectorAll('input[type="checkbox"]:checked').forEach(function (c) { extras[c.value] = 1; });
+          return {
+            region: region, service: service || "traditional", serviceChosen: !!service,
+            casket: casketSel && casketSel.value ? casketSel.value : "",
+            extras: extras, mult: region ? costData[region].multiplier : AVG_MULT
+          };
+        }
+        /* Same rounding as the quick estimator: scale low and high, round to $50, take the midpoint. */
+        function mid(range, mult) {
+          return (Math.round(range[0] * mult / 50) * 50 + Math.round(range[1] * mult / 50) * 50) / 2;
+        }
+        function idxScaled(n, mult) { return Math.round(n * (mult / AVG_MULT) / 5) * 5; }
+        function svc(s, key) { return NE[s.service] && NE[s.service][key]; }
+
+        /* Each line: regional typical price, whether it is part of the chosen arrangement,
+           and the national figure (NFDA median or labelled estimate) when one exists. */
+        var LINES = [
+          { group: "Funeral home services" },
+          { id: "basic", name: "Non-declinable basic services fee",
+            reg: function (s) { return mid(FULL[s.service] ? NE.traditional["Basic services fee"] : NE["direct-cremation"]["Basic services fee (reduced)"], s.mult); },
+            inc: function () { return true; },
+            nat: function (s) { if (!FULL[s.service]) return null; return s.service === "cremation-service" ? { v: 2495, kind: "median", src: "NFDA 2023 median $2,495 (cremation table)" } : { v: 2459, kind: "median", src: "NFDA 2023 median $2,459" }; },
+            src: "NFDA 2023 median $2,459" },
+          { id: "embalming", name: "Embalming", decline: true,
+            reg: function (s) { return mid(NE.traditional["Embalming"], s.mult); },
+            inc: function (s) { return !!(svc(s, "Embalming") || svc(s, "Embalming (if viewing)")); },
+            nat: function () { return { v: 845, kind: "median" }; }, src: "NFDA 2023 median $845" },
+          { id: "prep", name: "Other preparation of the body", sub: "Dressing, casketing, cosmetology",
+            reg: function (s) { return idxScaled(295, s.mult); },
+            inc: function (s) { return s.service === "traditional" || s.service === "cremation-service"; },
+            nat: function () { return { v: 295, kind: "median" }; }, src: "NFDA 2023 median $295" },
+          { id: "viewing", name: "Viewing / visitation facilities & staff",
+            reg: function (s) { return mid(NE.traditional["Viewing & visitation"], s.mult); },
+            inc: function (s) { return !!svc(s, "Viewing & visitation"); },
+            nat: function () { return { v: 475, kind: "median" }; }, src: "NFDA 2023 median $475" },
+          { id: "ceremony", name: "Funeral ceremony facilities & staff",
+            reg: function (s) { return mid(s.service === "memorial-only" ? NE["memorial-only"]["Facility use for memorial"] : NE.traditional["Funeral ceremony"], s.mult); },
+            inc: function (s) { return !!(svc(s, "Funeral ceremony") || svc(s, "Memorial ceremony") || svc(s, "Facility use for memorial")); },
+            nat: function () { return { v: 550, kind: "median" }; }, src: "NFDA 2023 median $550" },
+          { id: "transfer", name: "Transfer of remains to funeral home",
+            reg: function (s) { return mid(FULL[s.service] ? NE.traditional["Transfer of remains"] : NE["direct-cremation"]["Transfer of remains"], s.mult); },
+            inc: function (s) { return !!svc(s, "Transfer of remains"); },
+            nat: function () { return { v: 395, kind: "median" }; }, src: "NFDA 2023 median $395" },
+          { id: "hearse", name: "Hearse / funeral coach",
+            reg: function (s) { return mid(NE.traditional["Hearse"], s.mult); },
+            inc: function (s) { return !!svc(s, "Hearse"); },
+            nat: function () { return { v: 375, kind: "median" }; }, src: "NFDA 2023 median $375" },
+          { group: "Casket or container" },
+          { id: "casket", name: "Casket or cremation container", sub: "Follows your casket choice above. Under the FTC Funeral Rule you may buy it elsewhere, with no handling fee.",
+            reg: function (s) {
+              if (s.casket && casketCosts[s.casket]) return mid([casketCosts[s.casket].low, casketCosts[s.casket].high], s.mult);
+              if (s.service === "traditional") return mid(NE.traditional["Casket (mid-range)"], s.mult);
+              if (s.service === "direct-burial") return mid(NE["direct-burial"]["Simple casket or container"], s.mult);
+              if (s.service === "direct-cremation") return mid(NE["direct-cremation"]["Alternative container"], s.mult);
+              return mid([casketCosts.none.low, casketCosts.none.high], s.mult);
+            },
+            inc: function (s) { return s.service !== "memorial-only" || !!s.casket; },
+            nat: function (s) {
+              if (CASKET_KINDS[s.casket] || (!s.casket && s.service === "traditional")) return { v: 2500, kind: "median", src: "NFDA 2023 median $2,500 (metal burial casket)" };
+              if (s.casket === "rental") return { v: 1095, kind: "median", src: "NFDA 2023 median $1,095 (rental casket)" };
+              if (s.casket === "none" || (!s.casket && (s.service === "cremation-service" || s.service === "direct-cremation"))) return { v: 160, kind: "median", src: "NFDA 2023 median $160 (alternative container)" };
+              return null;
+            },
+            src: "From your casket choice" },
+          { group: "Cemetery, crematory & cash-advance items" },
+          { id: "plot", name: "Cemetery plot",
+            reg: function (s) { return mid(NE.traditional["Cemetery plot"], s.mult); },
+            inc: function (s) { return !!svc(s, "Cemetery plot"); }, src: "Regional est." },
+          { id: "opening", name: "Opening & closing the grave",
+            reg: function (s) { return mid(NE.traditional["Opening & closing"], s.mult); },
+            inc: function (s) { return !!svc(s, "Opening & closing"); }, src: "Regional est." },
+          { id: "vault", name: "Burial vault or grave liner",
+            reg: function (s) { return mid(NE.traditional["Vault or liner"], s.mult); },
+            inc: function (s) { return !!svc(s, "Vault or liner"); },
+            nat: function () { return { v: 1695, kind: "median" }; }, src: "NFDA 2023 median $1,695" },
+          { id: "crematory", name: "Crematory fee",
+            reg: function (s) { return mid(NE["direct-cremation"]["Cremation fee"], s.mult); },
+            inc: function (s) { return !!svc(s, "Cremation fee"); },
+            nat: function () { return { v: 400, kind: "median" }; }, src: "NFDA 2023 median $400" },
+          { id: "certs", name: "Certified death certificates",
+            reg: function (s) { return mid(NE["direct-cremation"]["Certified death certificates"], s.mult); },
+            inc: function () { return true; }, src: "Regional est." },
+          { id: "flowers", name: "Flowers & arrangements",
+            reg: function (s) { return mid([extrasCosts.flowers.low, extrasCosts.flowers.high], s.mult); },
+            inc: function (s) { return !!s.extras.flowers; }, src: "Regional est." },
+          { id: "obituary", name: "Obituary / death notice",
+            reg: function (s) { return mid([extrasCosts.obituary.low, extrasCosts.obituary.high], s.mult); },
+            inc: function (s) { return !!s.extras.obituary; }, src: "Regional est." },
+          { id: "programs", name: "Programs, flowers & obituary package", sub: "As bundled in the quick estimate",
+            reg: function (s) { var k = svc(s, "Flowers, programs, obituary"); return mid(k || NE.traditional["Flowers, programs, obituary"], s.mult); },
+            inc: function (s) { return !!svc(s, "Flowers, programs, obituary") && !s.extras.flowers && !s.extras.obituary; }, src: "Regional est." },
+          { id: "headstone", name: "Headstone / marker",
+            reg: function (s) { return mid([extrasCosts.headstone.low, extrasCosts.headstone.high], s.mult); },
+            inc: function (s) { return !!s.extras.headstone; }, src: "Regional est." },
+          { id: "other", name: "Other cash-advance items", sub: "Long-distance transport, reception",
+            reg: function (s) {
+              var t = 0;
+              if (s.extras.transport) t += mid([extrasCosts.transport.low, extrasCosts.transport.high], s.mult);
+              if (s.extras.reception) t += mid([extrasCosts.reception.low, extrasCosts.reception.high], s.mult);
+              return t || mid([extrasCosts.reception.low, extrasCosts.reception.high], s.mult);
+            },
+            inc: function (s) { return !!(s.extras.transport || s.extras.reception); }, src: "Regional est." }
+        ];
+
+        var rows = {};
+        var built = false;
+        function build() {
+          var html = "";
+          LINES.forEach(function (L) {
+            if (L.group) { html += '<tr class="gpl-group"><th colspan="4" scope="rowgroup">' + L.group + "</th></tr>"; return; }
+            html += '<tr data-line="' + L.id + '">' +
+              '<td class="gpl-cell-name"><span class="gpl-item-name" id="gpl-n-' + L.id + '">' + L.name + "</span>" +
+              (L.sub ? '<span class="gpl-src gpl-sub">' + L.sub + "</span>" : "") +
+              '<span class="gpl-src" data-src></span></td>' +
+              '<td class="gpl-cell-input"><span class="gpl-input-wrap"><span aria-hidden="true">$</span>' +
+              '<input class="gpl-input" type="number" inputmode="numeric" min="0" step="1" id="gpl-i-' + L.id + '" aria-labelledby="gpl-n-' + L.id + ' gplQuoteLbl" /></span>' +
+              (L.decline ? '<label class="gpl-decline"><input type="checkbox" data-decline /> Declining embalming ($0)</label>' : "") +
+              "</td>" +
+              '<td class="gpl-cell-base" data-label="Compared with"></td>' +
+              '<td class="gpl-cell-diff"></td></tr>';
+          });
+          body.innerHTML = html + "";
+          var lbl = document.createElement("span");
+          lbl.id = "gplQuoteLbl"; lbl.className = "sr-only"; lbl.textContent = "your quote in dollars";
+          panel.appendChild(lbl);
+          LINES.forEach(function (L) {
+            if (L.group) return;
+            var tr = body.querySelector('tr[data-line="' + L.id + '"]');
+            var r = { L: L, tr: tr, input: tr.querySelector("input.gpl-input"), decline: tr.querySelector("[data-decline]"),
+              src: tr.querySelector("[data-src]"), base: tr.querySelector(".gpl-cell-base"), diff: tr.querySelector(".gpl-cell-diff"), edited: false };
+            r.input.addEventListener("input", function () { r.edited = true; update(); });
+            if (r.decline) r.decline.addEventListener("change", function () {
+              r.input.disabled = r.decline.checked;
+              r.decline.parentNode.classList.toggle("is-checked", r.decline.checked);
+              if (r.decline.checked) r.input.value = 0; else r.edited = false;
+              update();
+            });
+            rows[L.id] = r;
+          });
+          built = true;
+        }
+
+        function basis() {
+          var b = panel.querySelector('input[name="gplBasis"]:checked');
+          return b ? b.value : "regional";
+        }
+
+        function badge(cls, text) { return '<span class="gpl-badge gpl-badge--' + cls + '">' + text + "</span>"; }
+        function diffBadge(v, b, kind) {
+          var d = v - b;
+          var word = kind === "median" ? "median" : (kind === "est." ? "estimate" : "regional est.");
+          if (d === 0) return badge("ok", "At " + word);
+          if (d < 0) return badge("ok", "\u2212" + money(d) + " below " + word);
+          return badge(d > b * 0.25 ? "high" : "warn", "+" + money(d) + " above " + word);
+        }
+
+        function update() {
+          if (!built) return;
+          var s = state();
+          var mode = basis();
+          var tot = 0, baseTot = 0, over = 0, priced = 0;
+          LINES.forEach(function (L) {
+            if (L.group) return;
+            var r = rows[L.id];
+            var reg = L.reg(s);
+            var inc = L.inc(s);
+            if (r.decline && r.decline.checked) { r.input.value = 0; }
+            else if (!r.edited) r.input.value = inc ? reg : 0;
+            var v = parseFloat(r.input.value);
+            if (!isFinite(v) || v < 0) v = 0;
+            var nat = L.nat ? L.nat(s) : null;
+            var b, kind, srcText;
+            if (mode === "national" && nat) { b = nat.v; kind = nat.kind; }
+            else { b = reg; kind = "regional"; }
+            srcText = nat && nat.src ? nat.src : L.src;
+            r.src.textContent = srcText;
+            r.base.textContent = money(b) + (kind === "median" ? " median" : kind === "est." ? " est." : " regional est.");
+            r.base.setAttribute("data-label", "Compared with");
+            if (r.decline && r.decline.checked) { r.diff.innerHTML = badge("ok", "Declined: $0"); return; }
+            if (v === 0) { r.diff.innerHTML = badge("none", inc ? "$0 entered" : "Not included"); return; }
+            tot += v; baseTot += b; priced++;
+            if (v > b) over++;
+            r.diff.innerHTML = diffBadge(v, b, kind);
+          });
+          var regionName = s.region ? costData[s.region].name : "U.S. average";
+          baseHead.textContent = mode === "national" ? "NFDA median (or est.)" : "Our regional estimate";
+          contextEl.textContent = (s.region ? "Pre-filled for the " + regionName + " region" : "No region chosen yet, so lines use the U.S. average of our regional estimates") +
+            ", " + (s.serviceChosen ? serviceLabels[s.service].toLowerCase() : "traditional funeral with burial until you choose a service type") + ". " +
+            (mode === "national" ? "Lines with no NFDA median are still compared with our regional estimate." : "Regional figures use the same regional cost factors as the quick estimate above.");
+          var d = tot - baseTot;
+          var dCls = d <= 0 ? "ok" : (d > baseTot * 0.25 ? "high" : "warn");
+          var dTxt = priced === 0 ? "No prices entered" : d === 0 ? "At the comparison total" : d < 0 ? "\u2212" + money(d) + " below" : "+" + money(d) + " above";
+          summaryEl.innerHTML = '<div class="gpl-summary-grid">' +
+            '<div><span class="gpl-summary-label">Your itemized total</span><span class="gpl-summary-value">' + money(tot) + "</span></div>" +
+            '<div><span class="gpl-summary-label">' + (mode === "national" ? "National median / est. for the same lines" : "Our estimate for the same lines") + '</span><span class="gpl-summary-value">' + money(baseTot) + "</span></div>" +
+            '<div><span class="gpl-summary-label">Difference</span>' + badge(priced === 0 ? "none" : dCls, dTxt) + "</div></div>" +
+            "<p>" + (priced ? over + " of " + priced + " priced line" + (priced === 1 ? "" : "s") + " above the comparison figure. " : "") +
+            "Only lines with a price count toward either total. A line above the comparison figure is worth a question, not proof of overcharging; prices vary by provider and what each line includes.</p>";
+          var parts = [regionName === "U.S. average" ? "Region: not chosen" : "Region: " + regionName,
+            "Service: " + (s.serviceChosen ? serviceLabels[s.service] : "not chosen"),
+            "Casket: " + (s.casket ? casketSel.options[casketSel.selectedIndex].text : "not chosen"),
+            "Printed " + new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) + " from funeralcostanalyzer.com"];
+          printHead.textContent = parts.join(" \u00b7 ");
+        }
+
+        toggle.addEventListener("click", function () {
+          var open = toggle.getAttribute("aria-expanded") !== "true";
+          if (open && !built) build();
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          panel.hidden = !open;
+          if (open) update();
+        });
+        panel.querySelectorAll('input[name="gplBasis"]').forEach(function (r) { r.addEventListener("change", function () { update(); }); });
+        [regionSel, serviceSel, casketSel].forEach(function (el) { if (el) el.addEventListener("change", function () { update(); }); });
+        if (extrasBox) extrasBox.addEventListener("change", function () { update(); });
+        var resetBtn = document.getElementById("gplReset");
+        if (resetBtn) resetBtn.addEventListener("click", function () {
+          LINES.forEach(function (L) { if (L.group) return; var r = rows[L.id]; r.edited = false; if (r.decline) { r.decline.checked = false; r.input.disabled = false; r.decline.parentNode.classList.remove("is-checked"); } });
+          update();
+        });
+
+        window.fcaPrintCalc = function () {
+          var root = document.documentElement;
+          var gplOpen = !panel.hidden;
+          var estShown = resultDiv && !resultDiv.classList.contains("estimator-result--hidden");
+          if (!gplOpen && !estShown) { window.print(); return; }
+          if (gplOpen) update();
+          root.classList.add("fca-print-calc");
+          if (gplOpen) root.classList.add("fca-print-gpl");
+          var done = function () { root.classList.remove("fca-print-calc", "fca-print-gpl"); window.removeEventListener("afterprint", done); };
+          window.addEventListener("afterprint", done);
+          window.print();
+        };
+      })();
+
       /* Mobile nav toggle */
       var navToggle = document.querySelector(".mobile-nav-toggle");
       var siteNav = document.getElementById("site-nav");
