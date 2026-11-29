@@ -235,7 +235,7 @@
           var lis = cols.map(function (c) { return '<li' + (c[0] === key ? ' class="is-match"' : "") + ">" + c[1] + ": " + esc(rec[c[0]] || "\u2014") + "</li>"; }).join("");
           box.innerHTML = "<h4>State reference: " + esc(rec.State) + " (ZIP " + esc(info.zip) + ")</h4>" +
             '<ul class="est-state-list">' + lis + "</ul>" +
-            "<p>These are this site&#39;s 2026 planning estimates for the whole state, from our <a href=\"national-funeral-cost-index.html\">National Funeral Cost Index</a>. They are package totals, not added to the line items above, not a funeral-home quote and not official NFDA state figures. The burial plot is listed separately. Cities within a state can cost more or less.</p>";
+            "<p>These are this site&#39;s 2026 planning estimates for the whole state, from our <a href=\"national-funeral-cost-index.html\">National Funeral Cost Index</a>. They are package totals, not added to the calculator line items, not a funeral-home quote and not official NFDA state figures. The burial plot is listed separately. Cities within a state can cost more or less.</p>";
           box.hidden = false;
         }
         window.fcaRenderStateBaseline = render;
@@ -525,7 +525,10 @@
           if (open && !built) build();
           toggle.setAttribute("aria-expanded", open ? "true" : "false");
           panel.hidden = !open;
-          if (open) update();
+          if (open) {
+            update();
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         });
         panel.querySelectorAll('input[name="gplBasis"]').forEach(function (r) { r.addEventListener("change", function () { update(); }); });
         [regionSel, serviceSel, casketSel].forEach(function (el) { if (el) el.addEventListener("change", function () { update(); }); });

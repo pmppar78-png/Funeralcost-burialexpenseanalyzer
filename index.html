@@ -2140,7 +2140,7 @@ img {
 .gpl-toggle{white-space:normal;text-align:center;line-height:1.35;width:100%;max-width:34rem;gap:.5rem}
 .gpl-toggle::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-.2rem;flex:0 0 auto;transition:transform .2s ease}
 .gpl-toggle[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:.25rem}
-.gpl-panel{margin-top:var(--space-lg,1.5rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:var(--bg-card,#fffefb);padding:var(--space-lg,1.5rem) var(--space-xl,2rem)}
+.gpl-panel{margin-top:var(--space-lg,1.5rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:var(--bg-card,#fffefb);padding:var(--space-lg,1.5rem) var(--space-xl,2rem);scroll-margin-top:80px}
 .gpl-panel[hidden]{display:none}
 .gpl-panel h3{font-family:var(--font-heading);font-size:1.05rem;color:var(--brown-800,#432818);margin:0 0 .5rem}
 .gpl-panel p,.gpl-context{font-size:.875rem;line-height:1.6}
@@ -2183,7 +2183,7 @@ img {
 .est-zip-status{font-size:.8125rem;line-height:1.5;margin-top:.35rem;color:var(--warm-700,#5e4d3d)}
 .est-zip-status:empty{display:none}
 .est-zip-status .est-zip-err{color:#8f2a1c}
-.est-state-baseline{padding:var(--space-md,1rem) var(--space-xl,2rem);background:var(--warm-50,#faf7f3);border-bottom:1px solid var(--gold-200,#eddcb5);font-size:.8125rem;line-height:1.55;color:var(--warm-700,#5e4d3d)}
+.est-state-baseline{margin-top:var(--space-lg,1.5rem);padding:var(--space-md,1rem) var(--space-xl,2rem);background:var(--warm-50,#faf7f3);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);font-size:.8125rem;line-height:1.55;color:var(--warm-700,#5e4d3d)}
 .est-state-baseline[hidden]{display:none}
 .est-state-baseline h4{font-size:.875rem;font-weight:600;color:var(--brown-700,#5c3a1e);margin:0 0 .35rem}
 .est-state-list{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:.25rem 0;padding:0;list-style:none}
@@ -2191,6 +2191,7 @@ img {
 .est-state-list li.is-match{font-weight:700;color:var(--brown-900,#3b2314)}
 .est-state-baseline p{margin:.3rem 0 0}
 @media (max-width:768px){.est-state-baseline{padding:var(--space-md,1rem) var(--space-lg,1.5rem)}}
+@media (max-width:768px){.gpl-panel{scroll-margin-top:68px}}
 @media (max-width:640px){
   .gpl-panel{padding:var(--space-md,1rem)}
   .gpl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -2215,13 +2216,13 @@ img {
   html.fca-print-calc main > *:not(#calculator){display:none!important}
   html.fca-print-calc main{padding:0!important;margin:0!important;max-width:100%!important}
   html.fca-print-calc #calculator{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:#fff!important}
-  html.fca-print-calc #calculator > *:not(h2):not(#estResult):not(.gpl-compare){display:none!important}
+  html.fca-print-calc #calculator > *:not(h2):not(#estResult):not(#estStateBaseline):not(.gpl-compare){display:none!important}
   html.fca-print-calc #calculator h2{font-size:14pt;margin:0 0 4pt}
   html.fca-print-calc body{font-size:9pt!important;line-height:1.3!important}
   html.fca-print-calc #estResult{margin:0 0 6pt!important;border:1px solid #bbb;border-radius:4pt}
   html.fca-print-calc .estimator-summary,html.fca-print-calc .estimator-breakdown,html.fca-print-calc .estimator-actions{padding:4pt 8pt!important}
   html.fca-print-calc .estimator-save-block{display:none!important}
-  html.fca-print-calc .est-state-baseline{padding:3pt 8pt!important;font-size:7.5pt!important;line-height:1.3}
+  html.fca-print-calc .est-state-baseline{padding:3pt 8pt!important;font-size:7.5pt!important;line-height:1.3;margin:0 0 6pt!important;border:1px solid #bbb;border-radius:4pt}
   html.fca-print-calc .est-state-baseline h4{font-size:8pt;margin:0 0 1pt}
   html.fca-print-calc .est-state-baseline p{margin:1pt 0 0}
   html.fca-print-calc .est-state-list{margin:0}
@@ -2687,6 +2688,8 @@ img {
         </div>
       </div>
 
+      <div class="est-state-baseline" id="estStateBaseline" hidden></div>
+
       <button type="button" class="btn-primary calculator-button" id="estButton">
         Show cost estimate
       </button>
@@ -2699,7 +2702,6 @@ img {
           </div>
           <p class="small muted" id="estSummaryNote">Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.</p>
           </div>
-        <div class="est-state-baseline" id="estStateBaseline" hidden></div>
         <div class="estimator-breakdown">
           <h4>Line-item breakdown</h4>
           <div class="estimator-line-items" id="estLineItems"></div>
@@ -3501,7 +3503,7 @@ img {
      has loaded and the browser is idle, whichever comes first. */
   (function(){
     var started=false;
-    function start(){ if(started) return; started=true; var s=document.createElement('script'); s.src='calculator.js'; document.body.appendChild(s); }
+    function start(){ if(started) return; started=true; var s=document.createElement('script'); s.src='calculator.js?v=20261129c'; document.body.appendChild(s); }
     var calc=document.getElementById('calculator');
     if(calc && 'IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ io.disconnect(); start(); return; } } },{rootMargin:'400px 0px'});

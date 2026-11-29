@@ -22,7 +22,7 @@ var MAX_FRONTEND_MESSAGES = 20;
 var MAX_MESSAGE_CHARS = 8000;
 
 var AUDIT_PROMPT =
-  "Please audit this funeral home quote or General Price List.\n\n" +
+  "Please check this funeral home quote or General Price List.\n\n" +
   "I have removed names of the deceased, the family, and any account numbers.\n\n" +
   "State (if known): \n" +
   "Service type (if known): traditional burial / viewing + cremation / direct cremation / other:\n\n" +
@@ -277,7 +277,7 @@ function showWelcomeMessage() {
     "- \"We were quoted $9,000 and it feels high. What should I ask?\"\n" +
     "- \"What help exists when we can't afford a funeral?\"\n" +
     "- \"Is this preneed contract a good idea?\"\n\n" +
-    "If you have a funeral home quote or General Price List, use the \"Audit a Funeral Home Quote / GPL\" button above the box, paste the itemized text, and remove names first.\n\n" +
+    "If you have a funeral home quote or General Price List, use the \"Check a Funeral Home Quote / GPL\" button above the box, paste the itemized text, and remove names first.\n\n" +
     "If you prefer, tap one of the suggested questions below, or just tell me a little about your situation in your own words.";
 
   appendMessage("assistant", welcomeText);
