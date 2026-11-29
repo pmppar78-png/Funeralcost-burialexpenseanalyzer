@@ -446,8 +446,20 @@
           if (gplOpen) root.classList.add("fca-print-gpl");
           var done = function () { root.classList.remove("fca-print-calc", "fca-print-gpl"); window.removeEventListener("afterprint", done); };
           window.addEventListener("afterprint", done);
+          /* Fallback for browsers that never fire afterprint: clear on the next tap or key. */
+          setTimeout(function () { document.addEventListener("pointerdown", done, { once: true }); document.addEventListener("keydown", done, { once: true }); }, 0);
           window.print();
         };
+        /* Route the existing "Print This Estimate" button (and the panel's copy) through the
+           one-page calculator print; the inline window.print() stays as the no-JS fallback. */
+        var printBtns = [document.getElementById("gplPrint")];
+        if (resultDiv) printBtns.push(resultDiv.querySelector(".estimator-save-block button"));
+        printBtns.forEach(function (btn) {
+          if (!btn) return;
+          btn.onclick = null;
+          btn.removeAttribute("onclick");
+          btn.addEventListener("click", function () { window.fcaPrintCalc(); });
+        });
       })();
 
       /* Mobile nav toggle */
