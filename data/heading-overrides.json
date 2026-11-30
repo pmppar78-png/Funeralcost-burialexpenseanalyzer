@@ -3771,6 +3771,12 @@
       "from": "Washington Direct Cremation Starts at $2,100",
       "to": "Washington Direct Cremation Typically Costs About $2,100",
       "tag": "h2"
+    },
+    {
+      "id": "",
+      "from": "Notes on Medical Lake and the Rest of Washington",
+      "to": "Lowering a Washington Cremation Bill",
+      "tag": "h2"
     }
   ],
   "funeral-costs-alabama.html": [
@@ -5035,6 +5041,12 @@
       "from": "Charlotte and Raleigh Are Metro-Adjusted; Greensboro and Durham Have No Separate Sourced Figure",
       "to": "Charlotte and Raleigh Are Metro-Adjusted; Greensboro and Durham Are Not",
       "tag": "h2"
+    },
+    {
+      "id": "regional-context",
+      "from": "How North Carolina Differs from Its South Neighbors",
+      "to": "Embalming Pressure in a North Carolina Summer",
+      "tag": "h2"
     }
   ],
   "funeral-costs-ohio.html": [
@@ -5389,6 +5401,12 @@
       "from": "Five things to settle before signing in South Carolina",
       "to": "Five Things to Settle Before Signing in South Carolina",
       "tag": "h3"
+    },
+    {
+      "id": "",
+      "from": "Notes on Columbia and the Rest of South Carolina",
+      "to": "South Carolina&rsquo;s Three National Cemeteries",
+      "tag": "h3"
     }
   ],
   "funeral-costs-virginia.html": [
@@ -5523,6 +5541,12 @@
       "from": "What Pushes a Virginia Funeral Bill up or Down",
       "to": "Virginia Beach and Arlington Quotes Run Above Small-Town Prices",
       "tag": "h2"
+    },
+    {
+      "id": "detailed-guides",
+      "from": "Notes on Virginia Virginia and the Rest of Virginia",
+      "to": "Where to Read More on Virginia Cremation and Burial",
+      "tag": "h2"
     }
   ],
   "funeral-costs-washington.html": [
@@ -5627,6 +5651,12 @@
       "from": "Five Washington steps",
       "to": "Five Washington Steps",
       "tag": "h3"
+    },
+    {
+      "id": "detailed-guides",
+      "from": "Notes on Washington Three and the Rest of Washington",
+      "to": "Washington Cremation and Burial in More Depth",
+      "tag": "h2"
     }
   ],
   "funeral-costs-west-virginia.html": [
@@ -5700,6 +5730,12 @@
       "id": "what-to-do",
       "from": "What to Do When Planning a Funeral in West Virginia",
       "to": "Planning a Funeral in West Virginia: Where to Start",
+      "tag": "h2"
+    },
+    {
+      "id": "death-certificates",
+      "from": "Notes on Charleston and the Rest of West Virginia",
+      "to": "West Virginia Death Certificates: $12 a Copy",
       "tag": "h2"
     }
   ],
@@ -6463,6 +6499,18 @@
       "from": "Compare at least two Wyoming cremation prices, starting near $1,500",
       "to": "Compare at Least Two Wyoming Cremation Prices, Starting Near $1,500",
       "tag": "h3"
+    },
+    {
+      "id": "cost-factors",
+      "from": "Notes on Cheyenne and the Rest of Wyoming",
+      "to": "Why Wyoming Quotes Vary: Distance and Mileage",
+      "tag": "h2"
+    },
+    {
+      "id": "",
+      "from": "Notes on Cheyenne National and the Rest of Wyoming",
+      "to": "Cheyenne National and Oregon Trail Veterans Cemeteries",
+      "tag": "h3"
     }
   ],
   "burial-costs-vermont.html": [
@@ -6660,6 +6708,12 @@
       "id": "",
       "from": "Help Paying for a Funeral in New York",
       "to": "New York City HRA Can Pay up to $1,700 Toward a Cremation",
+      "tag": "h3"
+    },
+    {
+      "id": "",
+      "from": "Notes on Calverton and the Rest of New York",
+      "to": "Calverton, Bath and Saratoga: Free Niches for New York Veterans",
       "tag": "h3"
     }
   ],
@@ -7040,6 +7094,12 @@
       "id": "",
       "from": "If Money Is Short, the Texas County Indigent-Services Office Should Be the First Call",
       "to": "If Money Is Short, Call the Texas County Indigent-Services Office",
+      "tag": "h3"
+    },
+    {
+      "id": "",
+      "from": "Notes on Killeen and the Rest of Texas",
+      "to": "Texas&rsquo;s Five VA National Cemeteries",
       "tag": "h3"
     }
   ],
@@ -7569,6 +7629,12 @@
       "from": "A veteran in Nebraska may qualify for Omaha National Cemetery",
       "to": "A Veteran in Nebraska May Qualify for Omaha National Cemetery",
       "tag": "h3"
+    },
+    {
+      "id": "detailed-guides",
+      "from": "Notes on Nebraska Nebraska and the Rest of Nebraska",
+      "to": "Nebraska&rsquo;s Cremation and Burial Pages",
+      "tag": "h2"
     }
   ],
   "funeral-costs-oregon.html": [
@@ -7655,6 +7721,18 @@
       "from": "Willamette National Cemetery for eligible Oregon veterans",
       "to": "Willamette National Cemetery for Eligible Oregon Veterans",
       "tag": "h3"
+    },
+    {
+      "id": "detailed-guides",
+      "from": "Notes on Oregon Nearly and the Rest of Oregon",
+      "to": "Oregon Guides for Cremation and Burial",
+      "tag": "h2"
+    },
+    {
+      "id": "payment-help",
+      "from": "Notes on Medicaid and the Rest of Oregon",
+      "to": "Oregon&rsquo;s Indigent Disposition Program and Other Help",
+      "tag": "h2"
     }
   ],
   "funeral-costs-pennsylvania.html": [
@@ -9623,6 +9701,12 @@
       "from": "Build North Carolina's 24-hour Wait (N.C.G.S. 90-210.129, 130A-388) into Travel and Memorial Plans",
       "to": "Build North Carolina's 24-Hour Wait Into Travel and Memorial Plans",
       "tag": "h3"
+    },
+    {
+      "id": "death-certificates",
+      "from": "Notes on Raleigh and the Rest of North Carolina",
+      "to": "Getting North Carolina Death Certificates After a Cremation",
+      "tag": "h2"
     }
   ],
   "cremation-costs-rhode-island.html": [
@@ -10499,6 +10583,12 @@
       "from": "Notes on Abraham Lincoln and the rest of Illinois",
       "to": "Notes on Abraham Lincoln and the Rest of Illinois",
       "tag": "h3"
+    },
+    {
+      "id": "",
+      "from": "Notes on Abraham Lincoln and the Rest of Illinois",
+      "to": "Free Inurnment at Illinois National Cemeteries",
+      "tag": "h3"
     }
   ],
   "cremation-costs-pennsylvania.html": [
@@ -10943,6 +11033,12 @@
       "from": "A Short New Mexico Checklist",
       "to": "Collect a General Price List From Each New Mexico Home",
       "tag": "h3"
+    },
+    {
+      "id": "death-certificates",
+      "from": "Notes on Santa Fe and the Rest of New Mexico",
+      "to": "Ordering New Mexico Death Certificates",
+      "tag": "h2"
     }
   ],
   "funeral-costs-massachusetts.html": [
@@ -12427,6 +12523,18 @@
       "from": "Ask the Iowa County General Assistance Office What It Pays Before Any Contract Is Signed",
       "to": "Ask the Iowa County General Assistance Office What It Pays",
       "tag": "h3"
+    },
+    {
+      "id": "death-certificates",
+      "from": "Notes on Des Moines and the Rest of Iowa",
+      "to": "Iowa Death Certificates: $20 per Copy",
+      "tag": "h2"
+    },
+    {
+      "id": "payment-help",
+      "from": "Notes on Linn County and the Rest of Iowa",
+      "to": "County Burial Help in Iowa",
+      "tag": "h2"
     }
   ],
   "funeral-costs-illinois.html": [
@@ -12519,6 +12627,12 @@
       "from": "An Illinois checklist",
       "to": "An Illinois Checklist",
       "tag": "h3"
+    },
+    {
+      "id": "detailed-guides",
+      "from": "Notes on Illinois Illinois and Illinois An",
+      "to": "Illinois Cremation and Burial Pages",
+      "tag": "h2"
     }
   ],
   "funeral-costs-washington-dc.html": [
@@ -12711,6 +12825,12 @@
       "from": "Ask Which Kentucky Coroner Will Sign Section D, and Whether the Fiscal Court Covers Unclaimed Cremations",
       "to": "Ask Which Kentucky Coroner Will Sign Section D",
       "tag": "h3"
+    },
+    {
+      "id": "",
+      "from": "Notes on Camp Nelson and the Rest of Kentucky",
+      "to": "Kentucky National Cemeteries for a Cremated Veteran",
+      "tag": "h3"
     }
   ],
   "funeral-costs-maryland.html": [
@@ -12767,6 +12887,12 @@
       "from": "Before You Sign in Maryland",
       "to": "Maryland Prepaying Is Regulated by Md. Health Occ. \u00a7 7-405",
       "tag": "h3"
+    },
+    {
+      "id": "detailed-guides",
+      "from": "Notes on Maryland Maryland and the Rest of Maryland",
+      "to": "Maryland Cremation and Burial Guides",
+      "tag": "h2"
     }
   ],
   "cremation-costs-louisiana.html": [
@@ -12897,6 +13023,12 @@
       "from": "Ask How Long a Virginia Medical Examiner's Authorization Usually Takes Before Setting a Memorial Date",
       "to": "Ask How Long a Virginia Medical Examiner Authorization Usually Takes",
       "tag": "h3"
+    },
+    {
+      "id": "death-certificates",
+      "from": "Notes on Va and the Rest of Virginia",
+      "to": "What Death Certificates Add to a Virginia Cremation",
+      "tag": "h2"
     }
   ],
   "funeral-costs-tennessee.html": [
