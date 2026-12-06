@@ -32,6 +32,29 @@ var AUDIT_PROMPT =
    Linkify — handles plain URLs and markdown-style [text](url)
    ---------------------------------------------------------- */
 
+function isAffiliateUrl(url) {
+  try {
+    var decoded = String(url).replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+    var u = new URL(decoded);
+    var host = u.hostname.replace(/^www\./, "").toLowerCase();
+    var q = u.search || "";
+    if (/(^|\.)(sjv\.io|onepath\.io)$/.test(host)) return true;
+    if (/(^|\.)amazon\.com$/.test(host) && /[?&]tag=/.test(q)) return true;
+    if (/[?&]rfsn=/.test(q)) return true;
+    if (host === "lawdepot.com" && /[?&]pid=/.test(q)) return true;
+    if (host === "pulvisurns.com" && /[?&]ref=/.test(q)) return true;
+    return false;
+  } catch (e) {
+    return false;
+  }
+}
+
+function linkRel(url) {
+  var tokens = ["nofollow", "noopener", "noreferrer"];
+  if (isAffiliateUrl(url) && tokens.indexOf("sponsored") === -1) tokens.unshift("sponsored");
+  return tokens.join(" ");
+}
+
 function linkify(text) {
   if (!text) return "";
 
@@ -44,7 +67,7 @@ function linkify(text) {
   // Handle markdown-style links: [text](url)
   escaped = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (match, linkText, url) {
     var safeUrl = url.replace(/"/g, "&quot;");
-    return '<a href="' + safeUrl + '" target="_blank" rel="nofollow noopener noreferrer">' + linkText + '</a>';
+    return '<a href="' + safeUrl + '" target="_blank" rel="' + linkRel(safeUrl) + '">' + linkText + '</a>';
   });
 
   // Handle markdown bold: **text**
@@ -56,7 +79,7 @@ function linkify(text) {
     // Clean trailing punctuation that's likely not part of the URL
     var cleanUrl = safeUrl.replace(/[.,;:!?)]+$/, "");
     var trailing = safeUrl.slice(cleanUrl.length);
-    return prefix + '<a href="' + cleanUrl + '" target="_blank" rel="nofollow noopener noreferrer">' + cleanUrl + '</a>' + trailing;
+    return prefix + '<a href="' + cleanUrl + '" target="_blank" rel="' + linkRel(cleanUrl) + '">' + cleanUrl + '</a>' + trailing;
   });
 
   // Convert newlines to <br> for proper display
