@@ -1246,23 +1246,9 @@ a:hover {
 <script>
 (function(){
   if(typeof gtag!=='function')return;
-  document.querySelectorAll('a[rel*="sponsored"]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var host=(this.hostname||'').replace(/^www\./,'');
-      var brands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns'};
-      var brand=this.getAttribute('data-brand')||brands[host]||host||'unknown';
-      gtag('event','affiliate_click',{link_url:this.href,link_text:this.textContent.trim().substring(0,50),partner:this.hostname||'unknown',brand:brand,page_path:location.pathname});
-    });
-  });
   document.querySelectorAll('.btn-primary,.cta-banner a,.btn-hero').forEach(function(a){
     a.addEventListener('click',function(){
       gtag('event','cta_click',{link_url:this.href||'',link_text:this.textContent.trim().substring(0,50),page_path:location.pathname});
-    });
-  });
-  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
-    if(a.getAttribute('rel')&&a.getAttribute('rel').indexOf('sponsored')>-1)return;
-    a.addEventListener('click',function(){
-      gtag('event','outbound_click',{link_url:this.href,link_text:this.textContent.trim().substring(0,50),page_path:location.pathname});
     });
   });
   document.querySelectorAll('form[data-netlify="true"]').forEach(function(f){
