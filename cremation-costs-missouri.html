@@ -1223,6 +1223,11 @@ img {
       </div>
 
       <p class="guide-intro">Just over half of Missouri families, about 52% on our figures, now choose cremation, 11.4 points under the 63.4% national rate NFDA projected for 2025. Most of the saving comes from leaving out embalming and a public viewing, which a traditional burial nearly always includes. Our estimate puts direct cremation at about $1,600 in Missouri and cremation with a full service at about $5,500. Below are those prices, Missouri's rules on who may authorize a cremation, and what a county will pay when no one claims the body.</p>
+      <div class="methodology-note qa-r3" id="quick-answer">
+        <p><strong>Quick answer:</strong> We estimate a Missouri direct cremation at about <strong>$1,600</strong> (usually $1,120 to $2,240) and a funeral followed by cremation at about <strong>$5,500</strong>. Posted price lists show how wide the real spread is. <a href="https://cdn.newcomer.com/prod/price-lists/St%20Louis%20GPL.pdf" target="_blank" rel="noopener">Newcomer&rsquo;s St. Louis list</a> (effective August 31, 2026) prices direct cremation at $1,495 with a container you supply and $1,690 with its cardboard container. <a href="https://cremationenterprises.com/wp-content/uploads/General-Price-List-Missouri.pdf" target="_blank" rel="noopener">Cremation Enterprises in Independence</a>, in the Kansas City area (effective November 4, 2026), charges $1,595 and $1,760. <a href="https://www.dignitymemorial.com/funeral-homes/missouri/st-louis/hoffmeister-colonial-mortuary/4722/funeral-price-list" target="_blank" rel="noopener">Hoffmeister Colonial Mortuary in St. Louis</a> starts its direct cremation range at $2,195 on its October 22, 2026 list.</p>
+        <p>Missouri sets no fixed waiting period. Before a cremation, the crematory needs written authorization from the person with the right to decide (RSMo &sect; 194.119) and a death certificate already filed with the local registrar (RSMo 193.175). Certified copies cost $14 for the first and $11 for each extra one ordered at the same time. Jump to the <a href="#cremation-clearance">death certificate rule</a>, <a href="#death-certificates">ordering certificates</a>, <a href="#state-oversight">county-paid cremation and the state board</a> or the <a href="#faq">FAQ</a>.</p>
+      </div>
+
 
       <div class="stat-highlights">
         <div class="stat-box"><span class="stat-number">$1,600</span><span class="stat-label">Direct Cremation</span></div>
@@ -1376,26 +1381,40 @@ img {
   <script>
 (function(){
   if(typeof gtag!=='function')return;
-  // Track affiliate link clicks (rel="sponsored")
-  document.querySelectorAll('a[rel*="sponsored"]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var host=(this.hostname||'').replace(/^www\./,'');
-      var brands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns'};
-      var brand=this.getAttribute('data-brand')||brands[host]||host||'unknown';
-      gtag('event','affiliate_click',{link_url:this.href,link_text:this.textContent.trim().substring(0,50),partner:this.hostname||'unknown',brand:brand,page_path:location.pathname});
-    });
-  });
+  // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
+  // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
+  // Reads each link's address only; it never changes a link.
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer'};
+  function fcaIsAff(a,u,host){
+    if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
+    if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
+    var q=u.search||'';
+    if(/(^|\.)amazon\.com$/.test(host)&&/[?&]tag=/.test(q))return true;
+    if(/[?&]rfsn=/.test(q))return true;
+    if(host==='lawdepot.com'&&/[?&]pid=/.test(q))return true;
+    if(host==='pulvisurns.com'&&/[?&]ref=/.test(q))return true;
+    return false;
+  }
+  function fcaLinkClick(e){
+    if(e.type==='auxclick'&&e.button!==1)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(!/^https?:$/.test(u.protocol)||u.hostname===location.hostname)return;
+    var host=u.hostname.replace(/^www\./,'');
+    var txt=(a.textContent||'').trim().substring(0,50);
+    if(fcaIsAff(a,u,host)){
+      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
+    }else if(a.getAttribute('target')==='_blank'){
+      gtag('event','outbound_click',{link_url:u.href,link_domain:host,link_text:txt,page_path:location.pathname,transport_type:'beacon'});
+    }
+  }
+  document.addEventListener('click',fcaLinkClick,true);
+  document.addEventListener('auxclick',fcaLinkClick,true);
   // Track CTA clicks
   document.querySelectorAll('.btn-primary,.cta-banner a,.btn-hero').forEach(function(a){
     a.addEventListener('click',function(){
       gtag('event','cta_click',{link_url:this.href||'',link_text:this.textContent.trim().substring(0,50),page_path:location.pathname});
-    });
-  });
-  // Track outbound link clicks
-  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
-    if(a.getAttribute('rel')&&a.getAttribute('rel').indexOf('sponsored')>-1)return;
-    a.addEventListener('click',function(){
-      gtag('event','outbound_click',{link_url:this.href,link_text:this.textContent.trim().substring(0,50),page_path:location.pathname});
     });
   });
   // Track Netlify form submissions

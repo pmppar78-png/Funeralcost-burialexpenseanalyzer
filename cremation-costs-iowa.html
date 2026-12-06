@@ -1223,6 +1223,11 @@ img {
       </div>
 
       <p class="guide-intro">About half of Iowa deaths, 50%, now end in cremation, and direct cremation near $1,500 sits far below the $6,700 typical of a full traditional funeral. Iowa defines cremation in <a href="https://www.legis.iowa.gov/docs/code/156.pdf" target="_blank" rel="nofollow noopener">Iowa Code §156.1</a> as reducing remains to bone fragments by heat and flame. For unclaimed ashes, <a href="https://www.legis.iowa.gov/docs/code/144.pdf" target="_blank" rel="nofollow noopener">§144.27</a> lets a funeral director, after 180 days, ask the Department of Veterans Affairs whether the person was a veteran eligible for a veterans cemetery. The sections below cover Iowa prices and rules.</p>
+      <div class="methodology-note qa-r3" id="quick-answer">
+        <p><strong>Quick answer:</strong> We estimate an Iowa direct cremation at about <strong>$1,500</strong> (usually $1,050 to $2,100) and a funeral followed by cremation at about $5,400, but posted prices at full-service homes can sit well above that. <a href="https://stewartbaxter.com/wp-content/uploads/SB-General-Price-List-Web-HQ.pdf" target="_blank" rel="noopener">Cremation Simplicity by Stewart Baxter in Cedar Rapids</a> (prices effective July 1, 2026) lists direct cremation at $2,826.80 with a container you supply and $3,021.80 with its cardboard container, both including the medical examiner&rsquo;s permit. That gap is why calling a cremation-only provider as well as a funeral home is worth the time.</p>
+        <p>Iowa sets no waiting period, but a county or state medical examiner must issue a cremation permit first, and its fee is capped at $75 (Iowa Code &sect; 331.805(3)(b)). Only a licensed funeral director may arrange the cremation. Each certified death certificate costs $20. Jump to the <a href="#cremation-clearance">medical examiner permit</a>, <a href="#death-certificates">death certificate fees</a> or the <a href="#faq">FAQ</a>.</p>
+      </div>
+
 
       <div class="stat-highlights">
         <div class="stat-box"><span class="stat-number">$1,500</span><span class="stat-label">Direct Cremation</span></div>
@@ -1256,7 +1261,7 @@ img {
       </div>
       <figure class="data-chart"><img class="chart-wide" src="charts/cremation-costs-iowa.svg" alt="Range chart of Iowa cremation items and 2026 estimates. Direct cremation $1,050 to $2,100; Cremation with service $4,320 to $7,020; Basic urn $25 to $3,000 or more; Memorial service $0 to $5,000; Cremation jewelry $20 to $2,000 or more; Scattering service $0 to $1,500." width="680" height="244" loading="lazy" decoding="async" /><img class="chart-narrow" src="charts/cremation-costs-iowa-m.svg" alt="" width="360" height="390" loading="lazy" decoding="async" aria-hidden="true" /></figure>
 
-      <h2>Spending Less on an Iowa Cremation ($75,)</h2>
+      <h2>Spending Less on an Iowa Cremation</h2>
       <p>Two ways to keep the cost down:</p>
       <ul>
         <li data-state-fact="1"><strong>Compare three written price lists.</strong> An Iowa funeral home must give out its General Price List, and the direct cremation line is the one to set beside the others.</li><li data-state-fact="1"><strong>Ask for the direct cremation price alone.</strong> Iowa homes sometimes fold it into a package, so ask what the plain cremation costs and whether the medical examiner's permit fee, up to $75, is included.</li>
@@ -1372,26 +1377,40 @@ img {
   <script>
 (function(){
   if(typeof gtag!=='function')return;
-  // Track affiliate link clicks (rel="sponsored")
-  document.querySelectorAll('a[rel*="sponsored"]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var host=(this.hostname||'').replace(/^www\./,'');
-      var brands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns'};
-      var brand=this.getAttribute('data-brand')||brands[host]||host||'unknown';
-      gtag('event','affiliate_click',{link_url:this.href,link_text:this.textContent.trim().substring(0,50),partner:this.hostname||'unknown',brand:brand,page_path:location.pathname});
-    });
-  });
+  // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
+  // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
+  // Reads each link's address only; it never changes a link.
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer'};
+  function fcaIsAff(a,u,host){
+    if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
+    if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
+    var q=u.search||'';
+    if(/(^|\.)amazon\.com$/.test(host)&&/[?&]tag=/.test(q))return true;
+    if(/[?&]rfsn=/.test(q))return true;
+    if(host==='lawdepot.com'&&/[?&]pid=/.test(q))return true;
+    if(host==='pulvisurns.com'&&/[?&]ref=/.test(q))return true;
+    return false;
+  }
+  function fcaLinkClick(e){
+    if(e.type==='auxclick'&&e.button!==1)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(!/^https?:$/.test(u.protocol)||u.hostname===location.hostname)return;
+    var host=u.hostname.replace(/^www\./,'');
+    var txt=(a.textContent||'').trim().substring(0,50);
+    if(fcaIsAff(a,u,host)){
+      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
+    }else if(a.getAttribute('target')==='_blank'){
+      gtag('event','outbound_click',{link_url:u.href,link_domain:host,link_text:txt,page_path:location.pathname,transport_type:'beacon'});
+    }
+  }
+  document.addEventListener('click',fcaLinkClick,true);
+  document.addEventListener('auxclick',fcaLinkClick,true);
   // Track CTA clicks
   document.querySelectorAll('.btn-primary,.cta-banner a,.btn-hero').forEach(function(a){
     a.addEventListener('click',function(){
       gtag('event','cta_click',{link_url:this.href||'',link_text:this.textContent.trim().substring(0,50),page_path:location.pathname});
-    });
-  });
-  // Track outbound link clicks
-  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
-    if(a.getAttribute('rel')&&a.getAttribute('rel').indexOf('sponsored')>-1)return;
-    a.addEventListener('click',function(){
-      gtag('event','outbound_click',{link_url:this.href,link_text:this.textContent.trim().substring(0,50),page_path:location.pathname});
     });
   });
   // Track Netlify form submissions
