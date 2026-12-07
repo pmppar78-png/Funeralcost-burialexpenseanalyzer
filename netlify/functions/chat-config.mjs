@@ -2,9 +2,9 @@
 // The system prompt and resource map live here instead of script.js so the
 // public can't rewrite them.
 //
-// AFFILIATE IDS: none of these URLs carry a tracking ID yet. When the owner is
-// approved for a program, paste the tracked link from that network's dashboard
-// into `url`. Don't guess a parameter format.
+// AFFILIATE IDS: paste the tracked link from the network dashboard into `url` when a
+// program is approved. Don't guess a parameter format. Trust & Will uses only the
+// four sjv.io links listed below (never Pz7gKe).
 
 export const LINK_MAP = [
   // Retail (commercial; affiliate programs may exist, none configured)
@@ -22,8 +22,12 @@ export const LINK_MAP = [
   { name: "Parting.com", url: "https://www.parting.com", topics: ["compare funeral home prices in some areas"], affiliate: false, trackingId: null },
   { name: "Ever Loved", url: "https://everloved.com", topics: ["memorial website", "planning tools", "fundraising"], affiliate: false, trackingId: null },
 
-  // Wills and life insurance. Plain links only: no tracking ID until a program is approved.
-  { name: "Trust & Will", url: "https://trustandwill.com", topics: ["wills", "estate planning"], affiliate: false, trackingId: null },
+  // Wills, trusts, probate (Trust & Will approved Dec 6, 2026; Impact campaign 11883).
+  // Use only these four tracked URLs. Never use https://trustandwill.sjv.io/Pz7gKe.
+  { name: "Trust & Will", url: "https://trustandwill.sjv.io/Gb7kZE", topics: ["wills", "estate planning", "trusts"], affiliate: true, trackingId: "Gb7kZE" },
+  { name: "Trust & Will last will", url: "https://trustandwill.sjv.io/VO7K6R", topics: ["wills", "making a will", "estate planning"], affiliate: true, trackingId: "VO7K6R" },
+  { name: "Trust & Will living trust", url: "https://trustandwill.sjv.io/Jk7AmQ", topics: ["trusts", "living trust", "estate planning"], affiliate: true, trackingId: "Jk7AmQ" },
+  { name: "Trust & Will probate help", url: "https://trustandwill.sjv.io/ZV7zyR", topics: ["probate", "executor", "after a death"], affiliate: true, trackingId: "ZV7zyR" },
   { name: "Ethos", url: "https://www.ethos.com", topics: ["burial insurance", "final expense insurance", "life insurance"], affiliate: false, trackingId: null },
 
   // Free / official (never affiliate)

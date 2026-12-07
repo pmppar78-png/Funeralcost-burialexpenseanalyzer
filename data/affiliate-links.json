@@ -687,7 +687,7 @@
       "trackingUrl": "https://www.pulvisurns.com/?ref=mgqlofwa&utm_campaign=goaffpro&utm_medium=social&utm_source=affiliate",
       "status": "active",
       "network": "GoAffPro",
-      "notes": "Referral link verified HTTP 200 on 2026-11-12. Buyer code PAULPARADIS takes 6% off; publisher commission up to 6% per the official program page (another section on that page says 8% — use 6% until confirmed in the dashboard). Homepage tracking URL only; do not invent deep links."
+      "notes": "Referral link verified HTTP 200 on 2026-11-12. Buyer code PAULPARADIS takes 6% off; publisher commission up to 6% per the official program page (another section on that page says 8% \u2014 use 6% until confirmed in the dashboard). Homepage tracking URL only; do not invent deep links."
     },
     "Cremation Club": {
       "hosts": [
@@ -708,6 +708,17 @@
       "status": "active",
       "network": "Impact",
       "notes": "Approved Nov 16, 2026; 30% per Paul. Link ends in capital O (verified 302 to rocketlawyer.onepath.io/c/6619253/4082760/59223). Placed on estate-planning-costs, probate-process-costs, what-to-do-when-someone-dies. Nov 19, 2026: added a next-steps link on social-security-death-benefit."
+    },
+    "Trust & Will": {
+      "hosts": [
+        "trustandwill.com",
+        "trustandwill.sjv.io"
+      ],
+      "destination": "https://trustandwill.com/",
+      "trackingUrl": "https://trustandwill.sjv.io/Gb7kZE",
+      "status": "active",
+      "network": "Impact",
+      "notes": "Approved Dec 6, 2026 (Impact campaign 11883, media property funeralcostanalyzer.com). 10% of sale for Purchase and Probate Sale, 30-day cookie. Four tracked links only: homepage https://trustandwill.sjv.io/Gb7kZE, will https://trustandwill.sjv.io/VO7K6R (trustandwill.com/will/), trust https://trustandwill.sjv.io/Jk7AmQ (trustandwill.com/trust/), probate https://trustandwill.sjv.io/ZV7zyR (trustandwill.com/probate). NEVER use https://trustandwill.sjv.io/Pz7gKe (created before the property was selected). Deep links placed by hand on estate-planning-costs, end-of-life-planning-checklist, probate-process-costs, and what-to-do-when-someone-dies. apply-affiliate-links.cjs only rewrites homepage links, so the four path-specific sjv.io URLs are left alone."
     },
     "FlowerShopping.com": {
       "hosts": [

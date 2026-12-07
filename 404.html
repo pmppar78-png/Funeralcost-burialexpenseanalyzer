@@ -905,7 +905,7 @@ a:hover {
   // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
   // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
   // Reads each link's address only; it never changes a link.
-  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer'};
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will'};
   function fcaIsAff(a,u,host){
     if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
     if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
