@@ -100,7 +100,7 @@ function strongest(kind) {
     : 'Florida, Ohio, Pennsylvania, Tennessee and Georgia get the most burial searches on this site, and the veterans page answers the question we hear most about free graves:';
   return `<h2 id="most-read">${kind === 'cremation' ? 'Where Readers Start With Cremation' : 'Burial Pages Families Use Most'}</h2>
       <p>${intro}</p>
-      <ul>${L.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>`;
+      <ul>${L.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>${kind === 'burial' ? '\n      <p class="ctx-links-1210">Two of those guides list what individual cemeteries post for a grave: <a href="burial-costs-ohio.html#columbus-plot-prices">Ohio cemetery plot prices</a> from Columbus, Cincinnati and township cemeteries, and <a href="burial-costs-tennessee.html#tennessee-plot-prices">Tennessee burial plot prices</a> from cemeteries in Nashville, Memphis and Chattanooga, with a line-by-line list of Tennessee burial fees.</p>' : ''}`;
 }
 
 const num = x => Number(x.replace(/[$,]/g, ''));
