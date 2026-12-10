@@ -28,6 +28,14 @@ export const LINK_MAP = [
   { name: "Trust & Will last will", url: "https://trustandwill.sjv.io/VO7K6R", topics: ["wills", "making a will", "estate planning"], affiliate: true, trackingId: "VO7K6R" },
   { name: "Trust & Will living trust", url: "https://trustandwill.sjv.io/Jk7AmQ", topics: ["trusts", "living trust", "estate planning"], affiliate: true, trackingId: "Jk7AmQ" },
   { name: "Trust & Will probate help", url: "https://trustandwill.sjv.io/ZV7zyR", topics: ["probate", "executor", "after a death"], affiliate: true, trackingId: "ZV7zyR" },
+  // Legal form templates (US Legal Forms, Impact program 15965, joined/active, deep links allowed).
+  // Use only these six tracked URLs, exactly as generated in the Impact dashboard on Dec 10, 2026. Never build a sjv.io URL by hand.
+  { name: "US Legal Forms", url: "https://uslegalforms.sjv.io/Pz54QQ", topics: ["legal forms", "estate planning", "wills", "power of attorney", "living will", "probate", "small estate"], affiliate: true, trackingId: "Pz54QQ" },
+  { name: "US Legal Forms last will and testament", url: "https://uslegalforms.sjv.io/enmg0z", topics: ["wills", "making a will", "estate planning"], affiliate: true, trackingId: "enmg0z" },
+  { name: "US Legal Forms power of attorney", url: "https://uslegalforms.sjv.io/L094LM", topics: ["power of attorney", "durable power of attorney", "estate planning"], affiliate: true, trackingId: "L094LM" },
+  { name: "US Legal Forms living will / health care directive", url: "https://uslegalforms.sjv.io/qWPZKY", topics: ["living will", "advance directive", "health care directive"], affiliate: true, trackingId: "qWPZKY" },
+  { name: "US Legal Forms small estate", url: "https://uslegalforms.sjv.io/xJ1QK1", topics: ["small estate affidavit", "small estate", "after a death"], affiliate: true, trackingId: "xJ1QK1" },
+  { name: "US Legal Forms probate", url: "https://uslegalforms.sjv.io/DW4n62", topics: ["probate", "probate forms", "executor", "after a death"], affiliate: true, trackingId: "DW4n62" },
   { name: "Ethos", url: "https://www.ethos.com", topics: ["burial insurance", "final expense insurance", "life insurance"], affiliate: false, trackingId: null },
 
   // Free / official (never affiliate)

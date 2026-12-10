@@ -720,6 +720,17 @@
       "network": "Impact",
       "notes": "Approved Dec 6, 2026 (Impact campaign 11883, media property funeralcostanalyzer.com). 10% of sale for Purchase and Probate Sale, 30-day cookie. Four tracked links only: homepage https://trustandwill.sjv.io/Gb7kZE, will https://trustandwill.sjv.io/VO7K6R (trustandwill.com/will/), trust https://trustandwill.sjv.io/Jk7AmQ (trustandwill.com/trust/), probate https://trustandwill.sjv.io/ZV7zyR (trustandwill.com/probate). NEVER use https://trustandwill.sjv.io/Pz7gKe (created before the property was selected). Deep links placed by hand on estate-planning-costs, end-of-life-planning-checklist, probate-process-costs, and what-to-do-when-someone-dies. apply-affiliate-links.cjs only rewrites homepage links, so the four path-specific sjv.io URLs are left alone."
     },
+    "US Legal Forms": {
+      "hosts": [
+        "uslegalforms.com",
+        "uslegalforms.sjv.io"
+      ],
+      "destination": "https://www.uslegalforms.com/",
+      "trackingUrl": "https://uslegalforms.sjv.io/Pz54QQ",
+      "status": "active",
+      "network": "Impact",
+      "notes": "Joined/active Dec 2026 (Impact program 15965, deep links allowed). Six tracked links generated in the Impact dashboard (list saved in /workspace/edu-sites/affiliates/uslegalforms_tracked_links_2026-12-10.md): homepage https://uslegalforms.sjv.io/Pz54QQ, wills https://uslegalforms.sjv.io/enmg0z, power of attorney https://uslegalforms.sjv.io/L094LM, living will/health care directive https://uslegalforms.sjv.io/qWPZKY, small estate https://uslegalforms.sjv.io/xJ1QK1, probate https://uslegalforms.sjv.io/DW4n62. All six verified Dec 10, 2026 to redirect to the matching uslegalforms.com page. Placed by hand on estate-planning-costs, end-of-life-planning-checklist, probate-process-costs, what-to-do-when-someone-dies. Never build a sjv.io URL by hand."
+    },
     "FlowerShopping.com": {
       "hosts": [
         "flowershopping.com"
