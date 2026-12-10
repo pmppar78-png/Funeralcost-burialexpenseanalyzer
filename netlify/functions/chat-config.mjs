@@ -30,6 +30,7 @@ export const LINK_MAP = [
   { name: "Trust & Will probate help", url: "https://trustandwill.sjv.io/ZV7zyR", topics: ["probate", "executor", "after a death"], affiliate: true, trackingId: "ZV7zyR" },
   // Legal form templates (US Legal Forms, Impact program 15965, joined/active, deep links allowed).
   // Use only these six tracked URLs, exactly as generated in the Impact dashboard on Dec 10, 2026. Never build a sjv.io URL by hand.
+  // Pricing confirmed by US Legal Forms on Dec 10, 2026: no free trial. Basic $8/month billed annually or $39 month-to-month; Premium $15/month billed annually or $59 month-to-month. Prices can change, so tell users to check the final price at checkout.
   { name: "US Legal Forms", url: "https://uslegalforms.sjv.io/Pz54QQ", topics: ["legal forms", "estate planning", "wills", "power of attorney", "living will", "probate", "small estate"], affiliate: true, trackingId: "Pz54QQ" },
   { name: "US Legal Forms last will and testament", url: "https://uslegalforms.sjv.io/enmg0z", topics: ["wills", "making a will", "estate planning"], affiliate: true, trackingId: "enmg0z" },
   { name: "US Legal Forms power of attorney", url: "https://uslegalforms.sjv.io/L094LM", topics: ["power of attorney", "durable power of attorney", "estate planning"], affiliate: true, trackingId: "L094LM" },
