@@ -4,7 +4,7 @@
   <script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/43f3bdab-b8ed-4589-b014-150c06f37c31.js"></script>
   <meta charset="UTF-8" />
   <title>Free AI Guide to Funeral Costs: Plain-Language Answers</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <meta
     name="description"
     content="Ask about funeral prices, your FTC Funeral Rule rights, veteran and Social Security benefits, or cremation vs. burial. Educational, not advice."
@@ -755,6 +755,55 @@ a:hover {
   }
 </style>
 
+<style id="chat-mobile-shell">
+  /* Mobile keyboard-aware chat (2026-12-11). Kept outside data-critical so inline-critical-css.js cannot drop it.
+     Desktop: .chat-shell is display:contents, so the page lays out exactly as before. */
+  .chat-shell { display: contents; }
+  .chat-shell-bar { display: none; }
+  @media (max-width: 768px) {
+    body .chat-input { font-size: 16px; line-height: 1.4; }
+    body .chat-input[readonly] { opacity: 0.75; }
+    #chatWindow { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    html.chat-mode, body.chat-mode { overflow: hidden; overscroll-behavior: none; }
+    body.chat-mode .chat-shell {
+      display: flex; flex-direction: column;
+      position: fixed; left: 0; right: 0; width: 100%;
+      top: var(--app-top, 0px);
+      height: var(--app-height, 100dvh);
+      z-index: 2147482000;
+      box-sizing: border-box; overflow: hidden;
+      background: var(--bg-page, #fbf7f2);
+    }
+    body.chat-mode .chat-shell-bar {
+      display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 44px; box-sizing: border-box; padding: 4px 12px;
+      background: #ffffff; border-bottom: 1px solid var(--border-card, #e6dccf);
+    }
+    body.chat-mode .chat-shell-title {
+      font-family: var(--font-heading, inherit); font-weight: 700; font-size: 0.95rem; line-height: 1.2;
+      color: var(--text-heading, #3a2414); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    body.chat-mode .chat-shell-done {
+      flex: 0 0 auto; min-height: 36px; padding: 0 14px; border-radius: var(--radius-md, 10px);
+      border: 1px solid var(--gold-300, #dcc28a); background: var(--gold-50, #fbf5e6); color: var(--brown-800, #4a2c17);
+      font-family: var(--font-body, inherit); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    body.chat-mode .chat-shell #chatWindow {
+      flex: 1 1 0; min-height: 0; max-height: none; margin: 0;
+      border-radius: 0; border-width: 0; padding: 12px 10px; box-sizing: border-box;
+    }
+    body.chat-mode .chat-shell .chat-compose {
+      flex: 0 0 auto; margin: 0; box-sizing: border-box;
+      padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+      background: #ffffff; border-top: 1px solid var(--border-card, #e6dccf);
+    }
+    body.chat-mode .chat-shell .chat-audit-bar { display: none; }
+    body.chat-mode .chat-shell .chat-char-count { margin: 2px 0 0; font-size: 0.7rem; line-height: 1.2; }
+    body.chat-mode .chat-shell .chat-input,
+    body.chat-mode .chat-shell .chat-input.chat-input-expanded { max-height: calc(var(--app-height, 100dvh) * 0.4); }
+  }
+</style>
+
 <!-- JSON-LD: WebPage schema -->
   <script type="application/ld+json">
   {
@@ -1273,7 +1322,12 @@ a:hover {
       </div>
     </div>
 
-    <!-- Chat interface -->
+    <!-- Chat interface (on phones this becomes a full-height, keyboard-aware panel once the visitor taps the box; the rest of the page stays intact) -->
+    <section id="chatShell" class="chat-shell" aria-label="AI guide conversation">
+    <div class="chat-shell-bar">
+      <span class="chat-shell-title">Free AI Guide</span>
+      <button type="button" class="chat-shell-done" id="chatShellDone" aria-label="Close the chat panel and go back to the guide page">Back to guide</button>
+    </div>
     <div id="chatWindow" class="chat-window" role="log" aria-live="polite" aria-label="Chat messages">
       <!-- Welcome message and conversation messages are appended here by script.js -->
     </div>
@@ -1300,6 +1354,7 @@ a:hover {
       </form>
       <p class="chat-char-count" id="chatCharCount" aria-live="polite">&#8203;</p>
     </div>
+    </section>
     <p class="source-note"><strong>Trust &amp; safety:</strong> This AI tool provides general educational information; it is not licensed advice. For legal, medical, or funeral-director guidance contact a licensed professional. We do not store your conversations. Messages are sent to OpenAI&#39;s API, which may retain them under its own policy (see our <a href="/privacy-policy.html">privacy policy</a>). Responses draw on publicly available references including the NFDA 2023 General Price List Study, the FTC Funeral Rule (16 CFR Part 453), U.S. Bureau of Labor Statistics CPI funeral services data, and VA burial-benefit publications. Reviewed by Paul Paradis, Founder &amp; Editor, on 2026-10-22.</p>
       <div class="related-guides crawl-priority-links"><h3>You May Also Need</h3><ul><li><a href="funeral-costs-by-state.html">Funeral Costs by State</a></li><li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li><li><a href="burial-costs-by-state.html">Burial Costs by State</a></li><li><a href="national-funeral-cost-index.html">National Funeral Cost Index</a></li><li><a href="cremation-vs-burial-cost.html">Cremation vs. Burial Cost</a></li><li><a href="cremation-vs-burial-calculator.html">Cremation vs. Burial Calculator</a></li><li><a href="funeral-cost-breakdown.html">Funeral Cost Breakdown</a></li><li><a href="funeral-price-comparison.html">How to Compare Funeral Prices</a></li><li><a href="funeral-cost-comparison-worksheet.html">Funeral Cost Comparison Worksheet</a></li><li><a href="funeral-cost-index-pdf.html">Funeral Cost Index PDF</a></li><li><a href="funeral-cost-widget.html">Funeral Cost Widget</a></li><li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li></ul></div>
   <div id="chat-explainer">
@@ -1378,7 +1433,7 @@ a:hover {
     </div>
   </footer>
 
-  <script src="script.js?v=20261206a"></script>
+  <script src="script.js?v=20261211a"></script>
   <script>
     // Mobile nav toggle for chat page header
     (function () {

@@ -8,6 +8,137 @@ var chatForm = document.getElementById("chatForm");
 var userInput = document.getElementById("userInput");
 var chatSendBtn = document.getElementById("chatSendBtn");
 
+/* ----------------------------------------------------------
+   Mobile keyboard-aware chat shell (2026-12-11)
+   On phones (<= 768px) tapping the box turns the chat into a full-height
+   panel sized to the visible area above the keyboard (visualViewport),
+   with the messages scrolling above a pinned input bar. Desktop is untouched.
+   ---------------------------------------------------------- */
+var mobileMQ = window.matchMedia ? window.matchMedia("(max-width: 768px)") : { matches: false };
+var rootEl = document.documentElement;
+var chatShell = document.getElementById("chatShell");
+var chatShellDone = document.getElementById("chatShellDone");
+var lastUserRow = null;
+var stickToBottom = true;
+var suppressChatMode = false;
+
+function isMobileChat() {
+  return !!(mobileMQ.matches && chatShell && chatWindow);
+}
+
+function inChatMode() {
+  return document.body.classList.contains("chat-mode");
+}
+
+function scrollChatToBottom() {
+  if (!chatWindow) return;
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+  stickToBottom = true;
+}
+
+function syncViewportVars() {
+  if (!mobileMQ.matches) {
+    rootEl.style.removeProperty("--app-height");
+    rootEl.style.removeProperty("--app-top");
+    return;
+  }
+  var vv = window.visualViewport;
+  var h = vv ? vv.height : window.innerHeight;
+  var top = vv ? vv.offsetTop : 0;
+  rootEl.style.setProperty("--app-height", Math.round(h) + "px");
+  rootEl.style.setProperty("--app-top", Math.round(top) + "px");
+}
+
+function settleChat() {
+  syncViewportVars();
+  if (inChatMode() && stickToBottom && conversation.length) scrollChatToBottom();
+}
+
+function enterChatMode() {
+  if (!isMobileChat() || inChatMode()) return;
+  syncViewportVars();
+  document.body.classList.add("chat-mode");
+  rootEl.classList.add("chat-mode");
+  settleChat();
+  setTimeout(settleChat, 120);
+  setTimeout(settleChat, 300);
+}
+
+function exitChatMode() {
+  document.body.classList.remove("chat-mode");
+  rootEl.classList.remove("chat-mode");
+}
+
+/* After an assistant reply: show the visitor's message and the start of the reply.
+   If both fit in the panel, sit at the bottom; if the reply is long, keep its start in view. */
+function revealReply(row) {
+  var win = chatWindow;
+  var winTop = win.getBoundingClientRect().top;
+  function topOf(el) { return el.getBoundingClientRect().top - winTop + win.scrollTop; }
+  var replyBottom = row.getBoundingClientRect().bottom - winTop + win.scrollTop;
+  var anchor = (lastUserRow && lastUserRow.offsetHeight <= win.clientHeight * 0.35) ? lastUserRow : row;
+  var start = topOf(anchor);
+  if (replyBottom - start <= win.clientHeight) {
+    scrollChatToBottom();
+  } else {
+    win.scrollTop = Math.max(0, start - 8);
+    stickToBottom = false;
+  }
+}
+
+if (chatWindow) {
+  chatWindow.addEventListener("scroll", function () {
+    stickToBottom = chatWindow.scrollHeight - chatWindow.scrollTop - chatWindow.clientHeight < 48;
+  }, { passive: true });
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (inChatMode() && stickToBottom && conversation.length) scrollChatToBottom();
+    }).observe(chatWindow);
+  }
+}
+
+function onViewportChange() {
+  settleChat();
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", onViewportChange);
+  window.visualViewport.addEventListener("scroll", onViewportChange);
+}
+window.addEventListener("resize", onViewportChange);
+window.addEventListener("orientationchange", function () { setTimeout(onViewportChange, 250); });
+if (mobileMQ.addEventListener) {
+  mobileMQ.addEventListener("change", function () {
+    if (!mobileMQ.matches) exitChatMode();
+    syncViewportVars();
+  });
+}
+syncViewportVars();
+if (userInput && mobileMQ.matches) userInput.setAttribute("placeholder", "Type your question here...");
+
+if (chatShellDone) {
+  chatShellDone.addEventListener("click", function () {
+    if (userInput) userInput.blur();
+    exitChatMode();
+    if (chatWindow && chatWindow.scrollIntoView) chatWindow.scrollIntoView({ block: "start" });
+  });
+}
+
+if (userInput) {
+  userInput.addEventListener("focus", function () {
+    if (suppressChatMode || !isMobileChat()) return;
+    enterChatMode();
+    setTimeout(settleChat, 120);
+    setTimeout(settleChat, 300);
+  });
+}
+
+/* Keep the keyboard open when tapping Send on a phone (the button must not steal focus). */
+if (chatSendBtn) {
+  chatSendBtn.addEventListener("mousedown", function (e) {
+    if (isMobileChat()) e.preventDefault();
+  });
+}
+
 /* The system prompt now lives server-side in
    netlify/functions/chat-config.mjs. Only user/assistant turns are kept here. */
 var conversation = [];
@@ -103,7 +234,19 @@ function appendMessage(role, text, showDisclosure) {
 
   row.appendChild(bubble);
   chatWindow.appendChild(row);
-  chatWindow.scrollTop = chatWindow.scrollHeight;
+  if (role === "user") lastUserRow = row;
+  if (isMobileChat()) {
+    if (role === "user") {
+      scrollChatToBottom();
+    } else if (lastUserRow) {
+      revealReply(row);
+    } else {
+      chatWindow.scrollTop = 0; /* greeting: show it from the top */
+      stickToBottom = false;
+    }
+  } else {
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
 }
 
 /* ----------------------------------------------------------
@@ -129,6 +272,7 @@ function showTypingIndicator() {
   row.appendChild(bubble);
   chatWindow.appendChild(row);
   chatWindow.scrollTop = chatWindow.scrollHeight;
+  stickToBottom = true;
   return row;
 }
 
@@ -172,7 +316,12 @@ async function sendMessage(message) {
 
   // Disable input while sending
   if (chatSendBtn) chatSendBtn.disabled = true;
-  if (userInput) userInput.disabled = true;
+  /* On phones lock the box read-only (not disabled) so the keyboard stays open. */
+  if (userInput) {
+    if (mobileMQ.matches) userInput.readOnly = true;
+    else userInput.disabled = true;
+  }
+  enterChatMode();
 
   appendMessage("user", message);
   conversation.push({ role: "user", content: message });
@@ -204,9 +353,10 @@ async function sendMessage(message) {
     if (chatSendBtn) chatSendBtn.disabled = false;
     if (userInput) {
       userInput.disabled = false;
-      userInput.focus();
+      userInput.readOnly = false;
+      if (!mobileMQ.matches) userInput.focus();
     }
-    if (chatWindow) chatWindow.scrollTop = chatWindow.scrollHeight;
+    if (chatWindow && !mobileMQ.matches) chatWindow.scrollTop = chatWindow.scrollHeight;
   }
 }
 
@@ -276,7 +426,7 @@ function handleAuditQuote() {
     var pos = AUDIT_PROMPT.length;
     userInput.setSelectionRange(pos, pos);
   } catch (err) {}
-  if (userInput.scrollIntoView) {
+  if (userInput.scrollIntoView && !inChatMode()) {
     userInput.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
@@ -320,7 +470,7 @@ function applyPrefillFromUrl() {
   try {
     userInput.setSelectionRange(text.length, text.length);
   } catch (err) {}
-  if (userInput.scrollIntoView) {
+  if (userInput.scrollIntoView && !inChatMode()) {
     userInput.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
@@ -367,6 +517,7 @@ if (chatForm && userInput) {
     userInput.value = "";
     userInput.classList.remove("chat-input-expanded");
     updateCharCount();
+    if (mobileMQ.matches) resizeInput();
 
     // Hide starter questions on first message
     var starterSection = document.getElementById("starter-questions");
@@ -399,4 +550,6 @@ if (chatWindow) {
   showWelcomeMessage();
 }
 
+suppressChatMode = true; /* a link's prefilled question must not open the full-screen panel on page load */
 applyPrefillFromUrl();
+suppressChatMode = false;
