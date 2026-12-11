@@ -9,7 +9,7 @@ Cost figures are estimates drawn from published sources (for example, National F
 - [Cremation vs. Burial Calculator](https://funeralcostanalyzer.com/cremation-vs-burial-calculator.html)
 - [National Funeral Cost Index](https://funeralcostanalyzer.com/national-funeral-cost-index.html)
 - [Funeral Cost Index, 2027 Edition](https://funeralcostanalyzer.com/funeral-cost-index-2027.html): every state and Washington, DC, full burial totals (casket counted once), a comparison with NFDA regional medians, and labeled 2027 projections
-- [Funeral Cost Index 2027 data (CSV)](https://funeralcostanalyzer.com/data/funeral-cost-index-2027.csv): the table figures, with 2027 projection columns labeled as estimates (JSON copy: /data/funeral-cost-index-2027.json)
+- [Funeral Cost Index 2027 data (CSV)](https://funeralcostanalyzer.com/funeral-cost-index-2027.csv): the table figures, with 2027 projection columns labeled as estimates (JSON copy: /funeral-cost-index-2027.json)
 - [Funeral Cost Index 2027 key findings (PDF)](https://funeralcostanalyzer.com/funeral-cost-index-2027-key-findings.pdf)
 - [Funeral Costs by State](https://funeralcostanalyzer.com/funeral-costs-by-state.html)
 - [Cremation Costs by State](https://funeralcostanalyzer.com/cremation-costs-by-state.html)
