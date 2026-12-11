@@ -59,4 +59,39 @@ for (const [, [s, f]] of fresh) {
 console.log('check-new-duplicates: base ' + base.slice(0, 8) + ', ' + changed.size + ' changed pages, ' + fresh.size + ' new sentences, threshold ' + TH + ': ' + hits.length + ' near-duplicate(s)');
 for (const [f, s, b] of hits.slice(0, +(process.env.SHOW || 25))) console.log('  ' + f + ': ' + s.slice(0, 130) + '\n    ~' + b[0].toFixed(2) + ' ' + b[1] + ': ' + b[2].slice(0, 110));
 if (process.env.DUPS_JSON) fs.writeFileSync(process.env.DUPS_JSON, JSON.stringify(hits.map(h => ({ page: h[0], sentence: h[1], other: h[2][1], sim: +h[2][0].toFixed(2) }))));
-process.exit(hits.length ? 1 : 0);
+
+// Masked-skeleton scan. State names, city names, dollar amounts and numbers become tokens,
+// then new sentences are compared with each other across all changed pages.
+// A pair at or above the skeleton threshold (0.70, or the requested threshold if that is lower) is a repeat.
+const SKEL_TH = Math.min(TH, 0.70);
+const STATES = ['District of Columbia','North Carolina','North Dakota','South Carolina','South Dakota','West Virginia','New Hampshire','New Jersey','New Mexico','New York','Rhode Island','Washington DC','Washington, DC','Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','Ohio','Oklahoma','Oregon','Pennsylvania','Tennessee','Texas','Utah','Vermont','Virginia','Washington','Wisconsin','Wyoming'];
+let CITIES = [];
+try { CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, 'city-names.json'), 'utf8')); } catch (e) { CITIES = []; }
+function escapeRe(s) { return s.replace(/[.*+?^$()|[\]\\]/g, '\\$&'); }
+function skeleton(s) {
+  let x = s.replace(/\$\s?[\d,]+(?:\.\d+)?/g, '$');
+  x = x.replace(/\b\d[\d,.]*(?:st|nd|rd|th)?\b/g, 'N');
+  for (const st of STATES) x = x.replace(new RegExp('\\b' + escapeRe(st) + '\\b', 'g'), 'STATE');
+  for (const c of CITIES.slice().sort((a, b) => b.length - a.length)) x = x.replace(new RegExp('\\b' + escapeRe(c) + '\\b', 'g'), 'CITY');
+  return x;
+}
+const skelTok = s => skeleton(s).toLowerCase().match(/[a-z0-9$%.,]+/g) || [];
+const freshList = [...fresh.values()];
+const skelHits = [];
+for (let i = 0; i < freshList.length; i++) {
+  const [s, f] = freshList[i];
+  const a = new Set(skelTok(s));
+  if (a.size < 6) continue;
+  for (let j = i + 1; j < freshList.length; j++) {
+    const [s2, f2] = freshList[j];
+    const b = new Set(skelTok(s2));
+    if (b.size < 6) continue;
+    let inter = 0; for (const w of a) if (b.has(w)) inter++;
+    const jac = inter / (a.size + b.size - inter);
+    if (jac >= SKEL_TH) skelHits.push([jac, f, s, f2, s2]);
+  }
+}
+skelHits.sort((x, y) => y[0] - x[0]);
+console.log('masked-skeleton: base ' + base.slice(0, 8) + ', ' + freshList.length + ' new sentences compared with each other, threshold ' + SKEL_TH + ': ' + skelHits.length + ' repeat(s)');
+for (const h of skelHits.slice(0, +(process.env.SHOW || 25))) console.log('  ' + h[0].toFixed(2) + ' ' + h[1] + ': ' + h[2].slice(0, 120) + '\n    ' + h[3] + ': ' + h[4].slice(0, 120));
+process.exit((hits.length || skelHits.length) ? 1 : 0);
