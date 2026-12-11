@@ -784,9 +784,10 @@ a:hover {
       color: var(--text-heading, #3a2414); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     body.chat-mode .chat-shell-done {
-      flex: 0 0 auto; min-height: 36px; padding: 0 14px; border-radius: var(--radius-md, 10px);
-      border: 1px solid var(--gold-300, #dcc28a); background: var(--gold-50, #fbf5e6); color: var(--brown-800, #4a2c17);
-      font-family: var(--font-body, inherit); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      flex: 0 0 auto; min-height: 42px; padding: 0 16px; border-radius: 999px;
+      border: 2px solid #3d2416; background: #3d2416; color: #ffffff;
+      font-family: var(--font-body, inherit); font-size: 0.95rem; font-weight: 700; line-height: 1; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
     body.chat-mode .chat-shell #chatWindow {
       flex: 1 1 0; min-height: 0; max-height: none; margin: 0;
@@ -1326,7 +1327,7 @@ a:hover {
     <section id="chatShell" class="chat-shell" aria-label="AI guide conversation">
     <div class="chat-shell-bar">
       <span class="chat-shell-title">Free AI Guide</span>
-      <button type="button" class="chat-shell-done" id="chatShellDone" aria-label="Close the chat panel and go back to the guide page">Back to guide</button>
+      <button type="button" class="chat-shell-done" id="chatShellDone" aria-label="Close chat and go back to the guide page">&#10005; Close Chat</button>
     </div>
     <div id="chatWindow" class="chat-window" role="log" aria-live="polite" aria-label="Chat messages">
       <!-- Welcome message and conversation messages are appended here by script.js -->
@@ -1433,7 +1434,7 @@ a:hover {
     </div>
   </footer>
 
-  <script src="script.js?v=20261211a"></script>
+  <script src="script.js?v=20261211b"></script>
   <script>
     // Mobile nav toggle for chat page header
     (function () {

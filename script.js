@@ -54,8 +54,35 @@ function settleChat() {
   if (inChatMode() && stickToBottom && conversation.length) scrollChatToBottom();
 }
 
+var chatHistoryPushed = false;
+var ignoreNextPopstate = false;
+
+function pushChatHistory() {
+  if (chatHistoryPushed || !window.history || !history.pushState) return;
+  try {
+    if (history.state && history.state.mobileChatOpen) { chatHistoryPushed = true; return; }
+    history.pushState({ mobileChatOpen: true }, "", location.href);
+    chatHistoryPushed = true;
+  } catch (e) {}
+}
+
+/* Remove our synthetic history entry when the panel closes by a button (not by Back). */
+function popChatHistory() {
+  if (!chatHistoryPushed) return;
+  chatHistoryPushed = false;
+  if (history.state && history.state.mobileChatOpen) {
+    ignoreNextPopstate = true;
+    history.back();
+  }
+}
+
+function returnToGuide() {
+  if (chatWindow && chatWindow.scrollIntoView) chatWindow.scrollIntoView({ block: "start" });
+}
+
 function enterChatMode() {
   if (!isMobileChat() || inChatMode()) return;
+  pushChatHistory();
   syncViewportVars();
   document.body.classList.add("chat-mode");
   rootEl.classList.add("chat-mode");
@@ -108,7 +135,7 @@ window.addEventListener("resize", onViewportChange);
 window.addEventListener("orientationchange", function () { setTimeout(onViewportChange, 250); });
 if (mobileMQ.addEventListener) {
   mobileMQ.addEventListener("change", function () {
-    if (!mobileMQ.matches) exitChatMode();
+    if (!mobileMQ.matches && inChatMode()) { exitChatMode(); popChatHistory(); }
     syncViewportVars();
   });
 }
@@ -118,10 +145,29 @@ if (userInput && mobileMQ.matches) userInput.setAttribute("placeholder", "Type y
 if (chatShellDone) {
   chatShellDone.addEventListener("click", function () {
     if (userInput) userInput.blur();
+    var wasOpen = inChatMode();
     exitChatMode();
-    if (chatWindow && chatWindow.scrollIntoView) chatWindow.scrollIntoView({ block: "start" });
+    if (wasOpen) popChatHistory();
+    returnToGuide();
   });
 }
+
+/* Phone/browser Back button while the mobile chat panel is open: close the panel, stay on chat.html. */
+window.addEventListener("popstate", function () {
+  if (ignoreNextPopstate) {
+    ignoreNextPopstate = false;
+    if (inChatMode()) { chatHistoryPushed = false; pushChatHistory(); } /* reopened before the pop landed */
+    return;
+  }
+  if (inChatMode()) {
+    chatHistoryPushed = false;
+    if (userInput) userInput.blur();
+    exitChatMode();
+    returnToGuide();
+  } else {
+    chatHistoryPushed = false;
+  }
+});
 
 if (userInput) {
   userInput.addEventListener("focus", function () {
