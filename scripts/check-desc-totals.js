@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fails the build if a burial page's meta/og/twitter/JSON-LD description total
 // differs from the total computed from its own cost table.
-// Table total = funeral service + plot + casket + vault + opening/closing
+// Table total = funeral service (casket included) + plot + vault + opening/closing
 // (averages) + headstone low/high.
 const fs = require('fs');
 const path = require('path');
@@ -17,7 +17,7 @@ for (const f of fs.readdirSync(dir).filter(f => /^burial-costs-.+\.html$/.test(f
   };
   const r = ['Funeral service', 'Cemetery plot', 'Casket', 'Burial vault', 'Opening &amp; closing', 'Headstone'].map(row);
   if (r.some(x => !x)) continue; // no standard cost table (e.g. sourced DC page)
-  const core = r.slice(0, 5).reduce((a, x) => a + x.avg, 0);
+  const core = [r[0], r[1], r[3], r[4]].reduce((a, x) => a + x.avg, 0); // casket row (r[2]) is inside the funeral service figure, so it is not added again
   const want = `${fmt(core + r[5].lo)}–${fmt(core + r[5].hi)}`;
   checked++;
   const descs = [...html.matchAll(/(?:name="(?:description|twitter:description)"|property="og:description") content="([^"]*)"/g)].map(m => m[1])

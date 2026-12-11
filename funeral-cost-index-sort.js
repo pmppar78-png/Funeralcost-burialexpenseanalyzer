@@ -19,7 +19,7 @@
   }
 
   function cellValue(td, type) {
-    var raw = cellText(td);
+    var raw = td.getAttribute('data-sort') || cellText(td);
     if (type === 'name') return raw.toLowerCase();
     var num = raw.replace(/[^0-9.-]/g, '');
     var n = parseFloat(num);

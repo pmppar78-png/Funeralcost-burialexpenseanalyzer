@@ -1,0 +1,1239 @@
+{
+ "title": "Funeral Cost Index: 2027 Edition",
+ "publisher": "Funeral Cost & Burial Expense Analyzer",
+ "url": "https://funeralcostanalyzer.com/funeral-cost-index-2027.html",
+ "published": "2026-12-10",
+ "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for this site's own estimates and projections; NFDA, BLS, DC Attorney General and cemetery figures remain the property of those sources",
+ "currency": "USD",
+ "full_burial_total_method": "Full burial total = traditional funeral figure (casket already included) + burial plot x 1.9 (plot, vault at 40% of plot and opening/closing at 50% of plot) + $1,500 marker",
+ "note": "State figures are this site's 2026 editorial estimates, anchored to NFDA 2023 national medians. They are not NFDA state data. Fields with \"projection_estimate\" are 2027 projections, not reported prices.",
+ "projection_method": {
+  "low": "x1.0275 (BLS CPI-U funeral expenses, CUUR0000SEGD02, 12 months to September 2026: 407.049 to 418.227)",
+  "high": "x1.036 (about 3.6% a year, the five-year pace to August 2026)",
+  "rounding": "nearest $10"
+ },
+ "sources": [
+  "NFDA 2023 General Price List Study (released Dec 8, 2023), https://content.nfda.org/Portals/0/12-8-2023--2023%20GPL%20Survey.pdf",
+  "NFDA 2024 Cremation & Burial Report (state cremation-rate projections, DC rate)",
+  "NFDA 2026 Cremation & Burial Report (national cremation and burial shares)",
+  "BLS CPI-U funeral expenses CUUR0000SEGD02, https://data.bls.gov/timeseries/CUUR0000SEGD02 (retrieved Dec 10, 2026)",
+  "DC Attorney General funeral home price survey (2017), https://oag.dc.gov/consumer-protection/shopping-funeral-services/consumer-alert-funeral-home-prices-survey",
+  "St. Paul's Rock Creek Cemetery price list (revised July 2026)"
+ ],
+ "states": [
+  {
+   "rank": 1,
+   "state": "Hawaii",
+   "abbreviation": "HI",
+   "region_group": "West",
+   "traditional_funeral_usd": 11000,
+   "cremation_with_service_usd": 8200,
+   "direct_cremation_usd": 3000,
+   "burial_plot_usd": 5500,
+   "full_burial_total_usd": 22950,
+   "cremation_rate_rough_estimate_pct": 70,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     11300,
+     11400
+    ],
+    "direct_cremation_usd": [
+     3080,
+     3110
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 2,
+   "state": "New York",
+   "abbreviation": "NY",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 10800,
+   "cremation_with_service_usd": 8000,
+   "direct_cremation_usd": 2600,
+   "burial_plot_usd": 5400,
+   "full_burial_total_usd": 22560,
+   "cremation_rate_rough_estimate_pct": 55,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     11100,
+     11190
+    ],
+    "direct_cremation_usd": [
+     2670,
+     2690
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 3,
+   "state": "California",
+   "abbreviation": "CA",
+   "region_group": "West",
+   "traditional_funeral_usd": 10600,
+   "cremation_with_service_usd": 7800,
+   "direct_cremation_usd": 2200,
+   "burial_plot_usd": 5200,
+   "full_burial_total_usd": 21980,
+   "cremation_rate_rough_estimate_pct": 65,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     10890,
+     10980
+    ],
+    "direct_cremation_usd": [
+     2260,
+     2280
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 4,
+   "state": "Massachusetts",
+   "abbreviation": "MA",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 10400,
+   "cremation_with_service_usd": 7800,
+   "direct_cremation_usd": 2500,
+   "burial_plot_usd": 5200,
+   "full_burial_total_usd": 21780,
+   "cremation_rate_rough_estimate_pct": 58,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     10690,
+     10770
+    ],
+    "direct_cremation_usd": [
+     2570,
+     2590
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 5,
+   "state": "Connecticut",
+   "abbreviation": "CT",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 10200,
+   "cremation_with_service_usd": 7600,
+   "direct_cremation_usd": 2400,
+   "burial_plot_usd": 5000,
+   "full_burial_total_usd": 21200,
+   "cremation_rate_rough_estimate_pct": 52,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     10480,
+     10570
+    ],
+    "direct_cremation_usd": [
+     2470,
+     2490
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 5,
+   "state": "New Jersey",
+   "abbreviation": "NJ",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 10200,
+   "cremation_with_service_usd": 7600,
+   "direct_cremation_usd": 2400,
+   "burial_plot_usd": 5000,
+   "full_burial_total_usd": 21200,
+   "cremation_rate_rough_estimate_pct": 48,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     10480,
+     10570
+    ],
+    "direct_cremation_usd": [
+     2470,
+     2490
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 7,
+   "state": "Alaska",
+   "abbreviation": "AK",
+   "region_group": "West",
+   "traditional_funeral_usd": 9800,
+   "cremation_with_service_usd": 7200,
+   "direct_cremation_usd": 2800,
+   "burial_plot_usd": 4500,
+   "full_burial_total_usd": 19850,
+   "cremation_rate_rough_estimate_pct": 72,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     10070,
+     10150
+    ],
+    "direct_cremation_usd": [
+     2880,
+     2900
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 8,
+   "state": "Maryland",
+   "abbreviation": "MD",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 9200,
+   "cremation_with_service_usd": 7000,
+   "direct_cremation_usd": 2200,
+   "burial_plot_usd": 4600,
+   "full_burial_total_usd": 19440,
+   "cremation_rate_rough_estimate_pct": 55,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     9450,
+     9530
+    ],
+    "direct_cremation_usd": [
+     2260,
+     2280
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 9,
+   "state": "Rhode Island",
+   "abbreviation": "RI",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 9000,
+   "cremation_with_service_usd": 7000,
+   "direct_cremation_usd": 2200,
+   "burial_plot_usd": 4400,
+   "full_burial_total_usd": 18860,
+   "cremation_rate_rough_estimate_pct": 58,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     9250,
+     9320
+    ],
+    "direct_cremation_usd": [
+     2260,
+     2280
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 10,
+   "state": "New Hampshire",
+   "abbreviation": "NH",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 8800,
+   "cremation_with_service_usd": 6800,
+   "direct_cremation_usd": 2100,
+   "burial_plot_usd": 4400,
+   "full_burial_total_usd": 18660,
+   "cremation_rate_rough_estimate_pct": 72,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     9040,
+     9120
+    ],
+    "direct_cremation_usd": [
+     2160,
+     2180
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 10,
+   "state": "Washington",
+   "abbreviation": "WA",
+   "region_group": "West",
+   "traditional_funeral_usd": 8800,
+   "cremation_with_service_usd": 6800,
+   "direct_cremation_usd": 2100,
+   "burial_plot_usd": 4200,
+   "full_burial_total_usd": 18280,
+   "cremation_rate_rough_estimate_pct": 76,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     9040,
+     9120
+    ],
+    "direct_cremation_usd": [
+     2160,
+     2180
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 12,
+   "state": "Delaware",
+   "abbreviation": "DE",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 8600,
+   "cremation_with_service_usd": 6800,
+   "direct_cremation_usd": 2000,
+   "burial_plot_usd": 4200,
+   "full_burial_total_usd": 18080,
+   "cremation_rate_rough_estimate_pct": 55,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8840,
+     8910
+    ],
+    "direct_cremation_usd": [
+     2060,
+     2070
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 13,
+   "state": "Illinois",
+   "abbreviation": "IL",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 8500,
+   "cremation_with_service_usd": 6600,
+   "direct_cremation_usd": 2000,
+   "burial_plot_usd": 4200,
+   "full_burial_total_usd": 17980,
+   "cremation_rate_rough_estimate_pct": 52,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8730,
+     8810
+    ],
+    "direct_cremation_usd": [
+     2060,
+     2070
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 13,
+   "state": "Pennsylvania",
+   "abbreviation": "PA",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 8500,
+   "cremation_with_service_usd": 6600,
+   "direct_cremation_usd": 2000,
+   "burial_plot_usd": 4200,
+   "full_burial_total_usd": 17980,
+   "cremation_rate_rough_estimate_pct": 52,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8730,
+     8810
+    ],
+    "direct_cremation_usd": [
+     2060,
+     2070
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 13,
+   "state": "Vermont",
+   "abbreviation": "VT",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 8500,
+   "cremation_with_service_usd": 6600,
+   "direct_cremation_usd": 2000,
+   "burial_plot_usd": 4200,
+   "full_burial_total_usd": 17980,
+   "cremation_rate_rough_estimate_pct": 72,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8730,
+     8810
+    ],
+    "direct_cremation_usd": [
+     2060,
+     2070
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 16,
+   "state": "Maine",
+   "abbreviation": "ME",
+   "region_group": "Northeast",
+   "traditional_funeral_usd": 8200,
+   "cremation_with_service_usd": 6400,
+   "direct_cremation_usd": 1900,
+   "burial_plot_usd": 4000,
+   "full_burial_total_usd": 17300,
+   "cremation_rate_rough_estimate_pct": 75,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8430,
+     8500
+    ],
+    "direct_cremation_usd": [
+     1950,
+     1970
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 16,
+   "state": "Oregon",
+   "abbreviation": "OR",
+   "region_group": "West",
+   "traditional_funeral_usd": 8200,
+   "cremation_with_service_usd": 6400,
+   "direct_cremation_usd": 1900,
+   "burial_plot_usd": 3800,
+   "full_burial_total_usd": 16920,
+   "cremation_rate_rough_estimate_pct": 78,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8430,
+     8500
+    ],
+    "direct_cremation_usd": [
+     1950,
+     1970
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 16,
+   "state": "Virginia",
+   "abbreviation": "VA",
+   "region_group": "South",
+   "traditional_funeral_usd": 8200,
+   "cremation_with_service_usd": 6400,
+   "direct_cremation_usd": 1900,
+   "burial_plot_usd": 4000,
+   "full_burial_total_usd": 17300,
+   "cremation_rate_rough_estimate_pct": 50,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8430,
+     8500
+    ],
+    "direct_cremation_usd": [
+     1950,
+     1970
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 19,
+   "state": "Colorado",
+   "abbreviation": "CO",
+   "region_group": "Mountain",
+   "traditional_funeral_usd": 8000,
+   "cremation_with_service_usd": 6200,
+   "direct_cremation_usd": 1800,
+   "burial_plot_usd": 3800,
+   "full_burial_total_usd": 16720,
+   "cremation_rate_rough_estimate_pct": 72,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8220,
+     8290
+    ],
+    "direct_cremation_usd": [
+     1850,
+     1860
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 19,
+   "state": "Nevada",
+   "abbreviation": "NV",
+   "region_group": "West",
+   "traditional_funeral_usd": 8000,
+   "cremation_with_service_usd": 6200,
+   "direct_cremation_usd": 1800,
+   "burial_plot_usd": 3800,
+   "full_burial_total_usd": 16720,
+   "cremation_rate_rough_estimate_pct": 72,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8220,
+     8290
+    ],
+    "direct_cremation_usd": [
+     1850,
+     1860
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 21,
+   "state": "Florida",
+   "abbreviation": "FL",
+   "region_group": "South",
+   "traditional_funeral_usd": 7800,
+   "cremation_with_service_usd": 6200,
+   "direct_cremation_usd": 1800,
+   "burial_plot_usd": 3600,
+   "full_burial_total_usd": 16140,
+   "cremation_rate_rough_estimate_pct": 62,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     8010,
+     8080
+    ],
+    "direct_cremation_usd": [
+     1850,
+     1860
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 22,
+   "state": "Minnesota",
+   "abbreviation": "MN",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 7700,
+   "cremation_with_service_usd": 6000,
+   "direct_cremation_usd": 1800,
+   "burial_plot_usd": 3600,
+   "full_burial_total_usd": 16040,
+   "cremation_rate_rough_estimate_pct": 62,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7910,
+     7980
+    ],
+    "direct_cremation_usd": [
+     1850,
+     1860
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 23,
+   "state": "Arizona",
+   "abbreviation": "AZ",
+   "region_group": "West",
+   "traditional_funeral_usd": 7200,
+   "cremation_with_service_usd": 5800,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3400,
+   "full_burial_total_usd": 15160,
+   "cremation_rate_rough_estimate_pct": 68,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7400,
+     7460
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 23,
+   "state": "Michigan",
+   "abbreviation": "MI",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 7200,
+   "cremation_with_service_usd": 5800,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3400,
+   "full_burial_total_usd": 15160,
+   "cremation_rate_rough_estimate_pct": 58,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7400,
+     7460
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 23,
+   "state": "Texas",
+   "abbreviation": "TX",
+   "region_group": "South",
+   "traditional_funeral_usd": 7200,
+   "cremation_with_service_usd": 5800,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3400,
+   "full_burial_total_usd": 15160,
+   "cremation_rate_rough_estimate_pct": 48,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7400,
+     7460
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 23,
+   "state": "Wisconsin",
+   "abbreviation": "WI",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 7200,
+   "cremation_with_service_usd": 5800,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3400,
+   "full_burial_total_usd": 15160,
+   "cremation_rate_rough_estimate_pct": 58,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7400,
+     7460
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 27,
+   "state": "Montana",
+   "abbreviation": "MT",
+   "region_group": "Mountain",
+   "traditional_funeral_usd": 7100,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14680,
+   "cremation_rate_rough_estimate_pct": 72,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7300,
+     7360
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 27,
+   "state": "North Carolina",
+   "abbreviation": "NC",
+   "region_group": "South",
+   "traditional_funeral_usd": 7100,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14680,
+   "cremation_rate_rough_estimate_pct": 48,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7300,
+     7360
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 27,
+   "state": "Ohio",
+   "abbreviation": "OH",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 7100,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3400,
+   "full_burial_total_usd": 15060,
+   "cremation_rate_rough_estimate_pct": 55,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7300,
+     7360
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 30,
+   "state": "Georgia",
+   "abbreviation": "GA",
+   "region_group": "South",
+   "traditional_funeral_usd": 6900,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14480,
+   "cremation_rate_rough_estimate_pct": 45,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7090,
+     7150
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 30,
+   "state": "Indiana",
+   "abbreviation": "IN",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6900,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14480,
+   "cremation_rate_rough_estimate_pct": 48,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7090,
+     7150
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 30,
+   "state": "Utah",
+   "abbreviation": "UT",
+   "region_group": "Mountain",
+   "traditional_funeral_usd": 6900,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14480,
+   "cremation_rate_rough_estimate_pct": 42,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7090,
+     7150
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 30,
+   "state": "Wyoming",
+   "abbreviation": "WY",
+   "region_group": "Mountain",
+   "traditional_funeral_usd": 6900,
+   "cremation_with_service_usd": 5600,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14480,
+   "cremation_rate_rough_estimate_pct": 65,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     7090,
+     7150
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 34,
+   "state": "Missouri",
+   "abbreviation": "MO",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6800,
+   "cremation_with_service_usd": 5500,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3100,
+   "full_burial_total_usd": 14190,
+   "cremation_rate_rough_estimate_pct": 52,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6990,
+     7040
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "Idaho",
+   "abbreviation": "ID",
+   "region_group": "Mountain",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5400,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13900,
+   "cremation_rate_rough_estimate_pct": 65,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "Iowa",
+   "abbreviation": "IA",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5400,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13900,
+   "cremation_rate_rough_estimate_pct": 50,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "Louisiana",
+   "abbreviation": "LA",
+   "region_group": "South",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5400,
+   "direct_cremation_usd": 1700,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 14280,
+   "cremation_rate_rough_estimate_pct": 35,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1750,
+     1760
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "Nebraska",
+   "abbreviation": "NE",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5300,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13900,
+   "cremation_rate_rough_estimate_pct": 50,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "North Dakota",
+   "abbreviation": "ND",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5300,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13900,
+   "cremation_rate_rough_estimate_pct": 55,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "South Carolina",
+   "abbreviation": "SC",
+   "region_group": "South",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5400,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13900,
+   "cremation_rate_rough_estimate_pct": 45,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 35,
+   "state": "Tennessee",
+   "abbreviation": "TN",
+   "region_group": "South",
+   "traditional_funeral_usd": 6700,
+   "cremation_with_service_usd": 5400,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13900,
+   "cremation_rate_rough_estimate_pct": 42,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6880,
+     6940
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 42,
+   "state": "Kansas",
+   "abbreviation": "KS",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6600,
+   "cremation_with_service_usd": 5300,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 2900,
+   "full_burial_total_usd": 13610,
+   "cremation_rate_rough_estimate_pct": 50,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6780,
+     6840
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 43,
+   "state": "Alabama",
+   "abbreviation": "AL",
+   "region_group": "South",
+   "traditional_funeral_usd": 6400,
+   "cremation_with_service_usd": 5200,
+   "direct_cremation_usd": 1800,
+   "burial_plot_usd": 3200,
+   "full_burial_total_usd": 13980,
+   "cremation_rate_rough_estimate_pct": 38,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6580,
+     6630
+    ],
+    "direct_cremation_usd": [
+     1850,
+     1860
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 43,
+   "state": "Kentucky",
+   "abbreviation": "KY",
+   "region_group": "South",
+   "traditional_funeral_usd": 6400,
+   "cremation_with_service_usd": 5200,
+   "direct_cremation_usd": 1600,
+   "burial_plot_usd": 3000,
+   "full_burial_total_usd": 13600,
+   "cremation_rate_rough_estimate_pct": 40,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6580,
+     6630
+    ],
+    "direct_cremation_usd": [
+     1640,
+     1660
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 43,
+   "state": "New Mexico",
+   "abbreviation": "NM",
+   "region_group": "Mountain",
+   "traditional_funeral_usd": 6400,
+   "cremation_with_service_usd": 5200,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 2800,
+   "full_burial_total_usd": 13220,
+   "cremation_rate_rough_estimate_pct": 65,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6580,
+     6630
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 43,
+   "state": "South Dakota",
+   "abbreviation": "SD",
+   "region_group": "Midwest",
+   "traditional_funeral_usd": 6400,
+   "cremation_with_service_usd": 5200,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 2800,
+   "full_burial_total_usd": 13220,
+   "cremation_rate_rough_estimate_pct": 52,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6580,
+     6630
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 47,
+   "state": "Arkansas",
+   "abbreviation": "AR",
+   "region_group": "South",
+   "traditional_funeral_usd": 6100,
+   "cremation_with_service_usd": 5000,
+   "direct_cremation_usd": 1500,
+   "burial_plot_usd": 2800,
+   "full_burial_total_usd": 12920,
+   "cremation_rate_rough_estimate_pct": 42,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6270,
+     6320
+    ],
+    "direct_cremation_usd": [
+     1540,
+     1550
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 47,
+   "state": "Oklahoma",
+   "abbreviation": "OK",
+   "region_group": "South",
+   "traditional_funeral_usd": 6100,
+   "cremation_with_service_usd": 5000,
+   "direct_cremation_usd": 1400,
+   "burial_plot_usd": 2700,
+   "full_burial_total_usd": 12730,
+   "cremation_rate_rough_estimate_pct": 45,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6270,
+     6320
+    ],
+    "direct_cremation_usd": [
+     1440,
+     1450
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 47,
+   "state": "West Virginia",
+   "abbreviation": "WV",
+   "region_group": "South",
+   "traditional_funeral_usd": 6100,
+   "cremation_with_service_usd": 5000,
+   "direct_cremation_usd": 1400,
+   "burial_plot_usd": 2700,
+   "full_burial_total_usd": 12730,
+   "cremation_rate_rough_estimate_pct": 48,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6270,
+     6320
+    ],
+    "direct_cremation_usd": [
+     1440,
+     1450
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  },
+  {
+   "rank": 50,
+   "state": "Mississippi",
+   "abbreviation": "MS",
+   "region_group": "South",
+   "traditional_funeral_usd": 5900,
+   "cremation_with_service_usd": 4800,
+   "direct_cremation_usd": 1400,
+   "burial_plot_usd": 2600,
+   "full_burial_total_usd": 12340,
+   "cremation_rate_rough_estimate_pct": 28,
+   "projection_2027_estimate": {
+    "traditional_funeral_usd": [
+     6060,
+     6110
+    ],
+    "direct_cremation_usd": [
+     1440,
+     1450
+    ]
+   },
+   "data_year": 2026,
+   "value_type": "site estimate"
+  }
+ ],
+ "washington_dc": {
+  "traditional_funeral_usd": 8023,
+  "cremation_with_service_usd": 6103,
+  "direct_cremation_usd": 1945,
+  "burial_plot_from_usd": 5252,
+  "cremation_rate_rough_estimate_pct": null,
+  "cremation_rate_nfda_2025_projection_pct": 58.5,
+  "ranked": false,
+  "sources": {
+   "traditional_and_cremation": "NFDA 2023 South Atlantic medians",
+   "direct_cremation": "DC Attorney General survey, 2017",
+   "plot": "St. Paul's Rock Creek Cemetery price list, revised July 2026"
+  }
+ }
+}
