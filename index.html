@@ -2089,21 +2089,17 @@ img {
   }
   </script>
   <style>
-    /* Home page video (click-to-load YouTube Short). Inline so long-cached style.css does not delay it. */
-    .home-video { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: center; margin-top: var(--space-xl); }
+    /* Home page video: self-hosted 16:9 commercial (HTML5 player, no third-party embed). Inline so long-cached style.css does not delay it. */
+    .home-video { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; margin-top: var(--space-xl); }
     .home-video-text h2 { margin-top: 0; }
     .home-video-caption { color: var(--text-body); line-height: 1.7; margin: 0 0 var(--space-sm); }
-    .home-video-link { font-size: 0.875rem; margin: 0; }
-    .home-video-frame { position: relative; width: 100%; max-width: 270px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: var(--radius-lg); overflow: hidden; background: #000; box-shadow: var(--shadow-md); }
-    @supports not (aspect-ratio: 9 / 16) { .home-video-frame { height: 0; padding-top: 177.78%; } }
-    .home-video-frame iframe, .home-video-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .home-video-play { padding: 0; margin: 0; background: #000; cursor: pointer; display: block; }
-    .home-video-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .home-video-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 0; transition: transform 0.15s ease; }
-    .home-video-play:hover .home-video-icon, .home-video-play:focus-visible .home-video-icon { transform: translate(-50%, -50%) scale(1.08); }
-    .home-video-play:hover .home-video-icon path:first-child, .home-video-play:focus-visible .home-video-icon path:first-child { fill: #f00; fill-opacity: 1; }
-    .home-video-play:focus-visible { outline: 3px solid var(--gold-400); outline-offset: -3px; }
-    @media (min-width: 720px) { .home-video { grid-template-columns: minmax(0, 1fr) 240px; } .home-video-frame { max-width: 240px; } }
+    .home-video-note { font-size: 0.875rem; color: var(--text-body); line-height: 1.6; margin: 0; }
+    .home-video-frame { position: relative; width: 100%; max-width: 880px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; box-shadow: var(--shadow-md); }
+    @supports not (aspect-ratio: 16 / 9) { .home-video-frame { height: 0; padding-top: 56.25%; } }
+    .home-video-frame video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: 100%; border: 0; background: #000; object-fit: contain; }
+    .home-video-transcript { width: 100%; max-width: 880px; margin: 0 auto; }
+    .home-video-transcript summary { cursor: pointer; font-weight: 600; padding: var(--space-xs) 0; }
+    .home-video-transcript p { color: var(--text-body); line-height: 1.7; margin: var(--space-sm) 0 0; overflow-wrap: anywhere; }
     /* Mobile speed: until a visitor first clicks, taps, presses a key or arrives on a #link, the browser skips layout and paint for the footer and for home sections from the AI guide onward until they scroll near. Every section above that renders in full at load, with or without JavaScript. The script below switches this off (class cv-off) before any jump link moves the page, so every #anchor lands exactly where it would without it. */
     html:not(.cv-off) .main > section:nth-of-type(n+12), html:not(.cv-off) .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
     /* Phones: keep the intro and the typical-costs box clear of the Grow bookmark/menu buttons fixed at the right edge (Grow itself is untouched). */
@@ -2122,12 +2118,12 @@ img {
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Funeral Costs, Your Rights & Help Paying: Free Guide #Shorts",
-  "description": "From all of us at Funeral Cost Analyzer, we're so sorry for your loss. When the decisions come before you're ready, we're here to help you through them, at no cost. What you'll find, all free: a free AI guide to funeral costs; funeral, cremation and burial costs for every state, plus a free cremation vs. burial calculator; your rights under the FTC Funeral Rule, like getting an itemized price list and buying only what you want; the Social Security death benefit, veteran burial benefits and other help with costs; and a printable planning checklist, a price comparison worksheet and questions to ask any funeral home. We're not a funeral home, and every guide shows its sources. General information only, not legal or financial advice.",
-  "thumbnailUrl": "https://i.ytimg.com/vi/nOJoGxcEvco/hqdefault.jpg",
-  "uploadDate": "2026-10-25T15:26:48-07:00",
-  "duration": "PT57S",
-  "embedUrl": "https://www.youtube-nocookie.com/embed/nOJoGxcEvco",
+  "name": "Funeral Cost Analyzer: Free, Independent Help With Funeral Costs and Your Rights",
+  "description": "If you are facing funeral decisions right now, we are so sorry. This 1 minute 55 second video introduces Funeral Cost Analyzer, a free, independent guide that is not a funeral home and sells no funeral packages: the free Funeral Cost Calculator for traditional burial, direct cremation and green burial, the Cremation vs. Burial Calculator, a free 24/7 AI funeral cost and planning assistant, the 2027 National Funeral Cost Index, your rights under the FTC Funeral Rule, a General Price List request letter, a quote comparison worksheet and printable planning checklists, and guidance on low-cost options, Medicaid help, veteran burial benefits, the Social Security death benefit and faith-specific funeral guides. The presenter and narration are AI-generated. General information only, not legal or financial advice.",
+  "thumbnailUrl": "https://funeralcostanalyzer.com/media/funeral-cost-analyzer-commercial-poster.jpg",
+  "uploadDate": "2026-12-11",
+  "duration": "PT1M55S",
+  "contentUrl": "https://funeralcostanalyzer.com/media/funeral-cost-analyzer-commercial.mp4",
   "inLanguage": "en-US"
 }
   </script>
@@ -2475,19 +2471,23 @@ img {
       </ul>
     </section>
 
-    <!-- Home video: click-to-load YouTube Short (privacy-enhanced mode) -->
+    <!-- Home video: self-hosted 16:9 commercial (HTML5 player) -->
     <section id="video-overview" class="section card home-video" aria-labelledby="home-video-heading">
       <div class="home-video-text">
-        <h2 id="home-video-heading">Watch: What We Offer, in Under a Minute</h2>
-        <p class="home-video-caption">A gentle 57-second tour of the free help here: state cost pages and the calculator, your rights under the FTC Funeral Rule, and help paying. The narration uses an AI-generated voice.</p>
-        <p class="home-video-link"><a href="https://youtube.com/shorts/nOJoGxcEvco" target="_blank" rel="noopener">Watch &ldquo;Funeral Costs, Your Rights &amp; Help Paying&rdquo; on YouTube</a></p>
+        <h2 id="home-video-heading">Watch: What We Offer, in Under Two Minutes</h2>
+        <p class="home-video-caption">A gentle 1-minute-55-second tour of the free help here: the funeral cost and cremation vs. burial calculators, our free 24/7 AI assistant, the 2027 National Funeral Cost Index, your rights under the FTC Funeral Rule, and help paying. The presenter and narration are AI-generated.</p>
+        <p class="home-video-note">Press play to watch. The video is hosted on this site, loads no third-party player and needs no sign-up.</p>
       </div>
-      <div class="home-video-frame" data-video-id="nOJoGxcEvco" data-video-title="Funeral Costs, Your Rights &amp; Help Paying: Free Guide #Shorts">
-        <button type="button" class="home-video-play" aria-label="Play video: Funeral Costs, Your Rights &amp; Help Paying: Free Guide (57 seconds, loads YouTube)">
-          <img src="https://i.ytimg.com/vi/nOJoGxcEvco/hqdefault.jpg" alt="Thumbnail for the video &ldquo;Funeral Costs, Your Rights &amp; Help Paying: Free Guide&rdquo;" width="480" height="360" loading="lazy" decoding="async" />
-          <span class="home-video-icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48" focusable="false"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3S12.7.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#212121" fill-opacity=".8"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
-        </button>
+      <div class="home-video-frame">
+        <video controls playsinline preload="metadata" poster="media/funeral-cost-analyzer-commercial-poster.jpg" width="1280" height="720" aria-label="Funeral Cost Analyzer: free, independent help with funeral costs and your rights (1 minute 55 seconds)">
+          <source src="media/funeral-cost-analyzer-commercial.mp4" type="video/mp4" />
+          Your browser cannot play this video. It introduces Funeral Cost Analyzer&rsquo;s free calculators, 24/7 AI assistant, 2027 National Funeral Cost Index and your rights under the FTC Funeral Rule.
+        </video>
       </div>
+      <details class="home-video-transcript">
+        <summary>Read the video transcript</summary>
+        <p>&ldquo;If you&rsquo;re facing funeral decisions right now, I&rsquo;m so sorry. It can feel overwhelming, so many choices and costs, in so little time. Please know, you don&rsquo;t have to figure it out alone. Funeral Cost Analyzer is a free, independent guide. We&rsquo;re not a funeral home, and we don&rsquo;t sell funeral packages. Just clear, honest information, with no sign-up and no sales pressure. Our free Funeral Cost Calculator estimates traditional burial, direct cremation, and green burial. And the Cremation versus Burial Calculator compares your options side by side. Have a question at two in the morning? Our free AI assistant answers in plain English, anytime. Prices, your rights, your next steps. No sales pressure. Federal law protects you. Under the FTC Funeral Rule, funeral homes must give you an itemized price list, and you may decline items you don&rsquo;t want. Funeral Cost Analyzer explains your rights. We also give you practical tools: a Price List Request Letter, a Quote Comparison Worksheet, and printable planning checklists, so you can compare with confidence. You&rsquo;ll find guidance on low-cost options, Medicaid help, veteran burial benefits, and the Social Security death benefit, plus faith-specific guides that respect your traditions. You deserve clarity, not pressure. Visit FuneralCostAnalyzer.com today. It&rsquo;s completely free, no sign-up needed, and here whenever your family needs it.&rdquo;</p>
+      </details>
     </section>
 
     <!-- A) Why this exists — purpose clarity -->
@@ -3108,7 +3108,7 @@ img {
           <li>We update information regularly using public consumer data and cite our sources.</li>
           <li>We clearly label all external links and disclose any relationships.</li>
           <li>We encourage you to verify everything with licensed professionals.</li>
-          <li>We never sell reader data or share it with funeral homes or insurers. Pages run Google Analytics to count visits and display ads served by Mediavine (Journey) and its partners, both of which use cookies, and the home page video comes from YouTube; our <a href="privacy-policy.html">privacy policy</a> explains each one and how to opt out.</li>
+          <li>We never sell reader data or share it with funeral homes or insurers. Pages run Google Analytics to count visits and display ads served by Mediavine (Journey) and its partners, both of which use cookies, and the home page video plays from our own site with no third-party player; our <a href="privacy-policy.html">privacy policy</a> explains each one and how to opt out.</li>
           <li>If we make an error, we will correct it promptly and note the correction.</li>
         </ul>
       </div>
@@ -3601,25 +3601,6 @@ img {
   document.querySelectorAll('#estButton,#calc-button,.calculator-button').forEach(function(b){
     b.addEventListener('click',function(){
       gtag('event','calculator_use',{calculator_id:this.id||'calculator',page_path:location.pathname});
-    });
-  });
-})();
-</script>
-<script>
-/* Home video: click-to-load facade. The YouTube player (privacy-enhanced mode) loads only after the visitor presses play. */
-(function(){
-  document.querySelectorAll('.home-video-frame[data-video-id]').forEach(function(f){
-    var b = f.querySelector('.home-video-play');
-    if (!b) return;
-    b.addEventListener('click', function(){
-      var i = document.createElement('iframe');
-      i.src = 'https://www.youtube-nocookie.com/embed/' + f.getAttribute('data-video-id') + '?autoplay=1&playsinline=1&rel=0';
-      i.title = f.getAttribute('data-video-title');
-      i.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      i.setAttribute('allowfullscreen', '');
-      i.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.replaceChild(i, b);
-      i.focus();
     });
   });
 })();
