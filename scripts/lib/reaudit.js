@@ -28,7 +28,8 @@ const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&
 // history by scripts/reviewed-dates.py (date-only, punctuation-only and
 // heading-only edits do not count) and stored in data/reviewed-dates.json.
 // Pages not listed fall back to their own last-modified date.
-const NO_REVIEW_STAMP = new Set(['methodology.html']);
+// funeral-cost-index-2027.html: draft not yet reviewed by Paul; remove it here once he has reviewed it.
+const NO_REVIEW_STAMP = new Set(['methodology.html', 'funeral-cost-index-2027.html']);
 let REVIEWED = {};
 try { REVIEWED = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'reviewed-dates.json'), 'utf8')).dates || {}; } catch (e) { REVIEWED = {}; }
 // One short "What changed" line per page (data/reviewed-changes.json). It is shown

@@ -2724,6 +2724,7 @@ function sitemapPriority(p) {
   if (p === 'index.html') return '1.0';
   if (p === 'national-funeral-cost-index.html' || p === 'funeral-costs-by-state.html') return '1.0';
   if (p === 'cremation-costs-by-state.html' || p === 'burial-costs-by-state.html') return '0.9';
+  if (p === 'funeral-cost-index-2027.html') return '0.9';
   if (p === 'average-funeral-cost-2026.html' || p === 'cremation-vs-burial-cost.html') return '0.9';
   if (p === 'direct-cremation-cost.html' || p === 'funeral-cost-breakdown.html') return '0.9';
   if (p === 'cheap-funeral-options.html' || p === 'how-to-pay-for-a-funeral-with-no-money.html') return '0.9';
@@ -2830,7 +2831,8 @@ allSitemapPages.forEach((p, idx) => {
   const corePages = ['index.html', 'funeral-costs-by-state.html', 'cremation-costs-by-state.html',
     'burial-costs-by-state.html', 'national-funeral-cost-index.html', 'average-funeral-cost-2026.html',
     'cremation-vs-burial-cost.html', 'direct-cremation-cost.html', 'funeral-cost-breakdown.html',
-    'cheap-funeral-options.html', 'how-to-pay-for-a-funeral-with-no-money.html', 'sitemap-index.html'];
+    'cheap-funeral-options.html', 'how-to-pay-for-a-funeral-with-no-money.html', 'sitemap-index.html',
+    'funeral-cost-index-2027.html'];
   if (corePages.includes(p)) { coreUrls.push(entry); return; }
   // Everything else goes to guides
   guideUrls.push(entry);

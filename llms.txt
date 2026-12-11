@@ -8,6 +8,7 @@ Cost figures are estimates drawn from published sources (for example, National F
 - [Funeral Cost Calculator (home)](https://funeralcostanalyzer.com/): estimate funeral, cremation, and burial costs by state
 - [Cremation vs. Burial Calculator](https://funeralcostanalyzer.com/cremation-vs-burial-calculator.html)
 - [National Funeral Cost Index](https://funeralcostanalyzer.com/national-funeral-cost-index.html)
+- [Funeral Cost Index, 2027 Edition](https://funeralcostanalyzer.com/funeral-cost-index-2027.html): every state and Washington, DC, full burial totals, and labeled 2027 projections
 - [Funeral Costs by State](https://funeralcostanalyzer.com/funeral-costs-by-state.html)
 - [Cremation Costs by State](https://funeralcostanalyzer.com/cremation-costs-by-state.html)
 - [Burial Costs by State](https://funeralcostanalyzer.com/burial-costs-by-state.html)
