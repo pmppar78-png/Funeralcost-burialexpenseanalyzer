@@ -155,7 +155,11 @@ function fixSentences(html) {
     // ". , as well as" typo glue, but keep the period on abbreviations
     // ("D.C., frozen", "Co., at", "U.S., conventional").
     b = b.replace(/([A-Za-z.]+)\.,\s+/g, (m, tok) => isAbbrToken(tok) ? m : tok + ', ');
-    b = b.replace(/([a-z0-9)])\.([A-Z][a-z])/g, (m, a, c, off, str) => (/[\w-]+\.$/.test(str.slice(Math.max(0, off - 30), off + 2)) && /\.(?:com|org|gov|net)/.test(str.slice(off, off + 6)) ? m : `${a}. ${c}`));
+    b = b.replace(/([a-z0-9)])\.([A-Z][a-z])/g, (m, a, c, off, str) => {
+      // never touch URLs or hrefs (e.g. download.bls.gov/pub/time.series/cu/cu.data.0.Current)
+      if (/(?:https?:\/\/|www\.|href="|src=")[^\s"'<>]*$/.test(str.slice(Math.max(0, off - 200), off + 1))) return m;
+      return (/[\w-]+\.$/.test(str.slice(Math.max(0, off - 30), off + 2)) && /\.(?:com|org|gov|net)/.test(str.slice(off, off + 6)) ? m : a + '. ' + c);
+    });
     // Lowercase after a sentence end: short trailing fragments are merged back
     // ("families face. after a death." -> "families face after a death."),
     // otherwise the first letter is capitalized.
