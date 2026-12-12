@@ -359,7 +359,7 @@ function addChart(html, f, OUT) {
   // State pages carry the chart without a caption: the table above already
   // says what the numbers are, and the alt text lists every bar.
   const isState = /^(funeral|cremation|burial)-costs-/.test(f) && /\(2026\)|What Families Pay in 2026/.test(title + (html.match(/<h1>[^<]*/) || [''])[0]) && !/by-state|by-religion/.test(f);
-  const fig = `\n      <figure class="data-chart"><img class="chart-wide" src="charts/${name}" alt="${esc(alt)}" width="${W}" height="${H}" loading="lazy" decoding="async" /><img class="chart-narrow" src="charts/${nameM}" alt="" width="360" height="${Hm}" loading="lazy" decoding="async" aria-hidden="true" />${isState ? '' : `<figcaption>${esc(cap)}</figcaption>`}</figure>`;
+  const fig = `\n      <figure class="data-chart"><img class="chart-wide" src="charts/${name}" alt="${esc(alt)}" width="${W}" height="${H}" loading="lazy" decoding="async" /><img class="chart-narrow" src="charts/${nameM}" alt="" width="360" height="${Hm}" loading="lazy" decoding="async" aria-hidden="true" />${isState && f !== 'funeral-costs-north-carolina.html' ? '' : `<figcaption>${esc(cap)}</figcaption>`}</figure>`;
   return html.slice(0, insertAt) + fig + html.slice(insertAt);
 }
 
