@@ -23,7 +23,7 @@ const ALLOW_REPEAT = new Set([
   'See how we calculate them or read the full disclaimer.',
   // Amazon Associates requires this exact wording wherever its links appear (2026-11-16).
   'As an Amazon Associate I earn from qualifying purchases.',
-  // Approved Dec 14 2026 (Paul): identical sourced national-average line linking to average-funeral-cost-2026 on the 7 top state pages.
+  // Approved Dec 14 2026 (Paul): identical sourced national-average line linking to average-funeral-cost-2026 on the 7 top state pages (Dec 14 weekly: also MI, CO, AZ, SC).
   'National average: about $8,300 with burial or $6,280 with cremation (NFDA 2023 medians).',
 ]);
 
