@@ -25,6 +25,9 @@ const ALLOW_REPEAT = new Set([
   'As an Amazon Associate I earn from qualifying purchases.',
   // Approved Dec 14 2026 (Paul): identical sourced national-average line linking to average-funeral-cost-2026 on the 7 top state pages (Dec 14 weekly: also MI, CO, AZ, SC).
   'National average: about $8,300 with burial or $6,280 with cremation (NFDA 2023 medians).',
+  // Approved Dec 15 2026 (Paul): identical national-picture line linking to cremation-costs-by-state on the top cremation pages.
+  'Looking for the national picture?',
+  'See the average cost of cremation by state.',
 ]);
 
 function sentencesFrom(file) {
