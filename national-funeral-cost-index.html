@@ -9,7 +9,7 @@
     name="description"
     content="Use this 50-state funeral cost index and calculator to compare states. The NFDA median is $8,300 with viewing and burial, or $6,280 with cremation; our 2026 state average is $7,736, with metro tables."
   />
-  <meta name="last-modified" content="2026-12-17" />
+  <meta name="last-modified" content="2026-12-21" />
   <meta property="og:title" content="National Funeral Cost Index: US Average Funeral Costs" />
   <meta property="og:description" content="Use this 50-state funeral cost index and calculator to compare states. The NFDA median is $8,300 with viewing and burial, or $6,280 with cremation; our 2026 state average is $7,736, with metro tables." />
   <meta property="og:type" content="article" />
@@ -1222,7 +1222,7 @@ img {
       "url": "https://funeralcostanalyzer.com/"
     },
     "datePublished": "2026-01-15",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-21",
     "temporalCoverage": "2025/2026",
     "spatialCoverage": {
       "@type": "Place",
@@ -1259,7 +1259,7 @@ img {
     "headline": "Average Funeral Cost in the U.S. (2026 Index)",
     "description": "Comprehensive original research covering funeral costs in all 50 states, 50 metro areas, regional breakdowns, cremation vs. burial trends, and inflation analysis.",
     "datePublished": "2026-01-15",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-21",
     "author": {
       "@type": "Person",
       "name": "Paul Paradis",
@@ -1430,8 +1430,19 @@ img {
         <h1>Average Funeral Cost in the U.S. (2026 Index)</h1>
       <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor</p>
         <p class="index-hero-sub">Original research: a 50-state funeral cost index and calculator, with 50 major metro areas, regional analysis, cremation trends, and inflation tracking. For the plain national average in everyday language, start with the <a href="average-funeral-cost-2026.html">average funeral cost in 2026</a>.</p>
-        <p class="index-hero-meta">Published January 2026 &middot; Updated October 2026 &middot; Data: NFDA, FCA, State Funeral Boards, Federal Consumer Surveys</p>
+        <p class="index-hero-meta">Published January 2026 &middot; Updated December 21, 2026 &middot; Data: NFDA, FCA, State Funeral Boards, Federal Consumer Surveys</p>
       </div>
+
+      
+      <aside class="callout callout-info" id="national-average-summary" aria-label="2026 U.S. National Average Funeral Cost Summary" style="margin:1.25rem 0;">
+        <p style="margin-top:0;"><strong>2026 National Average Cost Snapshot</strong></p>
+        <ul style="margin:0.4rem 0 0.75rem 1.2rem;">
+          <li><strong>U.S. national medians (NFDA 2023):</strong> <strong>$8,300</strong> for a traditional funeral with viewing and burial (<strong>$9,995</strong> with a vault) and <strong>$6,280</strong> for a funeral with viewing and cremation (NFDA 2023 General Price List Study).</li>
+          <li><strong>2026 50-state range:</strong> <strong>$5,900</strong> in Mississippi to <strong>$11,000</strong> in Hawaii for a traditional funeral, averaging <strong>$7,736</strong> across our 50 state estimates before cemetery plot costs (which average <strong>$3,656</strong>).</li>
+          <li><strong>Direct cremation across the 50 states:</strong> <strong>$1,400</strong> (Mississippi, Oklahoma, West Virginia) to <strong>$3,000</strong> (Hawaii), with a 50-state estimate average of <strong>$1,834</strong> (NFDA 2023 national median: <strong>$2,645</strong> with a family-supplied container).</li>
+        </ul>
+        <p style="margin-bottom:0;">Before comparing quotes locally, use our <a href="gpl-request-letter.html">General Price List request letter and phone script</a> to get itemized funeral-home prices in writing, or read <a href="us-funerals-vs-funeral-cost-analyzer.html">how our index methodology compares with US Funerals Online</a>.</p>
+      </aside>
 
       <section id="quick-answer" class="methodology-note">
         <h2>Average Funeral Cost in the U.S.: the Short Answer</h2>
@@ -1636,6 +1647,91 @@ img {
         <p>In this index, a traditional funeral with viewing and burial is estimated at $11,000 in Hawaii, the highest of the 50 states, and $5,900 in Mississippi, the lowest. For a funeral with cremation and a service, Hawaii is again at the top of the table at $8,200, and Mississippi is at the bottom at $4,800. Direct cremation in the same table runs from $3,000 in Hawaii down to $1,400 in Mississippi, Oklahoma, and West Virginia.</p>
         <p>Every dollar amount in the state columns is an editorial 2026 estimate from the sources and steps under Data Sources &amp; Methodology. It is not drawn from an NFDA state survey. The only official NFDA cost figures used in this release are the 2023 nationwide package medians of $8,300 and $6,280.</p>
         <p>The table is published in traditional-funeral rank order. A <a href="funeral-cost-index-2026-by-state.csv" download>CSV file</a> carries the same rows and columns. A working script on this page adds a sort control so you can reorder the rows; the underlying estimates stay the same.</p>
+
+        
+        <div class="state-jump-bar" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.75rem;margin:0.85rem 0 0.75rem;padding:0.65rem 0.85rem;background:var(--cream-100,#f8f4ee);border:1px solid var(--brown-200,#d8c8b4);border-radius:8px;">
+          <label for="jump-to-state" style="font-weight:700;margin:0;">Jump to Your State:</label>
+          <select id="jump-to-state" aria-label="Jump to your state in the 50-state funeral cost table" style="padding:0.4rem 0.65rem;border:1px solid var(--brown-300,#b8a088);border-radius:6px;background:#fff;font:inherit;max-width:100%;">
+            <option value="">Select a state&hellip;</option>
+            <option value="Alabama">Alabama</option>
+            <option value="Alaska">Alaska</option>
+            <option value="Arizona">Arizona</option>
+            <option value="Arkansas">Arkansas</option>
+            <option value="California">California</option>
+            <option value="Colorado">Colorado</option>
+            <option value="Connecticut">Connecticut</option>
+            <option value="Delaware">Delaware</option>
+            <option value="Florida">Florida</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Hawaii">Hawaii</option>
+            <option value="Idaho">Idaho</option>
+            <option value="Illinois">Illinois</option>
+            <option value="Indiana">Indiana</option>
+            <option value="Iowa">Iowa</option>
+            <option value="Kansas">Kansas</option>
+            <option value="Kentucky">Kentucky</option>
+            <option value="Louisiana">Louisiana</option>
+            <option value="Maine">Maine</option>
+            <option value="Maryland">Maryland</option>
+            <option value="Massachusetts">Massachusetts</option>
+            <option value="Michigan">Michigan</option>
+            <option value="Minnesota">Minnesota</option>
+            <option value="Mississippi">Mississippi</option>
+            <option value="Missouri">Missouri</option>
+            <option value="Montana">Montana</option>
+            <option value="Nebraska">Nebraska</option>
+            <option value="Nevada">Nevada</option>
+            <option value="New Hampshire">New Hampshire</option>
+            <option value="New Jersey">New Jersey</option>
+            <option value="New Mexico">New Mexico</option>
+            <option value="New York">New York</option>
+            <option value="North Carolina">North Carolina</option>
+            <option value="North Dakota">North Dakota</option>
+            <option value="Ohio">Ohio</option>
+            <option value="Oklahoma">Oklahoma</option>
+            <option value="Oregon">Oregon</option>
+            <option value="Pennsylvania">Pennsylvania</option>
+            <option value="Rhode Island">Rhode Island</option>
+            <option value="South Carolina">South Carolina</option>
+            <option value="South Dakota">South Dakota</option>
+            <option value="Tennessee">Tennessee</option>
+            <option value="Texas">Texas</option>
+            <option value="Utah">Utah</option>
+            <option value="Vermont">Vermont</option>
+            <option value="Virginia">Virginia</option>
+            <option value="Washington">Washington</option>
+            <option value="West Virginia">West Virginia</option>
+            <option value="Wisconsin">Wisconsin</option>
+            <option value="Wyoming">Wyoming</option>
+          </select>
+          <span id="jump-state-status" class="small muted" aria-live="polite" style="margin:0;"></span>
+        </div>
+        <script>
+        (function(){
+          var sel = document.getElementById('jump-to-state');
+          var tbl = document.getElementById('state-index-table');
+          var status = document.getElementById('jump-state-status');
+          if (!sel || !tbl) return;
+          var prevRow = null;
+          sel.addEventListener('change', function(){
+            var target = sel.value;
+            if (prevRow) { prevRow.style.backgroundColor = ''; prevRow.style.outline = ''; prevRow = null; }
+            if (!target) { if (status) status.textContent = ''; return; }
+            var rows = tbl.querySelectorAll('tbody tr');
+            for (var i = 0; i < rows.length; i++) {
+              var cell = rows[i].querySelector('td[data-label="State"]');
+              if (cell && cell.textContent.trim() === target) {
+                rows[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                rows[i].style.backgroundColor = '#fff3cd';
+                rows[i].style.outline = '2px solid #8b5a2b';
+                prevRow = rows[i];
+                if (status) status.textContent = 'Showing ' + target + ' below.';
+                break;
+              }
+            }
+          });
+        })();
+        </script>
 
         <div class="table-scroll"><table class="index-full-table" id="state-index-table" aria-label="Funeral costs by state, ranked most to least expensive">
           <thead>
