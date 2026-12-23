@@ -539,7 +539,7 @@ function stamped(sentence, topic) {
     return `For ${topic}, the national reference point for direct cremation is the NFDA 2023 median: $2,645 when the family supplies the container and $2,750 when the funeral home does (latest available).`;
   }
   if (/Over 60% of American families now choose cremation/i.test(s)) {
-    return `NFDA's statistics page, updated September 29, 2025, points to the 2025 Cremation and Burial Report projection of a 63.4% United States cremation rate, and that is the share used on ${topic}.`;
+    return `NFDA's 2026 Cremation & Burial Report (released November 9, 2026) projects a 64.3% United States cremation rate, and that is the share used on ${topic}.`;
   }
   if (/200-300%/.test(s)) {
     return `On ${topic}, compare at least two or three General Price Lists, because the same service can be priced very differently in one city and this page does not cite an unsourced percent range.`;
@@ -607,7 +607,7 @@ function grammarCleanup(html) {
     .replace(/lets a ([A-Z][^<.]{1,60}?) family/g, 'lets a family in $1')
     .replace(/if a ([A-Z][^<.]{1,60}?) home refuses/g, 'if a home in $1 refuses')
     .replace(/so a ([A-Z][^<.]{1,60}?) family should/g, 'so a family in $1 should')
-    .split('63.4% U.S. cremation rate').join('63.4% United States cremation rate');
+    .split('64.3% U.S. cremation rate').join('64.3% United States cremation rate');
 }
 
 // Moves dates forward to REVIEW, never back: a page edited after the review

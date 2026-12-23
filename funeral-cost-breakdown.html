@@ -9,7 +9,7 @@
     name="description"
     content="What makes up a funeral bill, line by line: basic services fee, embalming, casket, cemetery fees, transportation, and cash advances."
   />
-  <meta name="last-modified" content="2026-12-10" />
+  <meta name="last-modified" content="2026-12-23" />
   <meta property="og:title" content="Average Funeral Cost Breakdown: Itemized Price List" />
   <meta property="og:description" content="What makes up a funeral bill, line by line: basic services fee, embalming, casket, cemetery fees, transportation, and cash advances." />
   <meta property="og:type" content="article" />
@@ -1113,7 +1113,7 @@ img {
     "headline": "Funeral Cost Breakdown: Every Fee Explained Line by Line",
     "description": "A detailed breakdown of every funeral cost you may encounter. Understand each fee, what's negotiable, and where to save.",
     "datePublished": "2026-01-15",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-23",
     "author": {
       "@type": "Person",
       "name": "Paul Paradis",
@@ -1163,6 +1163,119 @@ img {
   </script>
 <script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTpjZDVkZWQ3MS0yOGI4LTQ3MTItOTE2Mi0xYjY0Njc1Yzk3YmU=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>
 <style id="chart-src-swap">figure.data-chart img.chart-narrow{display:none;max-width:360px;width:100%;height:auto;margin:0 auto}figure.data-chart img.chart-wide{display:block;width:100%;max-width:680px;height:auto;margin:0 auto}@media (max-width:600px){figure.data-chart img.chart-wide{display:none}figure.data-chart img.chart-narrow{display:block}}</style>
+
+<style id="breakdown-upgrade-styles">
+  .fca-sticky-jump {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-card, #fffdf9);
+    border: 1px solid var(--border-card, #e6ddd0);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+    margin: 1rem 0 1.5rem;
+    min-height: 46px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    box-shadow: 0 2px 8px rgba(45, 31, 18, 0.06);
+  }
+  .fca-sticky-jump a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brown-700, #5c3a1e);
+    background: var(--cream-100, #f7f1e6);
+    border: 1px solid var(--border-card, #e2d5c1);
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .fca-sticky-jump a:hover, .fca-sticky-jump a:focus {
+    background: var(--brown-700, #5c3a1e);
+    color: #fff;
+  }
+  .fca-calc-cta {
+    background: linear-gradient(135deg, #fbf7f0 0%, #f3eadc 100%);
+    border: 1px solid #d9c7ad;
+    border-left: 4px solid #6b4423;
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0;
+    min-height: 110px;
+  }
+  .fca-calc-cta h3 { margin: 0 0 0.4rem; font-size: 1.08rem; color: #3d2410; }
+  .fca-calc-cta p { margin: 0 0 0.85rem; font-size: 0.95rem; }
+  .fca-calc-cta-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .fca-calc-cta-actions a {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+  .fca-calc-btn-primary { background: #5c3a1e; color: #fff !important; }
+  .fca-calc-btn-secondary { background: #fff; color: #5c3a1e !important; border: 1px solid #b89b74; }
+  .fca-partner-box {
+    background: #fcfaf6;
+    border: 1px solid #e0d3bf;
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    margin: 1.5rem 0;
+    min-height: 140px;
+  }
+  .fca-partner-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .fca-partner-box h3 { margin: 0; font-size: 1.05rem; color: #3d2410; }
+  .fca-disclosure-pill {
+    font-size: 0.75rem;
+    color: #5c4632;
+    background: #f0e6d6;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+  .fca-partner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin: 0.85rem 0 0.65rem;
+  }
+  .fca-partner-card {
+    background: #fff;
+    border: 1px solid #e6dbc9;
+    border-radius: 8px;
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .fca-partner-card h4 { margin: 0 0 0.25rem; font-size: 0.98rem; color: #3d2410; }
+  .fca-partner-card p { margin: 0; font-size: 0.88rem; line-height: 1.45; }
+  .fca-partner-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #5c3a1e;
+    text-decoration: underline;
+  }
+  .fca-disclosure-note { font-size: 0.8rem; color: #5c4632; margin: 0.45rem 0 0; }
+  @media print { .fca-sticky-jump, .fca-calc-cta, .fca-partner-box { display: none !important; } }
+</style>
 </head>
 <body class="guide-body">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -1270,7 +1383,7 @@ img {
           <span class="article-meta-value"><a href="editorial-standards.html" style="color: var(--brown-500);">Our Standards</a></span>
         </span>
       </div>
-      <p class="byline-callout">Paul Paradis, Founder &amp; Editor (Boston, MA), reviewed this cost breakdown. Updated 2026-11-19.</p>
+      <p class="byline-callout">Paul Paradis, Founder &amp; Editor (Boston, MA), reviewed this cost breakdown. Updated 2026-12-23.</p>
 
       <div class="methodology-note"><h3>How we calculate these costs</h3><p>This breakdown uses itemized fee data from the <strong>NFDA 2023 General Price List Study</strong>, cross-checked against locally-filed General Price Lists required under the <strong>FTC Funeral Rule (16 CFR Part 453)</strong>, and forward-projected with the <strong>BLS Consumer Price Index: Funeral Services (CUUR0000SEGD02)</strong>. Cremation-specific line items reflect the <strong>CANA (Cremation Association of North America) 2024 Annual Report</strong>.</p></div>
 
@@ -1295,8 +1408,56 @@ img {
 <p class="ctx-links-1206">Still deciding between the two main choices? Our <a href="cremation-vs-burial-cost.html">cremation vs. burial cost comparison</a> puts the NFDA medians side by side, $6,280 for a funeral with viewing and cremation against $8,300 with burial, and <a href="burial-costs-by-state.html">burial costs by state</a> adds the plot, vault, opening and closing, and marker that a funeral home bill leaves out.</p>
 
 
-      <h2 id="nfda-2023-gpl">Official 2023 NFDA Line-Item Medians</h2>
-      <p>The tables below reprint the public 2023 General Price List Study medians, item by item. NFDA reports the burial package median separately as $8,300; the item medians below add to $8,264, because a package median is not the sum of item medians. The cremation-with-viewing items add to the reported $6,280. A few further 2023 medians&mdash;immediate burial, direct cremation, and a rental casket&mdash;were not in the December 8, 2023 press-release tables; they appear in the 2023 study as published in NFDA&rsquo;s 2024 Cremation &amp; Burial Report.</p>
+      
+      <nav class="fca-sticky-jump" aria-label="Jump to breakdown section">
+        <a href="#cost-summary-2026-2027">2026–2027 Summary</a>
+        <a href="#nfda-2023-gpl">NFDA Medians</a>
+        <a href="#service-fees">Service Fees</a>
+        <a href="#casket-costs">Caskets</a>
+        <a href="#cemetery-costs">Cemetery</a>
+        <a href="#cremation-costs">Cremation &amp; Urns</a>
+        <a href="#total-cost-examples">Total Examples</a>
+        <a href="#saving-tips">Ways to Save</a>
+      </nav>
+
+      <h2 id="cost-summary-2026-2027">2026–2027 Itemized Funeral Cost Summary</h2>
+      <p>
+        Before reviewing a funeral home&rsquo;s General Price List (GPL), use this 2026–2027 planning table to see which fees are mandatory, which are optional under the federal FTC Funeral Rule (16 CFR Part 453), and how local quotes compare with the latest official NFDA 2023 national medians. For state-specific totals, compare high-cost and mid-cost markets like <a href="funeral-costs-new-york.html">New York funeral costs</a>, <a href="burial-costs-california.html">California burial costs</a>, and <a href="burial-costs-ohio.html">Ohio burial costs</a>.
+      </p>
+      <div class="guide-table-wrapper">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Line Item</th>
+              <th scope="col">NFDA 2023 Median</th>
+              <th scope="col">2026–2027 Typical Range</th>
+              <th scope="col">Optional / FTC Rule Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Line Item">Non-declinable basic services fee</td><td data-label="NFDA 2023 Median">$2,459–$2,495</td><td data-label="2026–2027 Typical Range">$2,000–$4,000</td><td data-label="Optional / FTC Rule Note">Required by provider, but varies widely between homes</td></tr>
+            <tr><td data-label="Line Item">Transfer of remains &amp; hearse</td><td data-label="NFDA 2023 Median">$395 / $375</td><td data-label="2026–2027 Typical Range">$600–$1,250 combined</td><td data-label="Optional / FTC Rule Note">Hearse optional for direct cremation or memorial-only</td></tr>
+            <tr><td data-label="Line Item">Embalming &amp; body preparation</td><td data-label="NFDA 2023 Median">$845 / $295</td><td data-label="2026–2027 Typical Range">$900–$1,600 combined</td><td data-label="Optional / FTC Rule Note">Optional in almost all cases (16 CFR &sect; 453.5)</td></tr>
+            <tr><td data-label="Line Item">Viewing &amp; ceremony facilities</td><td data-label="NFDA 2023 Median">$475 / $550</td><td data-label="2026–2027 Typical Range">$900–$2,000 combined</td><td data-label="Optional / FTC Rule Note">Optional; skip or host at a church/home to save</td></tr>
+            <tr><td data-label="Line Item">Metal burial casket</td><td data-label="NFDA 2023 Median">$2,500</td><td data-label="2026–2027 Typical Range">$1,000–$5,500+</td><td data-label="Optional / FTC Rule Note">May buy online with $0 handling fee (16 CFR &sect; 453.4(b)(1))</td></tr>
+            <tr><td data-label="Line Item">Burial vault or grave liner</td><td data-label="NFDA 2023 Median">$1,695</td><td data-label="2026–2027 Typical Range">$1,000–$3,000</td><td data-label="Optional / FTC Rule Note">Not required by state law; required by many cemeteries</td></tr>
+            <tr><td data-label="Line Item">Cemetery plot &amp; opening/closing</td><td data-label="NFDA 2023 Median">Outside NFDA study</td><td data-label="2026–2027 Typical Range">$2,500–$8,000+</td><td data-label="Optional / FTC Rule Note">Billed separately by cemetery; municipal plots cost less</td></tr>
+            <tr><td data-label="Line Item">Crematory fee &amp; urn/container</td><td data-label="NFDA 2023 Median">$400 / $160–$295</td><td data-label="2026–2027 Typical Range">$400–$1,100 combined</td><td data-label="Optional / FTC Rule Note">May buy urn elsewhere with $0 handling fee (<a href="best-cremation-urns.html">urn guide</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fca-calc-cta" id="breakdown-calculator-top">
+        <h3>Estimate Your Exact Line-Item Total</h3>
+        <p>Use our free regional calculator to build a customized 2026–2027 estimate by ZIP code, or enter a funeral home&rsquo;s General Price List into our real-time FTC Funeral Rule Quote Auditor.</p>
+        <div class="fca-calc-cta-actions">
+          <a class="fca-calc-btn-primary" href="index.html#calculator">Open Free Cost Calculator</a>
+          <a class="fca-calc-btn-secondary" href="index.html#gplCompare">Audit a Funeral Home Quote</a>
+        </div>
+      </div>
+
+<h2 id="nfda-2023-gpl">Official 2023 NFDA Line-Item Medians</h2>
+      <p>The tables below reprint the public 2023 General Price List Study medians, item by item. NFDA reports the burial package median separately as $8,300; the item medians below add to $8,264, because a package median is not the sum of item medians. The cremation-with-viewing items add to the reported $6,280. A few further 2023 medians—immediate burial, direct cremation, and a rental casket—were not in the December 8, 2023 press-release tables; they appear in the 2023 study as published in NFDA&rsquo;s 2024 Cremation &amp; Burial Report.</p>
 
       <div class="guide-table-wrapper">
         <table class="guide-table">
@@ -1324,6 +1485,7 @@ img {
           </tbody>
         </table>
       </div>
+      <figure class="data-chart"><img class="chart-wide" src="charts/funeral-cost-breakdown.svg" alt="Horizontal bar chart of Funeral with viewing and burial, 2023 GPL Study medians with 13 bars, from Service car/van at $175 to Total with vault at $9,995." width="680" height="454" loading="lazy" decoding="async" /><img class="chart-narrow" src="charts/funeral-cost-breakdown-m.svg" alt="" width="360" height="754" loading="lazy" decoding="async" aria-hidden="true" /><figcaption>The bars show the 2023 median column of the Funeral with viewing and burial, 2023 GPL Study medians table; Total with vault is highest at $9,995 and Service car/van lowest at $175.</figcaption></figure>
 
       <div class="guide-table-wrapper">
         <table class="guide-table">
@@ -1433,7 +1595,6 @@ img {
           </tbody>
         </table>
       </div>
-      <figure class="data-chart"><img class="chart-wide" src="charts/funeral-cost-breakdown.svg" alt="Range chart of Funeral Cost Breakdown: Every Fee Explained Line by Line. Basic services fee (non-declinable) $2,000 to $3,500; Embalming $500 to $1,000; Body preparation (no embalming) $200 to $400; Use of facilities for viewing $400 to $800; Use of facilities for ceremony $400 to $800; Hearse / funeral coach $300 to $500; Service car / limousine $150 to $400; Transfer of remains $200 to $500." width="680" height="304" loading="lazy" decoding="async" /><img class="chart-narrow" src="charts/funeral-cost-breakdown-m.svg" alt="" width="360" height="494" loading="lazy" decoding="async" aria-hidden="true" /><figcaption>Each bar spans the low-to-high range for one line of the Funeral Cost Breakdown: Every Fee Explained Line by Line table; Basic services fee (non-declinable) has the widest upper end at $3,500.</figcaption></figure>
 
       <p>
         The basic services fee alone accounts for a significant portion of the final bill. Because it is non-declinable, it is worth comparing this fee across two or three funeral homes before committing. A difference of even $500 here saves real money without affecting the quality of care your loved one receives.
@@ -1490,7 +1651,33 @@ img {
       </div>
 
       <!-- ====== Cemetery Costs ====== -->
-      <h2 id="cemetery-costs">Cemetery Costs</h2>
+      
+      <aside class="fca-partner-box" aria-labelledby="casket-partner-heading">
+        <div class="fca-partner-box-head">
+          <h3 id="casket-partner-heading">Compare Outside Casket Options (FTC Rule: $0 Handling Fee)</h3>
+          <span class="fca-disclosure-pill">Affiliate disclosure</span>
+        </div>
+        <p>Under 16 CFR &sect; 453.4(b)(1), every U.S. funeral home must accept a casket you buy from an outside retailer without charging a handling fee. Compare prices side by side in our <a href="best-online-casket-retailers.html">Best Online Casket Retailers</a> and <a href="casket-buying-guide.html">Casket Buying Guide</a>, or check verified online retailers directly:</p>
+        <div class="fca-partner-grid">
+          <div class="fca-partner-card">
+            <div>
+              <h4>Titan Casket</h4>
+              <p>Direct-to-family steel, wood, and oversized caskets delivered directly to the funeral home, often priced $1,000–$3,000 below typical funeral-home markups.</p>
+            </div>
+            <a class="fca-partner-link" href="https://titancasket.com/?rfsn=9394527.96e3a1" target="_blank" rel="noopener noreferrer sponsored">Browse Titan Casket prices &rarr;</a>
+          </div>
+          <div class="fca-partner-card">
+            <div>
+              <h4>Amazon Caskets</h4>
+              <p>Wide selection of 18- and 20-gauge steel and wood caskets from third-party sellers with transparent customer reviews and shipping timelines.</p>
+            </div>
+            <a class="fca-partner-link" href="https://www.amazon.com/s?k=caskets&tag=funeralcost-20" target="_blank" rel="noopener noreferrer sponsored">Compare caskets on Amazon &rarr;</a>
+          </div>
+        </div>
+        <p class="fca-disclosure-note">Disclosure: If you purchase through these partner links, FuneralCostAnalyzer may earn a commission at no extra cost to you. See our <a href="affiliate-disclosure.html">affiliate disclosure</a>.</p>
+      </aside>
+
+<h2 id="cemetery-costs">Cemetery Costs</h2>
 
       <p>
         Cemetery fees are separate from the funeral home charges and can catch families off guard. These costs cover the land, the labor to open and close the grave, the outer container required by most cemeteries, and the permanent memorial marker. Some cemeteries bundle a perpetual care fee into the plot price, while others list it as a separate charge.
@@ -1587,7 +1774,56 @@ img {
       </div>
 
       <!-- ====== Additional Expenses ====== -->
-      <h2 id="additional-expenses">Additional Expenses</h2>
+      
+      <aside class="fca-partner-box" aria-labelledby="cremation-partner-heading">
+        <div class="fca-partner-box-head">
+          <h3 id="cremation-partner-heading">Compare Cremation &amp; Urn Providers</h3>
+          <span class="fca-disclosure-pill">Affiliate disclosure</span>
+        </div>
+        <p>Funeral homes typically charge $200–$600+ for urns you can purchase online for $40–$200 with zero handling fee. Start with our <a href="best-cremation-urns.html">Best Cremation Urns guide</a> and <a href="urn-buying-guide.html">Urn Buying Guide</a>, or compare verified partners:</p>
+        <div class="fca-partner-grid">
+          <div class="fca-partner-card">
+            <div>
+              <h4>Cremation Club</h4>
+              <p>Pre-need direct cremation membership option for families locking in transparent, lower-cost cremation arrangements in advance.</p>
+            </div>
+            <a class="fca-partner-link" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="noopener noreferrer sponsored">Explore Cremation Club &rarr;</a>
+          </div>
+          <div class="fca-partner-card">
+            <div>
+              <h4>Amazon Cremation Urns</h4>
+              <p>Hundreds of brass, wood, ceramic, and biodegradable urns starting under $50 with fast delivery.</p>
+            </div>
+            <a class="fca-partner-link" href="https://www.amazon.com/cremation-urns/s?k=cremation+urns&tag=funeralcost-20" target="_blank" rel="noopener noreferrer sponsored">Compare urns on Amazon &rarr;</a>
+          </div>
+          <div class="fca-partner-card">
+            <div>
+              <h4>Pulvis Art Urns</h4>
+              <p>Handcrafted ceramic memorial urns and keepsakes designed for home display (use code <strong>PAULPARADIS</strong> for 6% off).</p>
+            </div>
+            <a class="fca-partner-link" href="https://www.pulvisurns.com/?ref=mgqlofwa&utm_campaign=goaffpro&utm_medium=social&utm_source=affiliate" target="_blank" rel="noopener noreferrer sponsored">View Pulvis Art Urns &rarr;</a>
+          </div>
+          <div class="fca-partner-card">
+            <div>
+              <h4>Parting Stone</h4>
+              <p>Alternative to loose ashes: transforms cremated remains into a collection of solidified remains ($2,495 adult service, 10–12 week completion).</p>
+            </div>
+            <a class="fca-partner-link" href="https://partingstone.sjv.io/xJdrod" target="_blank" rel="noopener noreferrer sponsored">Learn about Parting Stone &rarr;</a>
+          </div>
+        </div>
+        <p class="fca-disclosure-note">Disclosure: Partner links above are affiliate links; we may earn a commission at no extra cost to you.</p>
+      </aside>
+
+      <div class="fca-calc-cta" id="breakdown-calculator-mid">
+        <h3>Compare These Line Items Against Your State&rsquo;s Average</h3>
+        <p>Regional pricing varies by $4,000+ between states—compare <a href="burial-costs-california.html">California burial costs</a>, <a href="burial-costs-ohio.html">Ohio burial costs</a>, and <a href="funeral-costs-new-york.html">New York funeral costs</a>, or run your exact scenario in our interactive estimator.</p>
+        <div class="fca-calc-cta-actions">
+          <a class="fca-calc-btn-primary" href="index.html#calculator">Launch Funeral Cost Calculator</a>
+          <a class="fca-calc-btn-secondary" href="best-cremation-urns.html">Read Best Cremation Urns Guide</a>
+        </div>
+      </div>
+
+<h2 id="additional-expenses">Additional Expenses</h2>
 
       <p>
         Beyond the core funeral home, casket, and cemetery charges, several additional items appear on most funeral invoices. These are often listed as <strong>cash-advance items</strong>: expenses the funeral home pays to third-party vendors on your behalf. Some funeral homes add a service fee or markup to these items, so it is worth asking whether prices reflect the actual third-party cost or include a handling charge.

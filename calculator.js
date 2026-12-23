@@ -183,6 +183,8 @@
             serviceLabels[service] + " — " + costData[region].name;
           document.getElementById("estTotal").textContent =
             formatCurrency(totalLow) + " – " + formatCurrency(totalHigh);
+          window.__fcaLastRange = { low: totalLow, high: totalHigh, service: service };
+          if (typeof window.__fcaUpdateBenefits === "function") window.__fcaUpdateBenefits();
           var estNote = document.getElementById("estSummaryNote");
           if (estNote) estNote.textContent =
             "Estimated range for " + costData[region].name.toLowerCase() + " region. Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.";
@@ -363,7 +365,7 @@
             inc: function (s) { return !!svc(s, "Hearse"); },
             nat: function () { return { v: 375, kind: "median" }; }, src: "NFDA 2023 median $375" },
           { group: "Casket or container" },
-          { id: "casket", name: "Casket or cremation container", sub: "Follows your casket choice above. Under the FTC Funeral Rule you may buy it elsewhere, with no handling fee.",
+          { id: "casket", name: "Casket or cremation container", sub: 'Follows your casket choice above. Under the FTC Funeral Rule (16 CFR &sect; 453.4(b)(1)), you may buy it elsewhere with no handling fee. Compare outside pricing in our <a href="best-online-casket-retailers.html">Best Online Casket Retailers guide</a>.',
             reg: function (s) {
               if (s.casket && casketCosts[s.casket]) return mid([casketCosts[s.casket].low, casketCosts[s.casket].high], s.mult);
               if (s.service === "traditional") return mid(NE.traditional["Casket (mid-range)"], s.mult);
@@ -379,6 +381,9 @@
               return null;
             },
             src: "From your casket choice" },
+          { id: "casket_handling", name: "Third-party casket or urn handling fee", sub: "Federal law (16 CFR &sect; 453.4(b)(1)) requires $0 handling fees on outside caskets or urns.",
+            reg: function () { return 0; },
+            inc: function () { return true; }, src: "FTC Rule: $0 maximum" },
           { group: "Cemetery, crematory & cash-advance items" },
           { id: "plot", name: "Cemetery plot",
             reg: function (s) { return mid(NE.traditional["Cemetery plot"], s.mult); },
@@ -475,7 +480,7 @@
           if (!built) return;
           var s = state();
           var mode = basis();
-          var tot = 0, baseTot = 0, over = 0, priced = 0;
+          var tot = 0, baseTot = 0, over = 0, priced = 0, basicVal = 0, basicBench = 0, embalmVal = 0, embalmDeclined = false, handlingVal = 0;
           LINES.forEach(function (L) {
             if (L.group) return;
             var r = rows[L.id];
@@ -493,6 +498,9 @@
             r.src.textContent = srcText;
             r.base.textContent = money(b) + (kind === "median" ? " median" : kind === "est." ? " est." : " regional est.");
             r.base.setAttribute("data-label", "Compared with");
+            if (L.id === "basic") { basicVal = v; basicBench = b; }
+            if (L.id === "embalming") { embalmVal = v; embalmDeclined = !!(r.decline && r.decline.checked); }
+            if (L.id === "casket_handling") { handlingVal = v; }
             if (r.decline && r.decline.checked) { r.diff.innerHTML = badge("ok", "Declined: $0"); return; }
             if (v === 0) { r.diff.innerHTML = badge("none", inc ? "$0 entered" : "Not included"); return; }
             tot += v; baseTot += b; priced++;
@@ -507,6 +515,28 @@
           var d = tot - baseTot;
           var dCls = d <= 0 ? "ok" : (d > baseTot * 0.25 ? "high" : "warn");
           var dTxt = priced === 0 ? "No prices entered" : d === 0 ? "At the comparison total" : d < 0 ? "\u2212" + money(d) + " below" : "+" + money(d) + " above";
+          var redFlagsEl = document.getElementById("gplRedFlags");
+          if (redFlagsEl) {
+            var flags = [];
+            if (handlingVal > 0) {
+              flags.push("<li><strong>Outside Casket/Urn Handling Fee (" + money(handlingVal) + ") &mdash; 16 CFR &sect; 453.4(b)(1):</strong> Under the FTC Funeral Rule, a funeral home may not charge a handling fee (or refuse delivery) for a casket or urn purchased from a third-party retailer.</li>");
+            }
+            if (embalmVal > 0 && !embalmDeclined && (s.service === "direct-cremation" || s.service === "direct-burial")) {
+              var svcWord = s.service === "direct-cremation" ? "direct cremation" : "immediate burial";
+              flags.push("<li><strong>Embalming Charged on " + svcWord + " (" + money(embalmVal) + ") &mdash; 16 CFR &sect; 453.3(a)(2) &amp; &sect; 453.5:</strong> Embalming is generally not required for " + svcWord + ", and a provider cannot charge for it without your express prior permission.</li>");
+            }
+            if (basicBench > 0 && basicVal > basicBench * 1.35) {
+              var pctOver = Math.round(((basicVal - basicBench) / basicBench) * 100);
+              flags.push("<li><strong>High Basic Services Fee (" + money(basicVal) + ", " + pctOver + "% above " + money(basicBench) + " benchmark) &mdash; 16 CFR &sect; 453.2(b)(4):</strong> Although non-declinable at a single provider, this fee varies widely. Requesting General Price Lists from 2&ndash;3 competing funeral homes often saves $1,000+.</li>");
+            }
+            if (flags.length > 0) {
+              redFlagsEl.className = "gpl-redflags gpl-redflags--alert";
+              redFlagsEl.innerHTML = "<h4>FTC Funeral Rule Red Flag" + (flags.length > 1 ? "s" : "") + " Detected (" + flags.length + ")</h4><ul>" + flags.join("") + "</ul>";
+            } else {
+              redFlagsEl.className = "gpl-redflags gpl-redflags--clear";
+              redFlagsEl.textContent = "FTC Funeral Rule check: No common pricing red flags detected on the line items entered.";
+            }
+          }
           summaryEl.innerHTML = '<div class="gpl-summary-grid">' +
             '<div><span class="gpl-summary-label">Your itemized total</span><span class="gpl-summary-value">' + money(tot) + "</span></div>" +
             '<div><span class="gpl-summary-label">' + (mode === "national" ? "National median / est. for the same lines" : "Our estimate for the same lines") + '</span><span class="gpl-summary-value">' + money(baseTot) + "</span></div>" +
@@ -563,6 +593,224 @@
           btn.removeAttribute("onclick");
           btn.addEventListener("click", function () { window.fcaPrintCalc(); });
         });
+
+        window.__fcaGpl = {
+          isOpen: function () { return !panel.hidden; },
+          open: function () {
+            if (!built) build();
+            toggle.setAttribute("aria-expanded", "true");
+            panel.hidden = false;
+            update();
+          },
+          getBasis: function () { return basis(); },
+          setBasis: function (val) {
+            var r = panel.querySelector('input[name="gplBasis"][value="' + val + '"]');
+            if (r) r.checked = true;
+          },
+          getOverrides: function () {
+            if (!built) return { q: {}, d: [] };
+            var q = {}, d = [];
+            LINES.forEach(function (L) {
+              if (L.group) return;
+              var r = rows[L.id];
+              if (!r) return;
+              if (r.decline && r.decline.checked) d.push(L.id);
+              else if (r.edited) q[L.id] = r.input.value;
+            });
+            return { q: q, d: d };
+          },
+          applyOverrides: function (q, d) {
+            if (!built) build();
+            var dSet = {};
+            (d || []).forEach(function (id) { dSet[id] = 1; });
+            LINES.forEach(function (L) {
+              if (L.group) return;
+              var r = rows[L.id];
+              if (!r) return;
+              if (r.decline && dSet[L.id]) {
+                r.decline.checked = true;
+                r.input.disabled = true;
+                r.input.value = 0;
+                r.decline.parentNode.classList.add("is-checked");
+              } else if (q && Object.prototype.hasOwnProperty.call(q, L.id)) {
+                r.input.value = q[L.id];
+                r.edited = true;
+              }
+            });
+            update();
+          }
+        };
+      })();
+
+      /* Collapsible 3-Question Benefit & Assistance Offset Screener + URL-Hash Shareable Links
+         100% client-side, zero cookies, zero server storage. */
+      (function () {
+        var bfVet = document.getElementById("bfVeteran");
+        var bfVetWrap = document.getElementById("bfVetTypeWrap");
+        var bfSsa = document.getElementById("bfSsa");
+        var bfHardship = document.getElementById("bfHardship");
+        var bfOut = document.getElementById("bfOutput");
+
+        function getVetType() {
+          var checked = document.querySelector('input[name="bfVetType"]:checked');
+          return checked ? checked.value : "nonservice";
+        }
+
+        function updateBenefits() {
+          if (!bfOut) return;
+          if (bfVetWrap) bfVetWrap.hidden = !(bfVet && bfVet.checked);
+          var offset = 0;
+          var notes = [];
+          if (bfVet && bfVet.checked) {
+            var vt = getVetType();
+            if (vt === "service") {
+              offset += 2000;
+              notes.push('<li><strong>VA Service-Connected Burial Allowance:</strong> Up to <strong>$2,000</strong> (plus free burial in a VA national cemetery and a government headstone/marker). Apply using <a href="https://www.va.gov/find-forms/about-form-21p-530ez/" target="_blank" rel="noopener">VA Form 21P-530EZ on VA.gov</a>. See our <a href="veteran-burial-benefits.html">Veteran Burial Benefits Guide</a>.</li>');
+            } else {
+              offset += 2064;
+              notes.push('<li><strong>VA Non-Service-Connected Burial &amp; Plot Allowances (eff. Oct 1, 2026):</strong> Up to <strong>$1,032</strong> burial allowance + <strong>$1,032</strong> plot/interment allowance for non-national cemeteries (<strong>$2,064</strong> combined, plus up to <strong>$420</strong> headstone/marker allowance or free government headstone). Apply via <a href="https://www.va.gov/find-forms/about-form-21p-530ez/" target="_blank" rel="noopener">VA Form 21P-530EZ on VA.gov</a>. See our <a href="veteran-burial-benefits.html">Veteran Burial Benefits Guide</a>.</li>');
+            }
+          }
+          if (bfSsa && bfSsa.checked) {
+            offset += 255;
+            notes.push('<li><strong>Social Security Lump-Sum Death Payment:</strong> <strong>$255</strong> one-time payment for an eligible surviving spouse or dependent child. See our <a href="social-security-death-benefit.html">Social Security Death Benefit Guide</a>.</li>');
+          }
+          if (bfHardship && bfHardship.checked) {
+            notes.push('<li><strong>State / County Hardship &amp; Medicaid Burial Assistance:</strong> Many counties and state human-services agencies offer indigent or low-income burial/cremation grants (commonly $500&ndash;$2,500, paid directly to the provider before signing). Check our <a href="medicaid-funeral-assistance.html">Medicaid Funeral Assistance Guide</a> and <a href="funeral-payment-assistance.html">Funeral Payment Assistance Guide</a>.</li>');
+          }
+          if (notes.length === 0) {
+            bfOut.innerHTML = '<p class="small muted" style="margin:0;">Check any box above that applies to estimate potential federal offsets and see relevant application guides.</p>';
+            return;
+          }
+          var oopHtml = "";
+          if (window.__fcaLastRange && offset > 0) {
+            var oopLow = Math.max(0, window.__fcaLastRange.low - offset);
+            var oopHigh = Math.max(0, window.__fcaLastRange.high - offset);
+            oopHtml = '<p class="fca-benefit-oop">Estimated Potential Out-of-Pocket Range: ' + formatCurrency(oopLow) + " &ndash; " + formatCurrency(oopHigh) + " (after up to " + formatCurrency(offset) + " in verified federal offsets)</p>";
+          } else if (offset > 0) {
+            oopHtml = '<p class="fca-benefit-oop">Potential Verified Federal Offsets: Up to ' + formatCurrency(offset) + "</p>";
+          } else {
+            oopHtml = '<p class="fca-benefit-oop">Potential Local Hardship Relief Available</p>';
+          }
+          bfOut.innerHTML = oopHtml + '<ul class="fca-benefit-list">' + notes.join("") + '</ul><p class="small muted" style="margin:0.4rem 0 0;">Note: VA and SSA payments are typically reimbursed after application and proof of payment, while county hardship programs generally require approval before signing a funeral contract.</p>';
+        }
+
+        window.__fcaUpdateBenefits = updateBenefits;
+        [bfVet, bfSsa, bfHardship].forEach(function (el) { if (el) el.addEventListener("change", updateBenefits); });
+        document.querySelectorAll('input[name="bfVetType"]').forEach(function (r) { r.addEventListener("change", updateBenefits); });
+
+        function buildShareHash() {
+          var p = new URLSearchParams();
+          var zipIn = document.getElementById("estZip");
+          var regionSel = document.getElementById("estRegion");
+          var serviceSel = document.getElementById("estService");
+          var casketSel = document.getElementById("estCasket");
+          var extrasBox = document.getElementById("estExtras");
+          if (zipIn && zipIn.value.trim()) p.set("z", zipIn.value.trim());
+          if (regionSel && regionSel.value) p.set("r", regionSel.value);
+          if (serviceSel && serviceSel.value) p.set("s", serviceSel.value);
+          if (casketSel && casketSel.value) p.set("c", casketSel.value);
+          if (extrasBox) {
+            var ex = [];
+            extrasBox.querySelectorAll('input[type="checkbox"]:checked').forEach(function (c) { ex.push(c.value); });
+            if (ex.length) p.set("x", ex.join(","));
+          }
+          var bf = [];
+          if (bfVet && bfVet.checked) bf.push(getVetType() === "service" ? "vs" : "vn");
+          if (bfSsa && bfSsa.checked) bf.push("ssa");
+          if (bfHardship && bfHardship.checked) bf.push("hd");
+          if (bf.length) p.set("bf", bf.join(","));
+          if (window.__fcaGpl && window.__fcaGpl.isOpen()) {
+            p.set("g", "1");
+            p.set("b", window.__fcaGpl.getBasis());
+            var ov = window.__fcaGpl.getOverrides();
+            var qKeys = Object.keys(ov.q);
+            if (qKeys.length) p.set("q", qKeys.map(function (k) { return k + ":" + ov.q[k]; }).join(","));
+            if (ov.d.length) p.set("d", ov.d.join(","));
+          }
+          return "est=" + p.toString();
+        }
+
+        function copyShareLink(statusId) {
+          var hashStr = buildShareHash();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", "#" + hashStr);
+          } else {
+            window.location.hash = hashStr;
+          }
+          var url = window.location.href;
+          var statusEl = document.getElementById(statusId);
+          var done = function (msg) { if (statusEl) statusEl.textContent = msg; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              done("Shareable link copied to clipboard — nothing is saved on a server.");
+            }, function () {
+              done("Link updated in your browser address bar — copy the URL to share.");
+            });
+          } else {
+            done("Link updated in your browser address bar — copy the URL to share.");
+          }
+        }
+
+        var estShareBtn = document.getElementById("estShareBtn");
+        var gplShareBtn = document.getElementById("gplShareBtn");
+        if (estShareBtn) estShareBtn.addEventListener("click", function () { copyShareLink("estShareStatus"); });
+        if (gplShareBtn) gplShareBtn.addEventListener("click", function () { copyShareLink("gplShareStatus"); });
+
+        function hydrateFromHash() {
+          var h = window.location.hash || "";
+          if (h.indexOf("#est=") !== 0) return;
+          var p = new URLSearchParams(h.slice(5));
+          var zipIn = document.getElementById("estZip");
+          var regionSel = document.getElementById("estRegion");
+          var serviceSel = document.getElementById("estService");
+          var casketSel = document.getElementById("estCasket");
+          var extrasBox = document.getElementById("estExtras");
+          if (zipIn && p.get("z")) { zipIn.value = p.get("z"); zipIn.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (regionSel && p.get("r")) { regionSel.value = p.get("r"); regionSel.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (serviceSel && p.get("s")) { serviceSel.value = p.get("s"); serviceSel.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (casketSel && p.get("c")) { casketSel.value = p.get("c"); casketSel.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (extrasBox && p.get("x")) {
+            var exSet = {};
+            p.get("x").split(",").forEach(function (v) { exSet[v] = 1; });
+            extrasBox.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = !!exSet[cb.value]; });
+          }
+          if (p.get("bf")) {
+            var bfParts = p.get("bf").split(",");
+            if (bfVet && (bfParts.indexOf("vs") >= 0 || bfParts.indexOf("vn") >= 0)) {
+              bfVet.checked = true;
+              var vt = bfParts.indexOf("vs") >= 0 ? "service" : "nonservice";
+              var vr = document.querySelector('input[name="bfVetType"][value="' + vt + '"]');
+              if (vr) vr.checked = true;
+            }
+            if (bfSsa && bfParts.indexOf("ssa") >= 0) bfSsa.checked = true;
+            if (bfHardship && bfParts.indexOf("hd") >= 0) bfHardship.checked = true;
+            var scr = document.getElementById("benefitScreener");
+            if (scr) scr.open = true;
+          }
+          if (estBtn && regionSel && regionSel.value && serviceSel && serviceSel.value) {
+            estBtn.click();
+          }
+          updateBenefits();
+          if (window.__fcaGpl && (p.get("g") === "1" || p.get("q") || p.get("d"))) {
+            if (p.get("b")) window.__fcaGpl.setBasis(p.get("b"));
+            window.__fcaGpl.open();
+            var qObj = {};
+            if (p.get("q")) {
+              p.get("q").split(",").forEach(function (pair) {
+                var idx = pair.indexOf(":");
+                if (idx > 0) qObj[pair.slice(0, idx)] = pair.slice(idx + 1);
+              });
+            }
+            var dArr = p.get("d") ? p.get("d").split(",") : [];
+            window.__fcaGpl.applyOverrides(qObj, dArr);
+          }
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", hydrateFromHash);
+        } else {
+          hydrateFromHash();
+        }
       })();
 
       /* Mobile nav toggle */

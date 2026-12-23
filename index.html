@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Compare funeral home prices by state, estimate your costs with our free calculator, and request itemized General Price Lists under the FTC Funeral Rule." />
-  <meta name="last-modified" content="2026-12-17" />
+  <meta name="last-modified" content="2026-12-23" />
   <meta property="og:title" content="Funeral Home Price Comparison (2026): Compare Costs by State + Free Calculator" />
   <meta property="og:description" content="Compare funeral home prices by state, estimate your costs with our free calculator, and request itemized General Price Lists under the FTC Funeral Rule." />
   <meta property="og:type" content="website" />
@@ -1974,7 +1974,7 @@ img {
     "@type": "WebSite",
     "name": "Funeral Cost & Burial Expense Analyzer",
     "url": "https://funeralcostanalyzer.com/",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-23",
     "description":"Compare funeral home prices by state, estimate your costs with our free calculator, and request itemized General Price Lists under the FTC Funeral Rule."
   }
   </script>
@@ -2130,6 +2130,28 @@ img {
     <meta name="fo-verify" content="a6446a51-7348-47f5-b71b-5844d46b1aa8" />
     <meta name="fo-verify" content="15a1be9c-d945-4acf-8e0f-a705112b58ff" />
 <script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTpjZDVkZWQ3MS0yOGI4LTQ3MTItOTE2Mi0xYjY0Njc1Yzk3YmU=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Funeral Cost Calculator & FTC Funeral Rule Quote Auditor",
+    "url": "https://funeralcostanalyzer.com/#calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Runs 100% client-side with zero server storage.",
+    "description": "Free regional funeral cost calculator, General Price List (GPL) quote comparison worksheet with real-time FTC Funeral Rule (16 CFR Part 453) red-flag auditing, benefit offset screener, and URL-hash shareable estimates.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Funeral Cost & Burial Expense Analyzer",
+      "url": "https://funeralcostanalyzer.com/"
+    }
+  }
+  </script>
 <style id="gpl-compare-styles">
 /* Itemized GPL / quote comparison inside the calculator card. Inline so the long-cached style.css does not delay it. */
 .gpl-compare{margin-top:var(--space-xl,2rem)}
@@ -2281,6 +2303,163 @@ img {
   html.fca-print-calc .gpl-summary p,html.fca-print-calc .gpl-note{font-size:7pt!important;margin-top:3pt}
 }
 </style>
+
+<style id="fca-home-upgrades">
+  /* Compact mobile jump-link bar near top of homepage */
+  .fca-mobile-jumpbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.65rem;
+    margin: 0 0 1rem;
+    min-height: 44px;
+    background: #fffdf9;
+    border: 1px solid #e4d8c5;
+    border-radius: 10px;
+    scrollbar-width: thin;
+  }
+  .fca-mobile-jumpbar a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    background: #f6efe3;
+    border: 1px solid #dfd0b8;
+    color: #5c3a1e;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .fca-mobile-jumpbar a:hover, .fca-mobile-jumpbar a:focus {
+    background: #5c3a1e;
+    color: #fff;
+  }
+
+  /* Safe bottom clearance around calculator buttons so sticky banner/floating video ads never cover them */
+  #calculator { padding-bottom: 2.5rem; }
+  #estButton { margin-bottom: 1.5rem; scroll-margin-bottom: 130px; }
+  .estimator-save-block {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    scroll-margin-bottom: 130px;
+  }
+  .estimator-save-actions, .gpl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding-bottom: 1.25rem;
+    scroll-margin-bottom: 130px;
+  }
+  #gplToggle { margin-bottom: 1.25rem; scroll-margin-bottom: 130px; }
+  .gpl-panel { padding-bottom: 2rem; }
+  .fca-share-note { font-size: 0.8rem; color: #5c4632; margin: 0.45rem 0 0; min-height: 1.2em; }
+  .fca-share-status { font-size: 0.84rem; font-weight: 600; color: #2d5a27; min-height: 1.2em; margin-top: 0.35rem; }
+
+  /* Real-Time FTC Funeral Rule Red Flag Auditor */
+  .gpl-redflags {
+    margin: 1rem 0;
+    min-height: 52px;
+    border-radius: 8px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .gpl-redflags--clear {
+    background: #f3f8f2;
+    border: 1px solid #c5dec1;
+    color: #264d21;
+  }
+  .gpl-redflags--alert {
+    background: #fff6f4;
+    border: 1px solid #e6b3a8;
+    border-left: 4px solid #b5382a;
+    color: #4f1a13;
+  }
+  .gpl-redflags h4 { margin: 0 0 0.45rem; font-size: 0.96rem; color: #8c2318; }
+  .gpl-redflags ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+  .gpl-redflags li { margin-bottom: 0.4rem; }
+
+  /* Collapsible 3-Question Benefit & Assistance Offset Screener */
+  .fca-benefit-screener {
+    margin: 1.25rem 0;
+    background: #fcfaf6;
+    border: 1px solid #dfd3bf;
+    border-radius: 10px;
+    padding: 0.85rem 1.05rem;
+    min-height: 54px;
+  }
+  .fca-benefit-screener summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #3d2410;
+    font-size: 0.98rem;
+    list-style: disclosure-closed;
+  }
+  .fca-benefit-screener[open] summary { list-style: disclosure-open; margin-bottom: 0.65rem; }
+  .fca-benefit-intro { font-size: 0.88rem; color: #524132; margin: 0 0 0.85rem; }
+  .fca-benefit-q {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-bottom: 0.9rem;
+  }
+  .fca-benefit-q label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .fca-benefit-sub {
+    margin: 0.3rem 0 0.25rem 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    font-size: 0.86rem;
+    color: #4a3728;
+  }
+  .fca-benefit-sub[hidden] { display: none; }
+  .fca-benefit-output {
+    background: #fff;
+    border: 1px solid #e5d8c3;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    min-height: 76px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .fca-benefit-oop { font-size: 1.02rem; font-weight: 700; color: #2d4c2b; margin: 0 0 0.45rem; }
+  .fca-benefit-list { margin: 0.45rem 0; padding-left: 1.15rem; }
+  .fca-benefit-list li { margin-bottom: 0.35rem; }
+  .fca-next-step-slot {
+    margin-top: 0.85rem;
+    padding: 0.75rem 0.95rem;
+    background: #f8f3ea;
+    border: 1px solid #dfd0b8;
+    border-radius: 8px;
+    min-height: 68px;
+    font-size: 0.88rem;
+  }
+  .fca-next-step-label {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b4423;
+    margin-bottom: 0.25rem;
+  }
+  @media print {
+    .fca-mobile-jumpbar, .fca-share-btn, .fca-share-note, .fca-share-status, .fca-next-step-slot { display: none !important; }
+    .gpl-redflags { break-inside: avoid; font-size: 7.5pt; padding: 4pt 6pt; min-height: 0; }
+    .fca-benefit-screener { break-inside: avoid; border: 1px solid #ccc; padding: 4pt 6pt; min-height: 0; }
+  }
+</style>
 </head>
 <body class="site-body">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -2381,6 +2560,12 @@ img {
 
 
     <!-- Hero — concise, warm, immediately reassuring -->
+        <nav class="fca-mobile-jumpbar" aria-label="Quick section links">
+      <a href="#calculator">Estimator</a>
+      <a href="#state-costs">State Costs</a>
+      <a href="#gplCompare">Compare a Quote</a>
+      <a href="#compare-funeral-home-prices">Your Rights</a>
+    </nav>
     <section id="mission" class="hero">
       <div class="hero-inner">
         <div class="condolence-panel">
@@ -2725,14 +2910,40 @@ img {
           <h4>Line-item breakdown</h4>
           <div class="estimator-line-items" id="estLineItems"></div>
         </div>
+
+        <details class="fca-benefit-screener" id="benefitScreener">
+          <summary>Check Potential Benefit &amp; Assistance Offsets (3 Quick Questions)</summary>
+          <p class="fca-benefit-intro">See whether verified federal or local assistance programs could lower your family&rsquo;s out-of-pocket funeral costs. Everything calculates privately in your browser—nothing is saved or sent anywhere.</p>
+          <div class="fca-benefit-q">
+            <label><input type="checkbox" id="bfVeteran" /> <span><strong>1. Was the deceased a U.S. military veteran?</strong> (2026 VA burial &amp; plot allowances)</span></label>
+            <div class="fca-benefit-sub" id="bfVetTypeWrap" hidden>
+              <label><input type="radio" name="bfVetType" value="nonservice" checked /> Non-service-connected death (up to $1,032 burial + $1,032 plot)</label>
+              <label><input type="radio" name="bfVetType" value="service" /> Service-connected death (up to $2,000 burial)</label>
+            </div>
+            <label><input type="checkbox" id="bfSsa" /> <span><strong>2. Is there an eligible surviving spouse or dependent child?</strong> ($255 SSA death payment)</span></label>
+            <label><input type="checkbox" id="bfHardship" /> <span><strong>3. Is the family facing financial hardship or was the deceased on Medicaid?</strong> (State/county burial help)</span></label>
+          </div>
+          <div class="fca-benefit-output" id="bfOutput" aria-live="polite">
+            <p class="small muted">Check any box above that applies to estimate potential federal offsets and see relevant application guides.</p>
+          </div>
+          <div class="fca-next-step-slot" id="bfNextStep">
+            <span class="fca-next-step-label">Optional Next Step Resource</span>
+            <p style="margin:0;">Need immediate ways to lower upfront funeral-home charges? Review our <a href="funeral-payment-assistance.html">Funeral Payment Assistance Guide</a>, compare outside caskets in our <a href="best-online-casket-retailers.html">Best Online Casket Retailers Guide</a>, or check pre-need direct cremation options through our partner <a href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="noopener noreferrer sponsored">Cremation Club</a> (affiliate link—see our <a href="affiliate-disclosure.html">disclosure</a>).</p>
+          </div>
+        </details>
         <div class="estimator-actions">
           <p class="estimator-next-steps">
             <strong>What to do next:</strong> Request a <em>General Price List</em> (GPL) from 2-3 local funeral homes. They are legally required to provide one. Compare each line item against the ranges above. Our <a href="questions-to-ask-funeral-home.html">Questions to Ask</a> guide can help you prepare.
           </p>
         </div>
         <div class="estimator-save estimator-save-block">
-          <p class="small muted">Keep this estimate for reference when comparing funeral home prices.</p>
-          <button type="button" class="btn-primary btn-sm" onclick="window.print()">Print This Estimate</button>
+          <p class="small muted">Keep or share this estimate when comparing funeral home prices.</p>
+          <div class="estimator-save-actions">
+            <button type="button" class="btn-primary btn-sm" onclick="window.print()">Print This Estimate</button>
+            <button type="button" class="btn-secondary btn-sm fca-share-btn" id="estShareBtn">Copy Shareable Link</button>
+          </div>
+          <div class="fca-share-status" id="estShareStatus" aria-live="polite"></div>
+          <p class="fca-share-note">Privacy note: Nothing is saved on a server—your selections are encoded only inside the link&rsquo;s <code>#</code> hash.</p>
         </div>
       </div>
 
@@ -2767,13 +2978,17 @@ img {
               <tbody id="gplBody"></tbody>
             </table>
           </div>
+          <div class="gpl-redflags gpl-redflags--clear" id="gplRedFlags" aria-live="polite">FTC Funeral Rule check: No common pricing red flags detected on the line items entered.</div>
           <div class="gpl-summary" id="gplSummary" aria-live="polite"></div>
           <p class="gpl-note">Under the <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule</a>, a funeral home has to accept a casket or urn you buy somewhere else and can&#39;t charge a handling fee for it. National medians are from the NFDA 2023 General Price List Study, as listed on our <a href="funeral-cost-breakdown.html">funeral cost breakdown</a> (the basic services fee is $2,459 in NFDA&#39;s viewing-and-burial table and $2,495 in its viewing-and-cremation table; the rental-casket median is from the same study as reprinted in the 2024 Cremation &amp; Burial Report). Regional figures are our own estimates, not NFDA statistics and not a quote. Cemetery, crematory and cash-advance charges are set by third parties and vary widely.</p>
           <div class="gpl-print-note">FTC Funeral Rule: a funeral home must accept a casket or urn bought elsewhere and can&#39;t charge a handling fee for it. Medians: NFDA 2023 General Price List Study. Regional figures are funeralcostanalyzer.com estimates, not quotes.</div>
           <div class="gpl-actions">
             <button type="button" class="btn-primary btn-sm" id="gplPrint">Print This Estimate</button>
+            <button type="button" class="btn-secondary btn-sm fca-share-btn" id="gplShareBtn">Copy Shareable Link</button>
             <button type="button" class="btn-secondary" id="gplReset">Reset to our estimates</button>
           </div>
+          <div class="fca-share-status" id="gplShareStatus" aria-live="polite"></div>
+          <p class="fca-share-note">Privacy note: Your quote numbers are never sent to a server—sharing encodes them only in the link&rsquo;s <code>#</code> hash.</p>
         </div>
       </div>
 
@@ -3128,7 +3343,7 @@ img {
         </p>
         <ul class="checklist">
           <li><strong>NFDA 2023 General Price List Study:</strong> The National Funeral Directors Association's latest nationwide survey of itemized funeral-home pricing forms the core of our national medians.</li>
-          <li><strong>NFDA 2025 Cremation &amp; Burial Report &amp; CANA (Cremation Association of North America) 2024 Annual Report:</strong> The 2025 NFDA report is the source of the 63.4% United States cremation-rate projection used on this page; the CANA report informs state-level disposition context.</li>
+          <li><strong>NFDA 2025 Cremation &amp; Burial Report &amp; CANA (Cremation Association of North America) 2024 Annual Report:</strong> The 2025 NFDA report is the source of the 64.3% United States cremation-rate projection used on this page; the CANA report informs state-level disposition context.</li>
           <li><strong>BLS Consumer Price Index: Funeral Services (CUUR0000SEGD02):</strong> Used to forward-project 2024 figures into 2026 dollars at the currently published rate of change.</li>
           <li><strong>CDC NCHS mortality data:</strong> Used to weight regional figures by death counts per state.</li>
           <li><strong>State funeral board reports and locally-filed General Price Lists:</strong> Obtained under the <strong>FTC Funeral Rule (16 CFR Part 453)</strong> to validate and supplement survey data; funeral homes must provide a written estimate for cash advance items before arrangements are finalized, including charges paid on your behalf.</li>
@@ -3225,7 +3440,7 @@ img {
           </ul>
         </div>
       </div>
-      <p>The cremation rate in the United States has risen from about 26% in 2000 (CANA historical data) to a projected 63.4% in 2025 (NFDA 2025 Cremation &amp; Burial Report), driven primarily by cost savings and changing cultural preferences. For a detailed side-by-side comparison including pros, cons, and considerations, see our <a href="cremation-vs-burial-cost.html">cremation vs burial cost guide</a>. For the national picture, see the <a href="cremation-costs-by-state.html">average cost of cremation by state</a>. You can also <a href="cremation-vs-burial-calculator.html">use our interactive calculator</a> to compare costs for your specific situation.</p>
+      <p>The cremation rate in the United States has risen from about 26% in 2000 (CANA historical data) to a projected 64.3% in 2025 (NFDA 2026 Cremation &amp; Burial Report), driven primarily by cost savings and changing cultural preferences. For a detailed side-by-side comparison including pros, cons, and considerations, see our <a href="cremation-vs-burial-cost.html">cremation vs burial cost guide</a>. For the national picture, see the <a href="cremation-costs-by-state.html">average cost of cremation by state</a>. You can also <a href="cremation-vs-burial-calculator.html">use our interactive calculator</a> to compare costs for your specific situation.</p>
     </section>
 
     <div class="section-divider" aria-hidden="true"></div>
@@ -3379,7 +3594,7 @@ img {
 
     <div class="email-capture checklist-signup">
   <h3>Get the Free Printable Funeral Planning Checklist</h3>
-  <p>Open the <a href="/funeral-planning-checklist-printable.html">printable funeral planning checklist</a> first — you can use it right away. Leave your email only if you want a short note when that checklist is revised or a new planning guide is published.</p>
+  <p>Open the <a href="/funeral-planning-checklist-printable.html">printable funeral planning checklist</a> first: you can use it right away. Leave your email only if you want a short note when that checklist is revised or a new planning guide is published.</p>
   <form name="checklist" method="POST" action="/funeral-planning-checklist-printable.html" data-netlify="true" netlify-honeypot="company-website">
     <input type="hidden" name="form-name" value="checklist" />
     <input type="hidden" name="page" value="index" />
@@ -3405,14 +3620,14 @@ img {
         <p class="form-note">Questions about this site&rsquo;s data? <a href="contact.html">Contact the editor</a>.</p>
       </section>
 
-      <p class="source-note">Sources &amp; review: The national cost figures on this page draw on the NFDA 2023 General Price List Study for the $8,300 / $6,280 medians and on the NFDA 2025 Cremation &amp; Burial Report for the 63.4% rate; direct-cremation medians are the 2023 figures as published in the 2024 Cremation &amp; Burial Report, with additional context from the CANA (Cremation Association of North America) 2024 Annual Report, the BLS Consumer Price Index: Funeral Services (CUUR0000SEGD02), CDC NCHS mortality data, the FTC Funeral Rule (16 CFR Part 453), the Funeral Consumers Alliance, the VA burial allowance (38 CFR § 3.1600) and the SSA lump-sum death payment (section 202(i) of the Social Security Act). Paul Paradis, Founder &amp; Editor, reviewed this home page on November 19, 2026; the national figures were updated October 2, 2026. Corrections: <a href="mailto:contact@funeralcostanalyzer.com">contact@funeralcostanalyzer.com</a>.</p>
+      <p class="source-note">Sources &amp; review: The national cost figures on this page draw on the NFDA 2023 General Price List Study for the $8,300 / $6,280 medians and on the NFDA 2026 Cremation &amp; Burial Report for the 64.3% rate; direct-cremation medians are the 2023 figures as published in the 2024 Cremation &amp; Burial Report, with additional context from the CANA (Cremation Association of North America) 2024 Annual Report, the BLS Consumer Price Index: Funeral Services (CUUR0000SEGD02), CDC NCHS mortality data, the FTC Funeral Rule (16 CFR Part 453), the Funeral Consumers Alliance, the VA burial allowance (38 CFR § 3.1600) and the SSA lump-sum death payment (section 202(i) of the Social Security Act). Paul Paradis, Founder &amp; Editor, reviewed this home page on November 19, 2026; the national figures were updated October 2, 2026. Corrections: <a href="mailto:contact@funeralcostanalyzer.com">contact@funeralcostanalyzer.com</a>.</p>
           <div class="section-divider" aria-hidden="true"></div>
 
 
     <section id="planning-kit" class="section card">
       <h2>Free end-of-life planner</h2>
       <p>Download a fill-in planner you can print or save on your own device. It covers service wishes, key contacts, a documents checklist, a budget worksheet linked to our estimator, and a General Price List request letter.</p>
-      <p class="planner-tagline" style="margin:0.75rem 0 1rem;font-size:1.05rem;line-height:1.55;"><strong>Your plans stay with you. We don&#x27;t see or store anything you write in the planner. Download it, fill it in, and keep it yourself.</strong></p>
+      
       <p style="display:flex;flex-wrap:wrap;gap:0.6rem;">
         <a href="end-of-life-planner.pdf" class="btn-hero-primary" download>Download the free planner (PDF)</a>
         <a href="end-of-life-planner.html" class="btn-secondary" style="white-space:normal;">Open the fill-in version</a>
@@ -3500,7 +3715,7 @@ img {
       </div>
     </section>
 
-      <div class="related-guides crawl-priority-links"><h3>You May Also Need</h3><ul><li><a href="funeral-costs-by-state.html">Funeral Costs by State</a></li><li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li><li><a href="burial-costs-by-state.html">Burial Costs by State</a></li><li><a href="national-funeral-cost-index.html">National Funeral Cost Index</a></li><li><a href="funeral-cost-breakdown.html">Funeral Cost Breakdown</a></li><li><a href="funeral-price-comparison.html">How to Compare Funeral Prices</a></li><li><a href="funeral-cost-comparison-worksheet.html">Funeral Cost Comparison Worksheet</a></li><li><a href="funeral-cost-index-pdf.html">Funeral Cost Index PDF</a></li><li><a href="funeral-cost-widget.html">Funeral Cost Widget</a></li><li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li><li><a href="questions-to-ask-funeral-home.html">Questions to Ask Funeral Homes</a></li></ul></div>
+      <div class="related-guides crawl-priority-links"><h3>You May Also Need</h3><ul><li><a href="funeral-costs-by-state.html">Funeral Costs by State</a></li><li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li><li><a href="funeral-cost-breakdown.html">Funeral Cost Breakdown</a></li><li><a href="funeral-price-comparison.html">How to Compare Funeral Prices</a></li><li><a href="funeral-cost-comparison-worksheet.html">Funeral Cost Comparison Worksheet</a></li><li><a href="funeral-cost-index-pdf.html">Funeral Cost Index PDF</a></li><li><a href="funeral-cost-widget.html">Funeral Cost Widget</a></li><li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li><li><a href="questions-to-ask-funeral-home.html">Questions to Ask Funeral Homes</a></li></ul></div>
   </main>
 
   <footer class="site-footer" role="contentinfo">

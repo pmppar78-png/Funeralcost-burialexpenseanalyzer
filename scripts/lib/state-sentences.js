@@ -11,7 +11,7 @@
  * wording, so a second build leaves the page unchanged.
  *
  * Sources for the non-state facts used below:
- * - 63.4% national cremation rate: NFDA 2025 Cremation & Burial Report
+ * - 64.3% national cremation rate: NFDA 2026 Cremation & Burial Report
  *   (the figure the site already uses sitewide).
  * - $8,300 national median: NFDA 2023 General Price List study (already on
  *   every funeral page).
@@ -28,7 +28,7 @@ const path = require('path');
 const { stateRows, tableFigures, money, num } = require('./state-data');
 
 const FACTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'state-facts.json'), 'utf8'));
-const NATIONAL_CR = 63.4;
+const NATIONAL_CR = 64.3;
 const KINDS = ['funeral-costs-', 'cremation-costs-', 'burial-costs-'];
 
 function esc(s) {

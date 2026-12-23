@@ -702,6 +702,13 @@
   status = 404
   force = true
 
+# Public open-data JSON endpoint (must precede /data/* 404 block)
+[[redirects]]
+  from = "/data/funeral-costs-2026.json"
+  to = "/data/funeral-costs-2026.json"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/data/*"
   to = "/404.html"
@@ -720,3 +727,10 @@
     Content-Type = "application/json; charset=utf-8"
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/data/funeral-costs-2026.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"

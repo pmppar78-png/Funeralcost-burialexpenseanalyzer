@@ -1,0 +1,470 @@
+{
+  "title": "Funeral Cost Index 2026 by State",
+  "source": "Funeral Cost & Burial Expense Analyzer (funeralcostanalyzer.com)",
+  "sourceUrl": "https://funeralcostanalyzer.com/funeral-cost-index-2026-by-state.csv",
+  "year": 2026,
+  "lastUpdated": "2026-12-23",
+  "currency": "USD",
+  "nationalBenchmarks": {
+    "nfda2023TraditionalBurialMedianUsd": 8300,
+    "nfda2023CremationWithViewingMedianUsd": 6280,
+    "nfda2026ProjectedCremationRatePct": 64.3,
+    "nfdaCremationRateSource": "NFDA 2026 Cremation & Burial Report (released Nov 9, 2026)"
+  },
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "attribution": "Data compiled by Funeral Cost & Burial Expense Analyzer (https://funeralcostanalyzer.com). Free to cite and reuse with attribution.",
+  "methodology": "State-level planning estimates anchored to NFDA 2023 General Price List Study medians, regional cost-of-living adjustments, and posted funeral home General Price Lists.",
+  "count": 50,
+  "states": [
+    {
+      "rank": 1,
+      "state": "Hawaii",
+      "traditionalFuneralUsd": 11000,
+      "cremationWithServiceUsd": 8200,
+      "directCremationUsd": 3000,
+      "burialPlotUsd": 5500,
+      "estimatedCremationRatePct": 70
+    },
+    {
+      "rank": 2,
+      "state": "New York",
+      "traditionalFuneralUsd": 10800,
+      "cremationWithServiceUsd": 8000,
+      "directCremationUsd": 2600,
+      "burialPlotUsd": 5400,
+      "estimatedCremationRatePct": 55
+    },
+    {
+      "rank": 3,
+      "state": "California",
+      "traditionalFuneralUsd": 10600,
+      "cremationWithServiceUsd": 7800,
+      "directCremationUsd": 2200,
+      "burialPlotUsd": 5200,
+      "estimatedCremationRatePct": 65
+    },
+    {
+      "rank": 4,
+      "state": "Massachusetts",
+      "traditionalFuneralUsd": 10400,
+      "cremationWithServiceUsd": 7800,
+      "directCremationUsd": 2500,
+      "burialPlotUsd": 5200,
+      "estimatedCremationRatePct": 58
+    },
+    {
+      "rank": 5,
+      "state": "Connecticut",
+      "traditionalFuneralUsd": 10200,
+      "cremationWithServiceUsd": 7600,
+      "directCremationUsd": 2400,
+      "burialPlotUsd": 5000,
+      "estimatedCremationRatePct": 52
+    },
+    {
+      "rank": 5,
+      "state": "New Jersey",
+      "traditionalFuneralUsd": 10200,
+      "cremationWithServiceUsd": 7600,
+      "directCremationUsd": 2400,
+      "burialPlotUsd": 5000,
+      "estimatedCremationRatePct": 48
+    },
+    {
+      "rank": 7,
+      "state": "Alaska",
+      "traditionalFuneralUsd": 9800,
+      "cremationWithServiceUsd": 7200,
+      "directCremationUsd": 2800,
+      "burialPlotUsd": 4500,
+      "estimatedCremationRatePct": 72
+    },
+    {
+      "rank": 8,
+      "state": "Maryland",
+      "traditionalFuneralUsd": 9200,
+      "cremationWithServiceUsd": 7000,
+      "directCremationUsd": 2200,
+      "burialPlotUsd": 4600,
+      "estimatedCremationRatePct": 55
+    },
+    {
+      "rank": 9,
+      "state": "Rhode Island",
+      "traditionalFuneralUsd": 9000,
+      "cremationWithServiceUsd": 7000,
+      "directCremationUsd": 2200,
+      "burialPlotUsd": 4400,
+      "estimatedCremationRatePct": 58
+    },
+    {
+      "rank": 10,
+      "state": "New Hampshire",
+      "traditionalFuneralUsd": 8800,
+      "cremationWithServiceUsd": 6800,
+      "directCremationUsd": 2100,
+      "burialPlotUsd": 4400,
+      "estimatedCremationRatePct": 72
+    },
+    {
+      "rank": 10,
+      "state": "Washington",
+      "traditionalFuneralUsd": 8800,
+      "cremationWithServiceUsd": 6800,
+      "directCremationUsd": 2100,
+      "burialPlotUsd": 4200,
+      "estimatedCremationRatePct": 76
+    },
+    {
+      "rank": 12,
+      "state": "Delaware",
+      "traditionalFuneralUsd": 8600,
+      "cremationWithServiceUsd": 6800,
+      "directCremationUsd": 2000,
+      "burialPlotUsd": 4200,
+      "estimatedCremationRatePct": 55
+    },
+    {
+      "rank": 13,
+      "state": "Illinois",
+      "traditionalFuneralUsd": 8500,
+      "cremationWithServiceUsd": 6600,
+      "directCremationUsd": 2000,
+      "burialPlotUsd": 4200,
+      "estimatedCremationRatePct": 52
+    },
+    {
+      "rank": 13,
+      "state": "Pennsylvania",
+      "traditionalFuneralUsd": 8500,
+      "cremationWithServiceUsd": 6600,
+      "directCremationUsd": 2000,
+      "burialPlotUsd": 4200,
+      "estimatedCremationRatePct": 52
+    },
+    {
+      "rank": 13,
+      "state": "Vermont",
+      "traditionalFuneralUsd": 8500,
+      "cremationWithServiceUsd": 6600,
+      "directCremationUsd": 2000,
+      "burialPlotUsd": 4200,
+      "estimatedCremationRatePct": 72
+    },
+    {
+      "rank": 16,
+      "state": "Maine",
+      "traditionalFuneralUsd": 8200,
+      "cremationWithServiceUsd": 6400,
+      "directCremationUsd": 1900,
+      "burialPlotUsd": 4000,
+      "estimatedCremationRatePct": 75
+    },
+    {
+      "rank": 16,
+      "state": "Oregon",
+      "traditionalFuneralUsd": 8200,
+      "cremationWithServiceUsd": 6400,
+      "directCremationUsd": 1900,
+      "burialPlotUsd": 3800,
+      "estimatedCremationRatePct": 78
+    },
+    {
+      "rank": 16,
+      "state": "Virginia",
+      "traditionalFuneralUsd": 8200,
+      "cremationWithServiceUsd": 6400,
+      "directCremationUsd": 1900,
+      "burialPlotUsd": 4000,
+      "estimatedCremationRatePct": 50
+    },
+    {
+      "rank": 19,
+      "state": "Colorado",
+      "traditionalFuneralUsd": 8000,
+      "cremationWithServiceUsd": 6200,
+      "directCremationUsd": 1800,
+      "burialPlotUsd": 3800,
+      "estimatedCremationRatePct": 72
+    },
+    {
+      "rank": 19,
+      "state": "Nevada",
+      "traditionalFuneralUsd": 8000,
+      "cremationWithServiceUsd": 6200,
+      "directCremationUsd": 1800,
+      "burialPlotUsd": 3800,
+      "estimatedCremationRatePct": 72
+    },
+    {
+      "rank": 21,
+      "state": "Florida",
+      "traditionalFuneralUsd": 7800,
+      "cremationWithServiceUsd": 6200,
+      "directCremationUsd": 1800,
+      "burialPlotUsd": 3600,
+      "estimatedCremationRatePct": 62
+    },
+    {
+      "rank": 22,
+      "state": "Minnesota",
+      "traditionalFuneralUsd": 7700,
+      "cremationWithServiceUsd": 6000,
+      "directCremationUsd": 1800,
+      "burialPlotUsd": 3600,
+      "estimatedCremationRatePct": 62
+    },
+    {
+      "rank": 23,
+      "state": "Arizona",
+      "traditionalFuneralUsd": 7200,
+      "cremationWithServiceUsd": 5800,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3400,
+      "estimatedCremationRatePct": 68
+    },
+    {
+      "rank": 23,
+      "state": "Michigan",
+      "traditionalFuneralUsd": 7200,
+      "cremationWithServiceUsd": 5800,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3400,
+      "estimatedCremationRatePct": 58
+    },
+    {
+      "rank": 23,
+      "state": "Texas",
+      "traditionalFuneralUsd": 7200,
+      "cremationWithServiceUsd": 5800,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3400,
+      "estimatedCremationRatePct": 48
+    },
+    {
+      "rank": 23,
+      "state": "Wisconsin",
+      "traditionalFuneralUsd": 7200,
+      "cremationWithServiceUsd": 5800,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3400,
+      "estimatedCremationRatePct": 58
+    },
+    {
+      "rank": 27,
+      "state": "Montana",
+      "traditionalFuneralUsd": 7100,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 72
+    },
+    {
+      "rank": 27,
+      "state": "North Carolina",
+      "traditionalFuneralUsd": 7100,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 48
+    },
+    {
+      "rank": 27,
+      "state": "Ohio",
+      "traditionalFuneralUsd": 7100,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3400,
+      "estimatedCremationRatePct": 55
+    },
+    {
+      "rank": 30,
+      "state": "Georgia",
+      "traditionalFuneralUsd": 6900,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 45
+    },
+    {
+      "rank": 30,
+      "state": "Indiana",
+      "traditionalFuneralUsd": 6900,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 48
+    },
+    {
+      "rank": 30,
+      "state": "Utah",
+      "traditionalFuneralUsd": 6900,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 42
+    },
+    {
+      "rank": 30,
+      "state": "Wyoming",
+      "traditionalFuneralUsd": 6900,
+      "cremationWithServiceUsd": 5600,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 65
+    },
+    {
+      "rank": 34,
+      "state": "Missouri",
+      "traditionalFuneralUsd": 6800,
+      "cremationWithServiceUsd": 5500,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3100,
+      "estimatedCremationRatePct": 52
+    },
+    {
+      "rank": 35,
+      "state": "Idaho",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5400,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 65
+    },
+    {
+      "rank": 35,
+      "state": "Iowa",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5400,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 50
+    },
+    {
+      "rank": 35,
+      "state": "Louisiana",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5400,
+      "directCremationUsd": 1700,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 35
+    },
+    {
+      "rank": 35,
+      "state": "Nebraska",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5300,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 50
+    },
+    {
+      "rank": 35,
+      "state": "North Dakota",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5300,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 55
+    },
+    {
+      "rank": 35,
+      "state": "South Carolina",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5400,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 45
+    },
+    {
+      "rank": 35,
+      "state": "Tennessee",
+      "traditionalFuneralUsd": 6700,
+      "cremationWithServiceUsd": 5400,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 42
+    },
+    {
+      "rank": 42,
+      "state": "Kansas",
+      "traditionalFuneralUsd": 6600,
+      "cremationWithServiceUsd": 5300,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 2900,
+      "estimatedCremationRatePct": 50
+    },
+    {
+      "rank": 43,
+      "state": "Alabama",
+      "traditionalFuneralUsd": 6400,
+      "cremationWithServiceUsd": 5200,
+      "directCremationUsd": 1800,
+      "burialPlotUsd": 3200,
+      "estimatedCremationRatePct": 38
+    },
+    {
+      "rank": 43,
+      "state": "Kentucky",
+      "traditionalFuneralUsd": 6400,
+      "cremationWithServiceUsd": 5200,
+      "directCremationUsd": 1600,
+      "burialPlotUsd": 3000,
+      "estimatedCremationRatePct": 40
+    },
+    {
+      "rank": 43,
+      "state": "New Mexico",
+      "traditionalFuneralUsd": 6400,
+      "cremationWithServiceUsd": 5200,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 2800,
+      "estimatedCremationRatePct": 65
+    },
+    {
+      "rank": 43,
+      "state": "South Dakota",
+      "traditionalFuneralUsd": 6400,
+      "cremationWithServiceUsd": 5200,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 2800,
+      "estimatedCremationRatePct": 52
+    },
+    {
+      "rank": 47,
+      "state": "Arkansas",
+      "traditionalFuneralUsd": 6100,
+      "cremationWithServiceUsd": 5000,
+      "directCremationUsd": 1500,
+      "burialPlotUsd": 2800,
+      "estimatedCremationRatePct": 42
+    },
+    {
+      "rank": 47,
+      "state": "Oklahoma",
+      "traditionalFuneralUsd": 6100,
+      "cremationWithServiceUsd": 5000,
+      "directCremationUsd": 1400,
+      "burialPlotUsd": 2700,
+      "estimatedCremationRatePct": 45
+    },
+    {
+      "rank": 47,
+      "state": "West Virginia",
+      "traditionalFuneralUsd": 6100,
+      "cremationWithServiceUsd": 5000,
+      "directCremationUsd": 1400,
+      "burialPlotUsd": 2700,
+      "estimatedCremationRatePct": 48
+    },
+    {
+      "rank": 50,
+      "state": "Mississippi",
+      "traditionalFuneralUsd": 5900,
+      "cremationWithServiceUsd": 4800,
+      "directCremationUsd": 1400,
+      "burialPlotUsd": 2600,
+      "estimatedCremationRatePct": 28
+    }
+  ]
+}
