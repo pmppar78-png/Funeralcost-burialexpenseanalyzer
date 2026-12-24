@@ -51,7 +51,7 @@ function hasAffiliateLink(text) {
   });
 }
 
-const MODEL = "gpt-4o-mini";
+const MODEL = "gpt-6-luna";
 const MAX_CONVERSATION_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 8000; // Keep in sync with script.js. Raised from 2000 so a typical itemized quote or compact GPL can be pasted with the audit prompt.
 const REQUEST_TIMEOUT_MS = 25000;
