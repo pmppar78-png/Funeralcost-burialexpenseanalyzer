@@ -188,12 +188,16 @@ export default async (req, context) => {
   }
 
   if (!apiResponse.ok) {
-    try { console.error("ESG_DIAG_OPENAI", apiResponse.status, ((await apiResponse.clone().text()) || "").slice(0, 600)); } catch (e) {}
-    return reply(
+    let diag = "";
+    try { diag = ((await apiResponse.clone().text()) || "").slice(0, 600); } catch (e) {}
+    const dres = reply(
       apiResponse.status,
       "I'm having trouble reaching the AI service right now. " +
         "Please try again in a moment. If this continues, the issue is temporary and should resolve shortly."
     , origin);
+    const dh = new Headers(dres.headers);
+    dh.set("X-ESG-Diag", encodeURIComponent(diag).slice(0, 1500));
+    return new Response(dres.body, { status: dres.status, headers: dh });
   }
 
   const content = parsed?.choices?.[0]?.message?.content?.trim();
