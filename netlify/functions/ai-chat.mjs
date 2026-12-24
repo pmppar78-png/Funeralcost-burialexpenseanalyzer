@@ -188,6 +188,14 @@ export default async (req, context) => {
   }
 
   if (!apiResponse.ok) {
+    const dres = reply(
+      apiResponse.status,
+      "I'm having trouble reaching the AI service right now. " +
+        "Please try again in a moment. If this continues, the issue is temporary and should resolve shortly."
+    , origin);
+    const dh = new Headers(dres.headers);
+    dh.set("X-ESG-Diag", encodeURIComponent("up=" + apiResponse.status + " " + JSON.stringify(parsed).slice(0, 600)).slice(0, 1500));
+    return new Response(dres.body, { status: dres.status, headers: dh });
     return reply(
       apiResponse.status,
       "I'm having trouble reaching the AI service right now. " +
