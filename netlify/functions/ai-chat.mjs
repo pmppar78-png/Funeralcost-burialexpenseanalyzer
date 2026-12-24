@@ -150,7 +150,7 @@ export default async (req, context) => {
         model: MODEL,
         messages: managedMessages,
         temperature: 0.7,
-        max_tokens: 1600
+        max_completion_tokens: 1600
       }),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     });
@@ -188,16 +188,11 @@ export default async (req, context) => {
   }
 
   if (!apiResponse.ok) {
-    let diag = "";
-    try { diag = "up=" + apiResponse.status + " " + JSON.stringify(parsed).slice(0, 600); } catch (e) { diag = "readerr " + String(e && e.message); }
-    const dres = reply(
+    return reply(
       apiResponse.status,
       "I'm having trouble reaching the AI service right now. " +
         "Please try again in a moment. If this continues, the issue is temporary and should resolve shortly."
     , origin);
-    const dh = new Headers(dres.headers);
-    dh.set("X-ESG-Diag", encodeURIComponent(diag).slice(0, 1500));
-    return new Response(dres.body, { status: dres.status, headers: dh });
   }
 
   const content = parsed?.choices?.[0]?.message?.content?.trim();
