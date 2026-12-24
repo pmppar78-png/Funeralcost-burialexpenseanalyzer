@@ -188,6 +188,7 @@ export default async (req, context) => {
   }
 
   if (!apiResponse.ok) {
+    try { console.error("ESG_DIAG_OPENAI", apiResponse.status, ((await apiResponse.clone().text()) || "").slice(0, 600)); } catch (e) {}
     return reply(
       apiResponse.status,
       "I'm having trouble reaching the AI service right now. " +
