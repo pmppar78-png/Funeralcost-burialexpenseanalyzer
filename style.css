@@ -2698,7 +2698,7 @@ a:hover {
 
 .article-meta-item {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.35rem;
 }
 
@@ -5881,3 +5881,5 @@ figure.data-chart img.chart-narrow {
     margin-top: 0.3rem;
   }
 }
+
+.fca-compare-card .fca-compare-desc{margin:.35rem 0 0;font-size:.84rem;color:var(--warm-600,#4b5563);line-height:1.45}

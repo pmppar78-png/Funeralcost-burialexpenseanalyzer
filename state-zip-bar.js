@@ -9,6 +9,8 @@
 
   /* Delegated lead_cta_click tracking for above-the-fold conversion/quote CTAs */
   document.addEventListener("click", function (e) {
+    var binderEl = e.target && e.target.closest ? e.target.closest("[data-fca-binder-cta]") : null;
+    if (binderEl) { trackEvent("binder_cta_click", { source: binderEl.getAttribute("data-fca-binder-cta") || "state_box", page_path: window.location.pathname }); return; }
     var el = e.target && e.target.closest ? e.target.closest("[data-fca-lead-cta]") : null;
     if (!el) return;
     trackEvent("lead_cta_click", {
@@ -17,6 +19,38 @@
       page_path: window.location.pathname
     });
   }, true);
+
+  /* Render compact tracked comparison box directly below local GPL price tables across all 24 GPL states */
+  (function () {
+    var slots = document.querySelectorAll(".fca-gpl-compare-slot[data-state-abbr]");
+    if (!slots.length) return;
+    function escH(s) {
+      return String(s || "").replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    slots.forEach(function (slot) {
+      var abbr = (slot.getAttribute("data-state-abbr") || "").toUpperCase();
+      var name = slot.getAttribute("data-state-name") || abbr;
+      var kind = slot.getAttribute("data-page-kind") === "burial" ? "burial" : "funeral";
+      var heading = kind === "burial"
+        ? "Compare Burial &amp; Planning Options in " + escH(name)
+        : "Compare Real Funeral &amp; Cremation Options in " + escH(name);
+      slot.innerHTML =
+        '<section class="fca-compare-module" aria-label="' + heading + '">' +
+          '<div class="fca-compare-head">' +
+            '<h2 class="fca-compare-title">' + heading + '</h2>' +
+            '<div class="fca-compare-disc"><strong>Affiliate disclosure:</strong> Partner buttons below are affiliate links for ' + escH(name) + ' families; Funeral Cost Analyzer may earn a commission at no extra cost to you. See our <a href="affiliate-disclosure.html">affiliate disclosure</a>.</div>' +
+          '</div>' +
+          '<div class="fca-compare-grid">' +
+            '<div class="fca-compare-card"><div><strong>Direct Cremation Membership</strong><div class="fca-compare-desc">Review pre-need direct cremation pricing in ' + escH(name) + ' before phoning local providers.</div></div><a class="fca-compare-cta" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="cremation_club" data-fca-state="' + escH(abbr) + '">Compare Cremation Club &rarr;</a></div>' +
+            '<div class="fca-compare-card"><div><strong>Burial &amp; Final Expense Insurance</strong><div class="fca-compare-desc">Compare ' + escH(name) + ' final-expense life insurance quotes to help offset ' + kind + ' costs.</div></div><a class="fca-compare-cta" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="everyday_life" data-fca-state="' + escH(abbr) + '">Compare Everyday Life Insurance &rarr;</a></div>' +
+            '<div class="fca-compare-card"><div><strong>Buy a Casket Online (FTC Protected)</strong><div class="fca-compare-desc">Federal law requires ' + escH(name) + ' funeral homes to accept an outside casket with $0 handling fee.</div></div><a class="fca-compare-cta" href="https://titancasket.com/?rfsn=9394527.96e3a1" target="_blank" rel="sponsored noopener noreferrer" data-brand="Titan Casket" data-fca-lead-cta="titan_casket" data-fca-state="' + escH(abbr) + '">Browse Titan Casket Prices &rarr;</a></div>' +
+            '<div class="fca-compare-card"><div><strong>2026 Printable Planning Binder ($24)</strong><div class="fca-compare-desc">16-page PDF with FTC phone scripts, 3-provider ' + escH(name) + ' GPL worksheet, and fee audit.</div></div><a class="fca-compare-cta" href="funeral-planning-binder.html" data-fca-binder-cta="state_gpl_box_' + escH(abbr.toLowerCase()) + '_' + kind + '">View Planning Binder &rarr;</a></div>' +
+          '</div>' +
+        '</section>';
+    });
+  })();
 
   var bars = document.querySelectorAll(".fca-state-zip-bar[data-state-abbr]");
   if (!bars.length) return;
@@ -105,4 +139,5 @@
       updateJumpHref(d);
     });
   });
+
 })();

@@ -2223,6 +2223,20 @@ img {
 .est-state-list li.is-match{font-weight:700;color:var(--brown-900,#3b2314)}
 .est-state-baseline p{margin:.3rem 0 0}
 @media (max-width:768px){.est-state-baseline{padding:var(--space-md,1rem) var(--space-lg,1.5rem)}}
+
+.fca-lower-cost{margin:0 1.25rem 1rem;padding:.95rem 1.1rem;background:#fbf9f3;border:1px solid #e4d7b7;border-radius:10px}
+.fca-lower-cost-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem;margin-bottom:.6rem}
+.fca-lower-cost-title{margin:0;font-size:.98rem;font-weight:700;color:#1b2a3a}
+.fca-lower-cost-disc{margin:0 0 .7rem;font-size:.78rem;color:#5a6572;line-height:1.4}
+.fca-lower-cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.65rem}
+.fca-lower-cost-item{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:.7rem .8rem;display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}
+.fca-lower-cost-item strong{font-size:.88rem;color:#1b2a3a;display:block;margin-bottom:.2rem}
+.fca-lower-cost-item span{font-size:.8rem;color:#4b5563;line-height:1.4;display:block}
+.fca-lower-cost-link{display:inline-block;font-size:.82rem;font-weight:700;color:#1b2a3a;text-decoration:none;border:1px solid #1b2a3a;border-radius:6px;padding:.38rem .65rem;text-align:center;margin-top:.2rem}
+.fca-lower-cost-link:hover{background:#1b2a3a;color:#fff}
+.fca-lower-cost-link--binder{background:#f7efe0;border-color:#c59638;color:#1b2a3a}
+.fca-lower-cost-link--binder:hover{background:#c59638;color:#14202c}
+@media(max-width:600px){.fca-lower-cost{margin:0 .85rem .9rem;padding:.85rem}}
 #calculator{scroll-margin-top:80px}
 @media (max-width:768px){.gpl-panel,#calculator{scroll-margin-top:68px}}
 @media (max-width:640px){
@@ -2646,7 +2660,7 @@ img {
         <li><a href="veteran-burial-benefits.html">VA burial benefits</a></li>
         <li><a href="end-of-life-planner.html">End-of-life planner</a></li>
       </ul>
-      <p class="popular-tools-privacy" style="margin:0.6rem 0 0;font-size:0.95rem;line-height:1.55;">Your plans stay with you. We don&#x27;t see or store anything you write in the planner. Download it, fill it in, and keep it yourself.</p>
+      <p class="popular-tools-privacy" style="margin:0.6rem 0 0;font-size:0.95rem;line-height:1.55;">Your plans stay with you. Nothing you type into our free planner is transmitted to us or saved on any server. Grab the file, fill it out at your own kitchen table, and keep the completed copy in your personal records.</p>
     </nav>
 
     <section id="original-analysis" class="quick-start" aria-labelledby="original-analysis-heading">
@@ -2906,6 +2920,7 @@ img {
           </div>
           <p class="small muted" id="estSummaryNote">Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.</p>
           </div>
+        <div class="fca-lower-cost" id="estLowerCostBox" aria-label="Lower this estimated funeral cost" hidden></div>
         <div class="estimator-breakdown">
           <h4>Line-item breakdown</h4>
           <div class="estimator-line-items" id="estLineItems"></div>

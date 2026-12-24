@@ -196,6 +196,22 @@
           if (estNote) estNote.textContent =
             "Estimated range for " + costData[region].name.toLowerCase() + " region. Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.";
           document.getElementById("estLineItems").innerHTML = lineItemsHtml;
+    var lowerBox = document.getElementById("estLowerCostBox");
+    if (lowerBox) {
+      var isCremation = (service === "direct-cremation" || service === "cremation-service" || service === "memorial-only");
+      var primaryCard = isCremation
+        ? '<div class="fca-lower-cost-item"><div><strong>Direct Cremation Membership</strong><span>Compare pre-need direct cremation pricing and planning options with Cremation Club.</span></div><a class="fca-lower-cost-link" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="calc_cremation_club">Compare Cremation Club &rarr;</a></div>'
+        : '<div class="fca-lower-cost-item"><div><strong>Save on a Third-Party Casket</strong><span>FTC rules require funeral homes to accept an outside casket with $0 handling fee.</span></div><a class="fca-lower-cost-link" href="https://titancasket.com/?rfsn=9394527.96e3a1" target="_blank" rel="sponsored noopener noreferrer" data-brand="Titan Casket" data-fca-lead-cta="calc_titan_casket">Browse Titan Casket &rarr;</a></div>';
+      lowerBox.innerHTML =
+        '<div class="fca-lower-cost-head"><h4 class="fca-lower-cost-title">Lower This Cost</h4></div>' +
+        '<p class="fca-lower-cost-disc"><strong>Disclosure:</strong> Partner links below are clearly marked; we may earn a commission at no extra cost to you (<a href="affiliate-disclosure.html">affiliate disclosure</a>). Our printable binder is our own optional $24 PDF.</p>' +
+        '<div class="fca-lower-cost-grid">' +
+          primaryCard +
+          '<div class="fca-lower-cost-item"><div><strong>Final Expense Life Insurance</strong><span>Compare burial and final-expense life insurance quotes to help protect your family.</span></div><a class="fca-lower-cost-link" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="calc_everyday_life">Compare Everyday Life &rarr;</a></div>' +
+          '<div class="fca-lower-cost-item"><div><strong>2026 Planning Binder ($24 PDF)</strong><span>16-page printable binder with FTC phone scripts, 3-provider GPL worksheet &amp; fee audit.</span></div><a class="fca-lower-cost-link fca-lower-cost-link--binder" href="funeral-planning-binder.html" data-fca-binder-cta="calc_lower_cost">View Planning Binder &rarr;</a></div>' +
+        '</div>';
+      lowerBox.hidden = false;
+    }
           if (window.fcaRenderStateBaseline) window.fcaRenderStateBaseline();
           trackEvent("calc_complete", {
             state: zipStateMeta.state || region || "unknown",
@@ -1002,3 +1018,5 @@
         });
       });
     })();
+
+(function(){document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("[data-fca-binder-cta],[data-fca-lead-cta]"):null;if(!a||typeof window.gtag!=="function")return;if(a.hasAttribute("data-fca-binder-cta")){window.gtag("event","binder_cta_click",{source:a.getAttribute("data-fca-binder-cta"),page_path:window.location.pathname});}else if(a.hasAttribute("data-fca-lead-cta")){window.gtag("event","lead_cta_click",{cta_label:a.getAttribute("data-fca-lead-cta"),brand:a.getAttribute("data-brand")||"",page_path:window.location.pathname});}},true);})();
