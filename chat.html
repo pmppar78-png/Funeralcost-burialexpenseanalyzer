@@ -1177,6 +1177,163 @@ a:hover {
     }
   </style>
 <script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTpjZDVkZWQ3MS0yOGI4LTQ3MTItOTE2Mi0xYjY0Njc1Yzk3YmU=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>
+<style id="gpl-compare-styles">
+/* Itemized GPL / quote comparison inside the calculator card. Inline so the long-cached style.css does not delay it. */
+.gpl-compare{margin-top:var(--space-xl,2rem)}
+.gpl-toggle{white-space:normal;text-align:center;line-height:1.35;width:100%;max-width:34rem;gap:.5rem}
+.gpl-toggle::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-.2rem;flex:0 0 auto;transition:transform .2s ease}
+.gpl-toggle[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:.25rem}
+.gpl-panel{margin-top:var(--space-lg,1.5rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:var(--bg-card,#fffefb);padding:var(--space-lg,1.5rem) var(--space-xl,2rem);scroll-margin-top:80px}
+.gpl-panel[hidden]{display:none}
+.gpl-panel h3{font-family:var(--font-heading);font-size:1.05rem;color:var(--brown-800,#432818);margin:0 0 .5rem}
+.gpl-panel p,.gpl-context{font-size:.875rem;line-height:1.6}
+.gpl-context{color:var(--warm-600,#7a6652);margin:.25rem 0 .75rem}
+.gpl-basis{border:0;margin:0 0 .75rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;font-size:.85rem}
+.gpl-basis legend{font-weight:600;color:var(--brown-700,#5c3a1e);padding:0;margin-right:.25rem;float:left}
+.gpl-basis label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;min-height:44px}
+.gpl-table-wrap{width:100%;overflow-x:auto}
+.gpl-table{width:100%;border-collapse:collapse;font-size:.8125rem}
+.gpl-table th,.gpl-table td{padding:.45rem .4rem;border-bottom:1px solid var(--warm-100,#f4efe8);vertical-align:middle;text-align:left}
+.gpl-table thead th{font-size:.75rem;font-weight:600;color:var(--brown-700,#5c3a1e);border-bottom:1px solid var(--warm-200,#e4d9cc)}
+.gpl-table .gpl-group th{background:var(--warm-50,#faf7f3);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--warm-600,#7a6652);padding-top:.6rem}
+.gpl-item-name{display:block;font-weight:600;color:var(--brown-800,#432818)}
+.gpl-src{display:block;font-size:.72rem;color:var(--warm-500,#756553)}
+.gpl-input-wrap{display:inline-flex;align-items:center;border:1px solid var(--warm-200,#e4d9cc);border-radius:var(--radius-sm,.5rem);background:#fff;padding:0 .4rem;min-height:40px}
+.gpl-input-wrap:focus-within{border-color:var(--gold-400,#d4af6a);box-shadow:0 0 0 3px rgba(196,154,82,.15)}
+.gpl-input-wrap span{color:var(--warm-500,#756553)}
+.gpl-input{width:5.5rem;border:0;background:transparent;font:inherit;font-size:16px;color:var(--brown-900,#3b2314);padding:.35rem .2rem;outline:none}
+.gpl-input:disabled{color:var(--warm-400,#b5a594)}
+.gpl-decline{display:flex;align-items:center;gap:.35rem;font-size:.75rem;margin-top:.3rem;cursor:pointer;min-height:32px}
+.gpl-base{white-space:nowrap;color:var(--warm-700,#5e4d3d)}
+.gpl-badge{display:inline-block;font-size:.72rem;font-weight:600;line-height:1.3;padding:.2rem .5rem;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.gpl-badge--ok{background:#e7f3ea;color:#24613a;border-color:#b9dcc4}
+.gpl-badge--warn{background:#fdf1dc;color:#7a4b06;border-color:#efd09a}
+.gpl-badge--high{background:#fbe5e1;color:#8f2a1c;border-color:#efbcb3}
+.gpl-badge--none{background:var(--warm-100,#f4efe8);color:var(--warm-600,#7a6652);border-color:var(--warm-200,#e4d9cc)}
+.gpl-summary{margin-top:var(--space-md,1rem);padding:var(--space-md,1rem) var(--space-lg,1.5rem);border-radius:var(--radius-md,.75rem);background:linear-gradient(155deg,var(--gold-50,#fbf6ed) 0%,var(--warm-50,#faf7f3) 100%);border:1px solid var(--gold-200,#eddcb5)}
+.gpl-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem;align-items:end}
+.gpl-summary-label{display:block;font-size:.75rem;color:var(--warm-600,#7a6652)}
+.gpl-summary-value{display:block;font-family:var(--font-heading);font-size:1.15rem;font-weight:700;color:var(--brown-900,#3b2314)}
+.gpl-summary p{margin:.5rem 0 0;font-size:.8rem}
+.gpl-note{font-size:.8rem!important;color:var(--warm-600,#7a6652);margin:.75rem 0 0}
+.gpl-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--space-md,1rem)}
+.gpl-actions .btn-secondary{white-space:normal}
+.gpl-print-head,.gpl-print-note{display:none}
+.gpl-rights{margin:0 0 var(--space-md,1rem);padding:var(--space-md,1rem) var(--space-lg,1.5rem);border-left:4px solid var(--gold-400,#d4af6a);background:var(--warm-50,#faf7f3);border-radius:var(--radius-md,.75rem)}
+.gpl-rights h4{font-family:var(--font-heading);font-size:.95rem;color:var(--brown-800,#432818);margin:0 0 .4rem}
+.gpl-rights ul{margin:0;padding-left:1.1rem}
+.gpl-rights li{font-size:.85rem;line-height:1.55;margin:0 0 .3rem}
+.gpl-panel p.gpl-rights-src{font-size:.75rem;color:var(--warm-600,#7a6652);margin:.4rem 0 0}
+.ai-guide-card{margin-top:var(--space-xl,2rem);padding:var(--space-lg,1.5rem) var(--space-xl,2rem);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);background:linear-gradient(155deg,var(--gold-50,#fbf6ed) 0%,var(--warm-50,#faf7f3) 100%)}
+.ai-guide-title{font-family:var(--font-heading);font-size:1.05rem;color:var(--brown-800,#432818);margin:0 0 .35rem}
+.ai-guide-desc{font-size:.875rem;line-height:1.6;color:var(--warm-700,#5e4d3d);margin:0 0 .75rem}
+.ai-guide-prompts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.ai-guide-prompts li{margin:0;flex:1 1 14rem}
+.ai-guide-prompt{display:flex;align-items:center;min-height:44px;height:100%;box-sizing:border-box;padding:.6rem .9rem;border:1px solid var(--gold-300,#e0c48d);border-radius:var(--radius-md,.75rem);background:var(--bg-card,#fffefb);color:var(--brown-800,#432818);font-size:.875rem;font-weight:600;line-height:1.4;text-decoration:none}
+.ai-guide-prompt:hover,.ai-guide-prompt:focus{border-color:var(--gold-400,#d4af6a);background:#fff;text-decoration:underline}
+.ai-guide-prompt:focus-visible{outline:2px solid var(--gold-400,#d4af6a);outline-offset:2px}
+@media (max-width:640px){.ai-guide-card,.gpl-rights{padding:var(--space-md,1rem)}}
+.estimator-field--zip{grid-column:1 / -1}
+.est-zip-input{width:100%;max-width:14rem;padding:.6rem .75rem;border-radius:var(--radius-sm,.5rem);border:1px solid var(--warm-200,#e4d9cc);font-size:16px;font-family:var(--font-body);color:var(--text-heading,#432818);background:var(--bg-card,#fffefb)}
+.est-zip-input:focus{outline:none;border-color:var(--gold-400,#d4af6a);box-shadow:0 0 0 3px rgba(196,154,82,.12)}
+.est-zip-input[aria-invalid="true"]{border-color:#c0705f}
+.est-zip-status{font-size:.8125rem;line-height:1.5;margin-top:.35rem;color:var(--warm-700,#5e4d3d)}
+.est-zip-status:empty{display:none}
+.est-zip-status .est-zip-err{color:#8f2a1c}
+.est-state-baseline{margin-top:var(--space-lg,1.5rem);padding:var(--space-md,1rem) var(--space-xl,2rem);background:var(--warm-50,#faf7f3);border:1px solid var(--gold-200,#eddcb5);border-radius:var(--radius-lg,1rem);font-size:.8125rem;line-height:1.55;color:var(--warm-700,#5e4d3d)}
+.est-state-baseline[hidden]{display:none}
+.est-state-baseline h4{font-size:.875rem;font-weight:600;color:var(--brown-700,#5c3a1e);margin:0 0 .35rem}
+.est-state-list{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:.25rem 0;padding:0;list-style:none}
+.est-state-list li{white-space:nowrap}
+.est-state-list li.is-match{font-weight:700;color:var(--brown-900,#3b2314)}
+.est-state-baseline p{margin:.3rem 0 0}
+@media (max-width:768px){.est-state-baseline{padding:var(--space-md,1rem) var(--space-lg,1.5rem)}}
+#calculator{scroll-margin-top:80px}
+@media (max-width:768px){.gpl-panel,#calculator{scroll-margin-top:68px}}
+@media (max-width:640px){
+  .gpl-panel{padding:var(--space-md,1rem)}
+  .gpl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .gpl-table,.gpl-table tbody{display:block}
+  .gpl-table tr{display:grid;grid-template-columns:auto 1fr;gap:.3rem .6rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--warm-100,#f4efe8)}
+  .gpl-table td,.gpl-table th{border:0;padding:0}
+  .gpl-table tr.gpl-group{display:block;padding:0}
+  .gpl-table tr.gpl-group th{display:block;padding:.5rem .4rem}
+  .gpl-table td.gpl-cell-name{grid-column:1 / -1}
+  .gpl-table td.gpl-cell-base{grid-column:1 / -1;font-size:.75rem}
+  .gpl-table td.gpl-cell-base::before{content:attr(data-label) ": ";color:var(--warm-500,#756553)}
+  .gpl-table td.gpl-cell-input{grid-column:1;grid-row:2}
+  .gpl-table td.gpl-cell-diff{grid-column:2;grid-row:2;justify-self:start;align-self:start;padding-top:.55rem}
+  .gpl-table td.gpl-cell-base{grid-row:3}
+  .gpl-badge{white-space:normal}
+  .gpl-summary-grid{grid-template-columns:1fr 1fr}
+  .gpl-summary-grid > div:last-child{grid-column:1 / -1}
+}
+@media print{
+  @page{margin:.35in}
+  html.fca-print-calc body > *:not(main){display:none!important}
+  html.fca-print-calc main > *:not(#calculator){display:none!important}
+  html.fca-print-calc main{padding:0!important;margin:0!important;max-width:100%!important}
+  html.fca-print-calc #calculator{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:#fff!important}
+  html.fca-print-calc #calculator > *:not(h2):not(#estResult):not(#estStateBaseline):not(.gpl-compare){display:none!important}
+  html.fca-print-calc #calculator h2{font-size:14pt;margin:0 0 4pt}
+  html.fca-print-calc body{font-size:9pt!important;line-height:1.3!important}
+  html.fca-print-calc #estResult{margin:0 0 6pt!important;border:1px solid #bbb;border-radius:4pt}
+  html.fca-print-calc .estimator-summary,html.fca-print-calc .estimator-breakdown,html.fca-print-calc .estimator-actions{padding:4pt 8pt!important}
+  html.fca-print-calc .estimator-save-block{display:none!important}
+  html.fca-print-calc .est-state-baseline{padding:2pt 6pt!important;font-size:7pt!important;line-height:1.2;margin:0 0 3pt!important;border:1px solid #bbb;border-radius:4pt}
+  html.fca-print-calc .est-state-baseline h4{font-size:8pt;margin:0 0 1pt}
+  html.fca-print-calc .est-state-baseline p{display:none!important}
+  html.fca-print-calc .est-state-list{margin:0}
+  html.fca-print-calc.fca-print-gpl .estimator-actions{display:none!important}
+  html.fca-print-calc.fca-print-gpl #estSummaryNote{display:none!important}
+  html.fca-print-calc .estimator-line-items{columns:2;column-gap:16pt}
+  html.fca-print-calc .estimator-line{padding:1pt 0;break-inside:avoid}
+  html.fca-print-calc .estimator-line-label,html.fca-print-calc .estimator-line-range,html.fca-print-calc .estimator-next-steps{font-size:8pt!important;line-height:1.3}
+  html.fca-print-calc .estimator-breakdown h4{margin:0 0 2pt!important;padding:0!important;font-size:9pt}
+  html.fca-print-calc .estimator-summary-header{flex-direction:row!important}
+  html.fca-print-calc:not(.fca-print-gpl) .gpl-compare{display:none!important}
+  html.fca-print-calc .gpl-compare{margin:0!important}
+  html.fca-print-calc .gpl-toggle,html.fca-print-calc .gpl-actions,html.fca-print-calc .gpl-basis,html.fca-print-calc .gpl-intro{display:none!important}
+  html.fca-print-calc .gpl-panel{border:0;padding:0;margin:0}
+  html.fca-print-calc .gpl-rights{display:none!important}
+  .ai-guide-card{display:none!important}
+  html.fca-print-calc .gpl-print-head{display:block;font-size:8pt;margin:0 0 3pt}
+  html.fca-print-calc .gpl-note{display:none!important}
+  html.fca-print-calc .gpl-print-note{display:block;font-size:7pt;margin-top:3pt;color:#444}
+  html.fca-print-calc .gpl-panel h3{font-size:11pt;margin:0 0 2pt}
+  html.fca-print-calc .gpl-context{font-size:8pt!important;margin:0 0 3pt}
+  html.fca-print-calc .gpl-table{font-size:7.5pt}
+  html.fca-print-calc .gpl-table th,html.fca-print-calc .gpl-table td{padding:.5pt 3pt;border-bottom:1px solid #ddd;line-height:1.2}
+  html.fca-print-calc .gpl-table thead{position:static;width:auto;height:auto;clip:auto}
+  html.fca-print-calc .gpl-table{display:table}
+  html.fca-print-calc .gpl-table thead{display:table-header-group}
+  html.fca-print-calc .gpl-table tbody{display:table-row-group}
+  html.fca-print-calc .gpl-table tr{display:table-row}
+  html.fca-print-calc .gpl-table td,html.fca-print-calc .gpl-table th{display:table-cell}
+  html.fca-print-calc .gpl-table td.gpl-cell-base::before{content:none}
+  html.fca-print-calc .gpl-table .gpl-group th{padding-top:2pt;font-size:7pt;background:#f3f3f3}
+  html.fca-print-calc .gpl-src{font-size:6.5pt}
+  html.fca-print-calc .gpl-item-name{display:inline;margin-right:4pt}
+  html.fca-print-calc .gpl-src{display:inline}
+  html.fca-print-calc .gpl-sub{display:none!important}
+  html.fca-print-calc .gpl-input-wrap{border:0;min-height:0;padding:0}
+  html.fca-print-calc .gpl-input{font-size:8pt;width:4.5rem;padding:0;font-weight:600}
+  html.fca-print-calc .gpl-decline{min-height:0;margin:0;font-size:7pt}
+  html.fca-print-calc .gpl-decline input{display:none}
+  html.fca-print-calc .gpl-decline:not(.is-checked){display:none}
+  html.fca-print-calc .gpl-badge{font-size:6.5pt;padding:0 3pt;line-height:1.2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.fca-print-calc .gpl-summary{margin-top:4pt;padding:4pt 8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.fca-print-calc .gpl-summary-grid{grid-template-columns:repeat(3,1fr)}
+  html.fca-print-calc .gpl-summary-value{font-size:11pt}
+  html.fca-print-calc .gpl-summary p,html.fca-print-calc .gpl-note{font-size:7pt!important;margin-top:3pt}
+}
+</style>
+<style id="auditor-hub-styles">
+.fca-quote-auditor-hub{margin:1rem 0 1.25rem}
+.fca-auditor-jump{display:flex;flex-wrap:wrap;gap:0.5rem;list-style:none;padding:0;margin:0.6rem 0 1rem}
+.fca-auditor-jump a{display:inline-block;padding:0.45rem 0.8rem;border:1px solid #cbd5e1;border-radius:999px;text-decoration:none;background:#f8fafc}
+#chat-main .section.card,#chat-main #calculator{max-width:100%}
+</style>
 </head>
 <body class="chat-body">
   <a href="#chat-main" class="skip-link">Skip to chat</a>
@@ -1252,10 +1409,10 @@ a:hover {
         <h1>Free AI Guide to Funeral Costs: Plain-Language, Compassionate Answers</h1>
         <p class="article-byline small muted">Maintained by <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Last updated <time datetime="2026-11-29">November 29, 2026</time></p>
         <p>
-          This AI assistant has broad knowledge of funeral and burial costs, consumer rights, benefits programs, and planning options. Ask anything about costs, your rights, or what to do next, and get clear, unhurried answers in plain language. It is educational information, not professional advice.
+          This free Quote &amp; Overcharge Auditor brings together our funeral and burial cost tools: a calculator, an FTC Funeral Rule red flag check for funeral home quotes, a ZIP lookup of real posted local General Price Lists, and a benefit and assistance screener. Use them to see what things should cost, check your rights, and decide what to do next. Everything is educational information, not professional advice.
         </p>
-        <p class="ux-type-below" style="font-size:1.05rem;"><strong>Whenever you&rsquo;re ready, type your question in the box below &darr;</strong> There&rsquo;s no wrong question, and no sign-up needed.</p>
-        <p><strong>Topics this AI can help with:</strong></p>
+        <p class="ux-type-below" style="font-size:1.05rem;"><strong>Whenever you&rsquo;re ready, start with the tools below &darr;</strong> Everything runs in your browser, there&rsquo;s no sign-up needed, and nothing you enter is sent to an AI service.</p>
+        <p><strong>What you can check on this page:</strong></p>
         <ul class="chat-topics-list">
           <li>What to do in the first hours after a loss</li>
           <li>Average funeral costs by region and state</li>
@@ -1275,93 +1432,240 @@ a:hover {
     <!-- Disclaimer about AI limitations -->
     <div class="chat-disclaimer-enhanced">
       <p>
-        <strong>Please read:</strong> This AI is an educational assistant, not a licensed professional. It provides general information about funeral costs, consumer rights, and planning, not financial, legal, tax, medical, or funeral-director advice. It can be wrong. Always verify important details and review contracts, insurance, benefits, and pricing with licensed professionals before signing or paying. In an emergency, call 911. For mental-health crisis, call or text 988.
+        <strong>Please read:</strong> These tools are educational, not a licensed professional. It provides general information about funeral costs, consumer rights, and planning, not financial, legal, tax, medical, or funeral-director advice. It can be wrong. Always verify important details and review contracts, insurance, benefits, and pricing with licensed professionals before signing or paying. In an emergency, call 911. For mental-health crisis, call or text 988.
       </p>
     </div>
 
     <!-- How the free AI guide works -->
     <div class="chat-disclaimer-enhanced chat-how-it-works">
-      <p><strong>How the free AI guide works:</strong> Your question goes from this page to our server, which first checks it for signs of a crisis. If it finds one, you get crisis lines such as 988 and the AI is never called. Otherwise the question and the earlier messages in this chat are sent to OpenAI's gpt-4.1-mini model with instructions we wrote for funeral cost questions, and the reply comes back here.</p>
-      <p><strong>What we keep:</strong> We do not save your conversation; it disappears when you close or reload the page. To stop abuse, the server counts messages per visitor (20 per 10 minutes and 100 per day) using a scrambled code made from your IP address, never the address itself. If you paste a quote or General Price List, that text is sent to OpenAI with your other messages so the AI can write a reply; we do not store it. OpenAI handles the text under its own API terms, so leave out names of the deceased and the family, account numbers, and anything else you would not want a third party to see.</p>
-      <p><strong>Its limits:</strong> The free AI guide is not a funeral director, lawyer or financial adviser, and no person reviews its answers before you see them. It can be out of date or simply wrong, especially about local prices and state rules. Check anything important against a provider's written General Price List, your state licensing board, or the guides on this site, which <a href="author-paul-paradis.html">Paul Paradis</a> writes and reviews.</p>
+      <p><strong>How the free Quote &amp; Overcharge Auditor works:</strong> The calculator, the quote comparison with its FTC Funeral Rule red flag check, the ZIP lookup and the benefit screener all run in your own browser using figures and posted price lists published on this site. The earlier AI chat guide on this page has been retired, so no question or pasted quote is sent to OpenAI or any other AI service. If you may hurt yourself, call or text 988; in an emergency, call 911.</p>
+      <p><strong>What we keep:</strong> Nothing you type into these tools is sent to our server or stored by us; the numbers and ZIP codes stay in your browser and disappear when you close or reload the page. If you use the Copy Shareable Link button, your figures are encoded only in the link itself, so share that link only with people you trust. The <a href="privacy-policy.html">privacy policy</a> explains how the rest of the site works.</p>
+      <p><strong>Its limits:</strong> These tools are not a funeral director, lawyer or financial adviser. Estimates and posted price lists can be out of date, especially for local prices and state rules. Check anything important against a provider's written General Price List, your state licensing board, or the guides on this site, which <a href="author-paul-paradis.html">Paul Paradis</a> writes and reviews.</p>
     </div>
 
-    <!-- Suggested starter questions -->
-    <div class="starter-questions" id="starter-questions">
-      <p class="starter-questions-heading">Not sure where to start? Try one of these:</p>
-      <div class="starter-buttons">
-        <button class="starter-btn" onclick="handleStarterQuestion('My parent just passed away and I do not know what to do first. Can you gently walk me through the very first steps?')">
-          My parent just passed: what do I do first?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('How much does a funeral typically cost, and what are the main things that affect the price?')">
-          How much does a funeral typically cost?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('Can you explain the real cost difference between cremation and burial, including what drives the price for each?')">
-          Cremation vs. burial: what are the real costs?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('What is the FTC Funeral Rule, and what specific rights does it give me when I talk to a funeral home?')">
-          What rights do I have under the FTC Funeral Rule?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('A funeral home quoted us a price that feels too high and they are pressuring us to sign today. What are the red flags and what should I do?')">
-          The quote feels high and they want me to sign now
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('I cannot afford a funeral right now. What assistance programs, benefits, or low-cost options should I know about?')">
-          I can't afford a funeral: what help exists?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('What veteran burial benefits are available through the VA, and how do I apply for them?')">
-          Veteran burial benefits: what's available?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('How do I claim the $255 Social Security death benefit for a surviving spouse or child?')">
-          How do I claim the Social Security death benefit?
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('Can you walk me through planning a simple, respectful funeral step by step at my own pace?')">
-          Walk me through funeral planning, step by step
-        </button>
-        <button class="starter-btn" onclick="handleStarterQuestion('Is funeral insurance or a preneed contract worth it, and what questions should I ask before signing one?')">
-          Is funeral insurance or a preneed plan worth it?
-        </button>
-      </div>
-    </div>
+    <!-- Quote & Overcharge Auditor hub (zero API cost, runs in the browser) -->
+    <section id="quoteAuditorHub" class="fca-quote-auditor-hub" aria-labelledby="quoteAuditorHeading">
+      <h2 id="quoteAuditorHeading">Free Quote &amp; Overcharge Auditor: Check a Funeral Home Quote Without an AI Chat</h2>
+      <p>This page is now a free, private toolkit that runs entirely in your browser. Nothing you type here is sent to an AI service or stored by us. Use the three tools below to check a funeral home quote for FTC Funeral Rule red flags, look up real posted General Price Lists from funeral homes near your ZIP code, and see which benefit and assistance programs could lower what your family pays.</p>
+      <ul class="fca-auditor-jump">
+        <li><a href="#calculator" data-fca-lead-cta="jump_red_flag_auditor">1. FTC Funeral Rule Red Flag Auditor</a></li>
+        <li><a href="#localGplLookup" data-fca-lead-cta="jump_gpl_zip_lookup">2. Local Posted GPL ZIP Lookup</a></li>
+        <li><a href="#benefitScreener" data-fca-lead-cta="jump_benefit_screener">3. Benefit &amp; Assistance Screener</a></li>
+      </ul>
 
-    <!-- Chat interface (on phones this becomes a full-height, keyboard-aware panel once the visitor taps the box; the rest of the page stays intact) -->
-    <section id="chatShell" class="chat-shell" aria-label="AI guide conversation">
-    <div class="chat-shell-bar">
-      <span class="chat-shell-title">Free AI Guide</span>
-      <button type="button" class="chat-shell-done" id="chatShellDone" aria-label="Close chat and go back to the guide page">&#10005; Close Chat</button>
-    </div>
-    <div id="chatWindow" class="chat-window" role="log" aria-live="polite" aria-label="Chat messages">
-      <!-- Welcome message and conversation messages are appended here by script.js -->
-    </div>
-
-    <div class="chat-compose">
-      <div class="chat-audit-bar">
-        <button type="button" class="audit-quote-btn" id="auditQuoteBtn">
-          Check a Funeral Home Quote / GPL
-        </button>
-        <p class="chat-audit-hint" id="auditQuoteHint">Opens a guided prompt in the box below so you can paste an itemized quote, email estimate, or General Price List. Remove names of the deceased and the family, and any account numbers, before you send. The pasted text is sent to the AI to write a reply and is not stored by us.</p>
-      </div>
-      <form id="chatForm" class="chat-form" aria-label="Send a message">
-        <label for="userInput" class="sr-only">Type your message</label>
-        <textarea
-          id="userInput"
-          class="chat-input"
-          rows="1"
-          maxlength="8000"
-          placeholder="Type your question... (Shift+Enter for a new line)"
-          aria-describedby="chat-input-hint auditQuoteHint chatCharCount"
-        ></textarea>
-        <span id="chat-input-hint" class="sr-only">Press Enter to send, Shift+Enter for a new line. Messages are limited to 8,000 characters.</span>
-        <button type="submit" class="btn-primary chat-send" id="chatSendBtn" aria-label="Send message">Send</button>
-      </form>
-      <p class="chat-char-count" id="chatCharCount" aria-live="polite">&#8203;</p>
-    </div>
+      <section class="fca-state-zip-bar" id="localGplLookup" data-state-abbr="" data-state-name="your state" aria-label="Look up posted funeral home General Price Lists by ZIP code">
+        <div class="fca-state-zip-head">
+          <h2 class="fca-state-zip-title">Local Posted GPL ZIP Lookup: 272 Verified Funeral Home Price Lists</h2>
+        </div>
+        <p class="fca-state-zip-sub">Enter any 5-digit U.S. ZIP code to see verified General Price Lists that funeral homes near you have posted online, each linked to the provider&#39;s own list. Our dataset covers 272 funeral homes in 23 states, including California, Ohio, Florida, Georgia and Pennsylvania. If we do not yet have a posted list near your ZIP, the result says so and points you to clearly labeled statewide estimates.</p>
+        <form class="fca-state-zip-form" novalidate>
+          <label class="sr-only" for="fcaZip-auditor">5-digit U.S. ZIP code</label>
+          <input id="fcaZip-auditor" class="fca-state-zip-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g., 33101" />
+          <button type="submit" class="fca-state-zip-btn" data-fca-lead-cta="zip_gpl_lookup" data-fca-state="">Check Local GPLs</button>
+          <a class="fca-state-zip-jump" href="/#calculator" data-fca-lead-cta="open_state_calculator" data-fca-state="">Open Full Calculator &rarr;</a>
+        </form>
+        <div class="fca-state-zip-status" aria-live="polite"></div>
+        <div class="fca-state-zip-preview" hidden></div>
+      </section>
     </section>
-    <p class="source-note"><strong>Trust &amp; safety:</strong> This AI tool provides general educational information; it is not licensed advice. For legal, medical, or funeral-director guidance contact a licensed professional. We do not store your conversations. Messages are sent to OpenAI&#39;s API, which may retain them under its own policy (see our <a href="/privacy-policy.html">privacy policy</a>). Responses draw on publicly available references including the NFDA 2023 General Price List Study, the FTC Funeral Rule (16 CFR Part 453), U.S. Bureau of Labor Statistics CPI funeral services data, and VA burial-benefit publications. Reviewed by Paul Paradis, Founder &amp; Editor, on 2026-10-22.</p>
+
+    <section id="calculator" class="section card">
+      <h2>Funeral Cost Calculator, Quote Comparison &amp; FTC Red Flag Auditor</h2>
+      <p>
+        Choose a region and a service type to get a realistic estimate broken down line by line. The estimator builds final-expense figures from itemized services, using publicly available consumer data, and it is an educational tool rather than a quote, so always confirm prices directly with providers.
+      </p>
+
+      <div class="estimator-controls">
+        <div class="estimator-field estimator-field--zip">
+          <label for="estZip">ZIP code (optional)</label>
+          <span class="field-hint" id="estZipHint">Enter your ZIP code and the calculator finds verified posted General Price Lists from funeral homes nearby when we have them, and sets your region and 2026 state planning estimate.</span>
+          <input id="estZip" class="est-zip-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit U.S. ZIP" aria-describedby="estZipHint estZipStatus" />
+          <div class="est-zip-status" id="estZipStatus" aria-live="polite"></div>
+        </div>
+        <div class="estimator-field">
+          <label for="estRegion">Your region</label>
+          <span class="field-hint">Select the area closest to you</span>
+          <select id="estRegion">
+            <option value="" disabled selected>Choose a region</option>
+            <option value="northeast">Northeast (NY, NJ, MA, CT, PA)</option>
+            <option value="southeast">Southeast (FL, GA, NC, SC, VA)</option>
+            <option value="midwest">Midwest (OH, IL, MI, IN, WI)</option>
+            <option value="south">South (TX, LA, OK, AR, MS)</option>
+            <option value="west">West (CA, WA, OR, CO)</option>
+            <option value="mountain">Mountain (AZ, NV, UT, NM, ID)</option>
+          </select>
+        </div>
+        <div class="estimator-field">
+          <label for="estService">Service type</label>
+          <span class="field-hint">What type of arrangement?</span>
+          <select id="estService">
+            <option value="" disabled selected>Choose a service type</option>
+            <option value="traditional">Traditional funeral with burial</option>
+            <option value="cremation-service">Funeral service with cremation</option>
+            <option value="direct-cremation">Direct cremation (no service)</option>
+            <option value="direct-burial">Direct burial (no service)</option>
+            <option value="memorial-only">Memorial service only (no body present)</option>
+          </select>
+        </div>
+        <div class="estimator-field">
+          <label for="estCasket">Casket preference</label>
+          <span class="field-hint">Affects total significantly</span>
+          <select id="estCasket">
+            <option value="" disabled selected>Choose casket type</option>
+            <option value="budget">Budget / simple ($800 – $1,500)</option>
+            <option value="mid">Mid-range ($2,000 – $4,000)</option>
+            <option value="premium">Premium ($5,000 – $10,000+)</option>
+            <option value="rental">Rental casket ($500 – $1,000)</option>
+            <option value="none">No casket (cremation container)</option>
+          </select>
+        </div>
+        <div class="estimator-field">
+          <label for="estExtras">Additional services</label>
+          <span class="field-hint">Select all that apply</span>
+          <div class="checkbox-group" id="estExtras">
+            <label class="checkbox-label"><input type="checkbox" value="flowers" /> Flowers &amp; arrangements ($300–$800)</label>
+            <label class="checkbox-label"><input type="checkbox" value="obituary" /> Obituary / death notice ($200–$600)</label>
+            <label class="checkbox-label"><input type="checkbox" value="headstone" /> Headstone / marker (U.S. typical $1,000–$3,000)</label>
+            <label class="checkbox-label"><input type="checkbox" value="transport" /> Long-distance transport ($1,000–$3,000)</label>
+            <label class="checkbox-label"><input type="checkbox" value="reception" /> Reception / gathering ($500–$2,000)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-state-baseline" id="estStateBaseline" hidden></div>
+
+      <button type="button" class="btn-primary calculator-button" id="estButton">
+        Show cost estimate
+      </button>
+
+      <div id="estResult" class="estimator-result estimator-result--hidden">
+        <div class="estimator-summary">
+          <div class="estimator-summary-header">
+            <h3 id="estSummaryTitle">Estimated Total</h3>
+            <span class="estimator-total" id="estTotal"></span>
+          </div>
+          <p class="small muted" id="estSummaryNote">What you actually pay depends on the funeral home you choose and the services you select, so ask every provider for an itemized General Price List.</p>
+          </div>
+        <div class="estimator-breakdown">
+          <h4>Line-item breakdown</h4>
+          <div class="estimator-line-items" id="estLineItems"></div>
+        </div>
+
+        <details class="fca-benefit-screener" id="benefitScreener">
+          <summary>Benefit &amp; Assistance Screener: See Which Offsets May Apply (3 Quick Questions)</summary>
+          <p class="fca-benefit-intro">Answer three short questions to see whether verified federal or local assistance programs could reduce what your family pays out of pocket for a funeral, and the result is worked out privately on your device without saving or sending anything.</p>
+          <div class="fca-benefit-q">
+            <label><input type="checkbox" id="bfVeteran" /> <span><strong>1. Did the person who died serve in the U.S. military?</strong> (2026 VA burial and plot allowances for eligible veterans)</span></label>
+            <div class="fca-benefit-sub" id="bfVetTypeWrap" hidden>
+              <label><input type="radio" name="bfVetType" value="nonservice" checked /> Death not connected to military service (up to $1,032 for burial plus $1,032 for a plot)</label>
+              <label><input type="radio" name="bfVetType" value="service" /> Service-connected death (up to $2,000 burial)</label>
+            </div>
+            <label><input type="checkbox" id="bfSsa" /> <span><strong>2. Does the person leave a surviving spouse or dependent child who qualifies?</strong> ($255 Social Security death payment)</span></label>
+            <label><input type="checkbox" id="bfHardship" /> <span><strong>3. Is the family struggling to pay, or was the person receiving Medicaid?</strong> (State or county burial assistance)</span></label>
+          </div>
+          <div class="fca-benefit-output" id="bfOutput" aria-live="polite">
+            <p class="small muted">Tick each question above that applies, and this screener will estimate possible federal offsets and point you to the matching application guides.</p>
+          </div>
+          <div class="fca-next-step-slot" id="bfNextStep">
+            <span class="fca-next-step-label">Optional Next Step Resource</span>
+            <p style="margin:0;">Looking for quick ways to bring down what a funeral home charges up front? Our <a href="funeral-payment-assistance.html">Funeral Payment Assistance Guide</a> lists programs that can help, the <a href="best-online-casket-retailers.html">Best Online Casket Retailers Guide</a> compares caskets sold outside funeral homes, and our partner <a href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="noopener noreferrer sponsored">Cremation Club</a> offers pre-need direct cremation options (affiliate link; see our <a href="affiliate-disclosure.html">disclosure</a>).</p>
+          </div>
+        </details>
+        <div class="estimator-actions">
+          <p class="estimator-next-steps">
+            <strong>Next step for your audit:</strong> Ask 2-3 funeral homes near you for their <em>General Price List</em> (GPL), which federal law requires them to give you, then check each line on their list against the ranges shown here. The <a href="questions-to-ask-funeral-home.html">Questions to Ask</a> guide can help you get ready for those calls.
+          </p>
+        </div>
+        <div class="estimator-save estimator-save-block">
+          <p class="small muted">Print this estimate or share its link when you compare prices from different funeral homes.</p>
+          <div class="estimator-save-actions">
+            <button type="button" class="btn-primary btn-sm" onclick="window.print()">Print This Estimate</button>
+            <button type="button" class="btn-secondary btn-sm fca-share-btn" id="estShareBtn">Copy Shareable Link</button>
+          </div>
+          <div class="fca-share-status" id="estShareStatus" aria-live="polite"></div>
+          <p class="fca-share-note">Privacy note: No server stores your choices; they are encoded only inside the <code>#</code> part of the shared link.</p>
+        </div>
+      </div>
+
+      <div class="gpl-compare" id="gplCompare">
+        <button type="button" class="btn-secondary gpl-toggle" id="gplToggle" aria-expanded="false" aria-controls="gplPanel">Open the Quote Comparison &amp; FTC Red Flag Auditor</button>
+        <div class="gpl-panel" id="gplPanel" role="region" aria-labelledby="gplHeading" hidden>
+          <div class="gpl-print-head" id="gplPrintHead"></div>
+          <h3 id="gplHeading">Quote &amp; Overcharge Auditor: compare an itemized funeral home quote</h3>
+          <p class="gpl-intro">Every line begins with our estimate for the region, service type, casket and extras selected above. When you have a funeral home&#39;s quote or General Price List, type its prices over ours, and each line shows how it compares while the FTC Funeral Rule check below flags common overcharges. All of this runs in your browser, and nothing you type is saved, stored in cookies or sent anywhere.</p>
+          <aside class="gpl-rights" aria-labelledby="gplRightsHeading">
+            <h4 id="gplRightsHeading">Your Rights Under the FTC Funeral Rule When You Audit a Quote</h4>
+            <ul>
+              <li><strong>An itemized price list.</strong> A funeral home must quote its prices when you ask by phone, and during an in-person arrangement conference it must give you a written, itemized General Price List that you can keep.</li>
+              <li><strong>A casket or urn from anywhere.</strong> You may buy a casket or urn from any seller, and the funeral home must accept it without adding a handling fee (16 CFR 453.4(b)).</li>
+              <li><strong>Embalming is usually optional.</strong> Routine embalming is not required by state law for every death, although some states require embalming or refrigeration in specific situations, such as a delayed burial or cremation, and a funeral home&#39;s own viewing policy does not make embalming legally required.</li>
+              <li><strong>Only what you choose.</strong> Other than the basic services fee, which cannot be declined, you are free to pick only the goods and services you want rather than buying a package.</li>
+            </ul>
+            <p class="gpl-rights-src">Sources: the Federal Trade Commission&#39;s consumer guide to <a href="https://consumer.ftc.gov/articles/ftc-funeral-rule" target="_blank" rel="noopener">the FTC Funeral Rule</a> and the text of the rule at <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener">16 CFR Part 453</a>, with more detail in our <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule guide</a>.</p>
+          </aside>
+          <fieldset class="gpl-basis">
+            <legend>Compare against:</legend>
+            <label><input type="radio" name="gplBasis" value="regional" checked /> Our regional estimate</label>
+            <label><input type="radio" name="gplBasis" value="national" /> NFDA 2023 national median</label>
+          </fieldset>
+          <div class="gpl-context small" id="gplContext" aria-live="polite"></div>
+          <div class="gpl-table-wrap">
+            <table class="gpl-table">
+              <caption class="sr-only">Your funeral home quote compared line by line with a typical price for each item</caption>
+              <thead>
+                <tr><th scope="col">Price-list item</th><th scope="col">Your quote</th><th scope="col" id="gplBaseHead">Compared with</th><th scope="col">Difference</th></tr>
+              </thead>
+              <tbody id="gplBody"></tbody>
+            </table>
+          </div>
+          <div class="gpl-redflags gpl-redflags--clear" id="gplRedFlags" aria-live="polite">FTC Funeral Rule check: none of the common pricing red flags appear in the line items entered so far.</div>
+          <div class="gpl-summary" id="gplSummary" aria-live="polite"></div>
+          <p class="gpl-note">The <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule</a> requires a funeral home to accept a casket or urn purchased somewhere else, and it cannot charge a handling fee for doing so. Where does the benchmark come from? The comparison prices trace back to the National Funeral Directors Association&#39;s 2023 General Price List Study; see our <a href="funeral-cost-breakdown.html">funeral cost breakdown</a> for the full list. For example, that study puts the basic services fee at $2,459 in its viewing-and-burial table and $2,495 in its viewing-and-cremation table, and the rental-casket median comes from the same study as reprinted in the 2024 Cremation &amp; Burial Report. Regional amounts are estimates made by this site, not statistics published by NFDA and not a quote. Charges from cemeteries, crematories and other third parties are set outside the funeral home and can vary widely.</p>
+          <div class="gpl-print-note">Under the FTC Funeral Rule, a funeral home must accept a casket or urn bought elsewhere and cannot charge a handling fee for it; medians are from the NFDA 2023 General Price List Study, and regional figures are funeralcostanalyzer.com estimates, not quotes.</div>
+          <div class="gpl-actions">
+            <button type="button" class="btn-primary btn-sm" id="gplPrint">Print This Estimate</button>
+            <button type="button" class="btn-secondary btn-sm fca-share-btn" id="gplShareBtn">Copy Shareable Link</button>
+            <button type="button" class="btn-secondary" id="gplReset">Reset to our estimates</button>
+          </div>
+          <div class="fca-share-status" id="gplShareStatus" aria-live="polite"></div>
+          <p class="fca-share-note">Privacy note: The quote numbers you enter are never sent to a server, because sharing encodes them only in the <code>#</code> part of the link.</p>
+        </div>
+      </div>
+
+
+    <section class="fca-compare-module" id="auditorPartnerOptions" aria-label="Compare planning and payment options">
+      <div class="fca-compare-head">
+        <h2 class="fca-compare-title">Optional Planning &amp; Payment Resources</h2>
+        <p class="fca-compare-disc"><strong>Affiliate disclosure:</strong> The two links in this box are affiliate partner links. If you sign up or apply through one, we may earn a commission, at no extra cost to you. A commercial link never outranks a funeral home&#39;s own General Price List. Read our <a href="affiliate-disclosure.html">affiliate disclosure</a>.</p>
+      </div>
+      <div class="fca-compare-grid">
+        <div class="fca-compare-card">
+          <div>
+            <strong>Direct Cremation Membership</strong>
+            <p>Compare direct cremation membership pricing and pre-planning options before you accept a funeral home quote.</p>
+          </div>
+          <a class="fca-compare-cta" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="cremation_club" data-fca-state="">Compare Cremation Club &rarr;</a>
+        </div>
+        <div class="fca-compare-card">
+          <div>
+            <strong>Burial &amp; Final Expense Life Insurance</strong>
+            <p>Everyday Life Insurance lets you compare burial and final expense life insurance quotes that may help cover funeral costs.</p>
+          </div>
+          <a class="fca-compare-cta" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="everyday_life" data-fca-state="">Compare Everyday Life Insurance &rarr;</a>
+        </div>
+      </div>
+      <div class="fca-lead-slot" data-fca-lead-slot="auditor-assistance" data-state="">
+        <div class="fca-lead-slot-copy"><strong>Need help paying for a funeral?</strong> See verified options such as the $255 Social Security lump-sum death payment, VA burial allowances for eligible veterans, and state or county hardship programs in our <a href="funeral-payment-assistance.html">Funeral Payment Assistance &amp; Benefit guide</a>, or use our free <a href="gpl-request-letter.html">FTC Funeral Rule GPL request letter</a> to get itemized written quotes from 2&ndash;3 funeral homes.</div>
+        <a class="fca-lead-slot-btn" href="funeral-payment-assistance.html" data-fca-lead-cta="payment_assistance_guide" data-fca-state="">Open Payment Assistance Guide &rarr;</a>
+      </div>
+    </section>
+
+    <p class="source-note"><strong>Trust &amp; safety:</strong> These tools provide general educational information; they are not licensed advice. For legal, medical, or funeral-director guidance contact a licensed professional. The quote figures and ZIP codes you enter are processed in your browser and are not stored by us (see our <a href="/privacy-policy.html">privacy policy</a>). Responses draw on publicly available references including the NFDA 2023 General Price List Study, the FTC Funeral Rule (16 CFR Part 453), U.S. Bureau of Labor Statistics CPI funeral services data, and VA burial-benefit publications. Reviewed by Paul Paradis, Founder &amp; Editor, on 2026-10-22.</p>
       <div class="related-guides crawl-priority-links"><h3>You May Also Need</h3><ul><li><a href="funeral-costs-by-state.html">Funeral Costs by State</a></li><li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li><li><a href="burial-costs-by-state.html">Burial Costs by State</a></li><li><a href="national-funeral-cost-index.html">National Funeral Cost Index</a></li><li><a href="cremation-vs-burial-cost.html">Cremation vs. Burial Cost</a></li><li><a href="cremation-vs-burial-calculator.html">Cremation vs. Burial Calculator</a></li><li><a href="funeral-cost-breakdown.html">Funeral Cost Breakdown</a></li><li><a href="funeral-price-comparison.html">How to Compare Funeral Prices</a></li><li><a href="funeral-cost-comparison-worksheet.html">Funeral Cost Comparison Worksheet</a></li><li><a href="funeral-cost-index-pdf.html">Funeral Cost Index PDF</a></li><li><a href="funeral-cost-widget.html">Funeral Cost Widget</a></li><li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li></ul></div>
   <div id="chat-explainer">
 
 <h2 id="what-the-helper-does">What This Helper Can Answer, and What It Will Not</h2>
-<p>The chat box above is a starting point when you do not know which guide to open. It is free, it is not a funeral home, and it is not a person. The paragraphs under it are here so you can see the limits before you type something painful into a form.</p>
+<p>The tools above are a starting point when you do not know which guide to open. They are free, they are not a funeral home, and they are not a person. The paragraphs under it are here so you can see the limits before you type something painful into a form.</p>
 <h3>Questions It Is Built to Handle</h3>
 <p>Cost questions should land on a sourced figure. A fair question is "what is the national median for a viewing and burial?" The answer we stand behind is $8,300 from the NFDA 2023 General Price List Study, latest available, not including the vault or the cemetery, and $6,280 for a viewing and cremation. Direct cremation in that study is $2,645 or $2,750 depending on who supplies the container. The helper should send you to <a href="average-funeral-cost-2026.html">average funeral cost</a> or your <a href="funeral-costs-by-state.html">state page</a> rather than invent a local price.</p>
 <p>Rights questions should land on the FTC Funeral Rule. You can ask for a General Price List over the phone, you can decline embalming, and you can bring a casket bought elsewhere with no handling fee. The long version is the <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule guide</a>. The helper does not know your state's cremation-waiting rule from memory. That rule is on the <a href="state-funeral-regulations.html">regulations directory</a> and on your state page, which names the licensing board.</p>
@@ -1380,11 +1684,11 @@ a:hover {
 <li>"Is cremation cheaper where I live?" Use the <a href="cremation-vs-burial-calculator.html">calculator</a>, then read <a href="cremation-vs-burial-cost.html">why the totals differ</a>.</li>
 <li>"We have no insurance and no savings." Start with <a href="how-to-pay-for-a-funeral-with-no-money.html">how to pay with no money</a>, not with a loan page.</li>
 <li>"Is a burial policy worth it at 75?" Read <a href="burial-insurance-seniors.html">burial insurance for seniors</a> and do the multiplication. The helper should not pick a carrier.</li>
-<li>"The price feels high." Read <a href="what-funeral-homes-dont-tell-you.html">what funeral homes don't tell you</a> and take the <a href="funeral-cost-comparison-worksheet.html">worksheet</a> to two more homes. You can also use the Check a Funeral Home Quote / GPL button above the chat box.</li>
+<li>"The price feels high." Read <a href="what-funeral-homes-dont-tell-you.html">what funeral homes don't tell you</a> and take the <a href="funeral-cost-comparison-worksheet.html">worksheet</a> to two more homes. You can also use the quote comparison and FTC Funeral Rule Red Flag Auditor in the calculator above.</li>
 </ul>
 <p>If the helper and a guide disagree, believe the guide. The guides name the NFDA release, the CFR section, or the government form. The helper is a map to those pages. It was described this way on 2026-10-22.</p>
 <h3>What Happens to What You Type</h3>
-<p>Each message goes from this page to our server, which passes it to OpenAI's API to write the reply. We do not save the conversation, and it is gone when you close or leave the page. To stop abuse, the server keeps a count of requests under a one-way hash of your IP address, not the address itself, and allows 20 messages in 10 minutes and 100 a day. Only the last 20 messages of a conversation are sent, and each is limited to 8,000 characters (enough for a typical itemized quote or a compact General Price List; a long official list may need to be shortened). If you paste a quote or price list, that text is sent to the AI so it can answer, and we do not store it. If a message mentions suicide, self-harm or hurting someone, the server skips the AI and replies with the 988 Lifeline and Crisis Text Line numbers. Leave out names of the deceased and the family, Social Security numbers, and account numbers. The <a href="privacy-policy.html#ai-chat-privacy">privacy policy</a> has the full terms.</p>
+<p>The figures, quote prices and ZIP codes you type into the tools on this page are processed in your browser and are not sent to our server or to any AI service. Nothing is saved, and it is gone when you close or leave the page. The earlier AI chat guide, which sent messages to OpenAI, has been retired. Because the checks run on your own device, there is no message limit: you can enter a full itemized quote or General Price List in the quote comparison, line by line, and the red flag check reviews the prices you enter. If you are thinking about suicide or self-harm, call or text the 988 Suicide &amp; Crisis Lifeline, available 24 hours a day. Leave out names of the deceased and the family, Social Security numbers, and account numbers. The <a href="privacy-policy.html#ai-chat-privacy">privacy policy</a> has the full terms.</p>
 
 </div>
 </main>
@@ -1434,7 +1738,8 @@ a:hover {
     </div>
   </footer>
 
-  <script src="script.js?v=20261211b"></script>
+  <script src="calculator.js?v=20261224b" defer></script>
+  <script src="state-zip-bar.js?v=20261224a" defer></script>
   <script>
     // Mobile nav toggle for chat page header
     (function () {
@@ -1460,7 +1765,7 @@ a:hover {
   // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
   // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
   // Reads each link's address only; it never changes a link.
-  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms'};
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms','everyday-life.sjv.io':'Everyday Life Insurance'};
   function fcaIsAff(a,u,host){
     if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
     if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
@@ -1480,7 +1785,7 @@ a:hover {
     var host=u.hostname.replace(/^www\./,'');
     var txt=(a.textContent||'').trim().substring(0,50);
     if(fcaIsAff(a,u,host)){
-      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
+      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,partner_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
     }else if(a.getAttribute('target')==='_blank'){
       gtag('event','outbound_click',{link_url:u.href,link_domain:host,link_text:txt,page_path:location.pathname,transport_type:'beacon'});
     }

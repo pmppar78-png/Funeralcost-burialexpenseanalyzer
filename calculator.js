@@ -1,4 +1,11 @@
 (function () {
+      function trackEvent(name, params) {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", name, params || {});
+        }
+      }
+      var zipStateMeta = { state: "", zip: "", hasLocalGpl: false };
+
       /* Enhanced Cost Estimator
          Note: the line-item ranges below are calibrated to Northeast pricing
          (the higher end of the national range). Each region's multiplier is
@@ -190,15 +197,20 @@
             "Estimated range for " + costData[region].name.toLowerCase() + " region. Actual costs depend on the specific provider and your choices. Always request an itemized General Price List.";
           document.getElementById("estLineItems").innerHTML = lineItemsHtml;
           if (window.fcaRenderStateBaseline) window.fcaRenderStateBaseline();
+          trackEvent("calc_complete", {
+            state: zipStateMeta.state || region || "unknown",
+            service_type: service,
+            has_local_gpl: !!zipStateMeta.hasLocalGpl
+          });
           resultDiv.classList.remove("estimator-result--hidden");
           resultDiv.style.display = "block";
           resultDiv.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }
 
-      /* Optional ZIP -> state: sets the Region dropdown and shows that state's 2026 package
-         estimates from /funeral-cost-index-2026-by-state.csv as a reference. The state totals
-         are never split into line items or added to the estimate. Client-side only. */
+      /* ZIP -> Real Local Posted GPLs first, then clearly labeled 2026 state editorial estimates.
+         Loads /data/local-gpl-2026.json and /funeral-cost-index-2026-by-state.csv client-side only.
+         Also hydrates ?state=XX and ?zip=XXXXX query parameters from state-page lookup bars. */
       (function () {
         var zipIn = document.getElementById("estZip");
         var statusEl = document.getElementById("estZipStatus");
@@ -206,14 +218,15 @@
         var regionSel = document.getElementById("estRegion");
         var serviceSel = document.getElementById("estService");
         if (!zipIn || !statusEl || !box) return;
-        var current = null;  /* { info, rec } for the last valid ZIP */
+        var current = null;  /* { info, rec, gplMatch, gplLoaded, recLoaded } */
+        var lastTrackedLookupKey = "";
         var pending = [];
         function withZip(fn) {
           if (window.FuneralZip) { fn(window.FuneralZip); return; }
           pending.push(fn);
           if (pending.length > 1) return;
           var sc = document.createElement("script");
-          sc.src = "zip-to-state.js";
+          sc.src = "zip-to-state.js?v=20261224a";
           sc.onload = function () { var q = pending; pending = []; q.forEach(function (f) { if (window.FuneralZip) f(window.FuneralZip); }); };
           sc.onerror = function () { pending = []; statusEl.innerHTML = '<span class="est-zip-err">The ZIP lookup could not load. Choose your region from the list instead.</span>'; };
           document.body.appendChild(sc);
@@ -225,27 +238,112 @@
           if (service === "direct-cremation") return "Direct Cremation";
           return null;
         }
-        function render() {
-          if (!current || !current.info) { box.hidden = true; box.innerHTML = ""; return; }
-          var info = current.info, rec = current.rec;
+        function buildStateEstimateHtml(info, rec, isSecondary) {
           if (!rec) {
-            box.innerHTML = "<h4>State reference</h4><p>ZIP " + esc(info.zip) + " is in " + (info.abbr === "DC" ? "the District of Columbia" : esc(info.name)) + ". Our index covers the 50 states, not the District of Columbia or U.S. territories, so there is no state figure to show. A neighboring state&#39;s <a href=\"funeral-costs-by-state.html\">cost guide</a> is the closest reference.</p>";
-            box.hidden = false; return;
+            return '<div class="fca-state-est-box">' +
+              '<span class="fca-est-label">State Editorial Estimate</span>' +
+              '<h4>State reference</h4>' +
+              '<p>ZIP ' + esc(info.zip || "") + ' is in ' + (info.abbr === "DC" ? "the District of Columbia" : esc(info.name)) + '. Our state index covers the 50 states, so there is no statewide estimate row here. Browse <a href="funeral-costs-by-state.html">funeral costs by state</a> for nearby references.</p>' +
+            '</div>';
           }
           var key = matchKey(serviceSel ? serviceSel.value : "");
           var cols = [["Traditional Funeral", "Traditional funeral"], ["Cremation w/ Service", "Cremation with a service"], ["Direct Cremation", "Direct cremation"], ["Burial Plot", "Burial plot"]];
           var lis = cols.map(function (c) { return '<li' + (c[0] === key ? ' class="is-match"' : "") + ">" + c[1] + ": " + esc(rec[c[0]] || "\u2014") + "</li>"; }).join("");
-          box.innerHTML = "<h4>State reference: " + esc(rec.State) + " (ZIP " + esc(info.zip) + ")</h4>" +
-            '<ul class="est-state-list">' + lis + "</ul>" +
-            "<p>These are this site&#39;s 2026 planning estimates for the whole state, from our <a href=\"national-funeral-cost-index.html\">National Funeral Cost Index</a>. They are package totals, not added to the calculator line items, not a funeral-home quote and not official NFDA state figures. The burial plot is listed separately. Cities within a state can cost more or less.</p>";
+          var badge = isSecondary
+            ? '<span class="fca-est-label fca-est-label--secondary">Statewide Editorial Estimate (For Context)</span>'
+            : '<span class="fca-est-label">Statewide Editorial Estimate &mdash; No Local Metro GPL Yet</span>';
+          var zipSuffix = info.zip ? " (ZIP " + esc(info.zip) + ")" : "";
+          var noLocalNote = isSecondary
+            ? ""
+            : ' Want an actual local quote? Use our free <a href="gpl-request-letter.html">FTC Funeral Rule GPL Request Template</a> to request itemized price lists from funeral homes near you.';
+          return '<div class="fca-state-est-box' + (isSecondary ? ' fca-state-est-box--secondary' : '') + '">' +
+            badge +
+            '<h4>Statewide 2026 planning estimate: ' + esc(rec.State) + zipSuffix + '</h4>' +
+            '<ul class="est-state-list">' + lis + '</ul>' +
+            '<p>These are this site&#39;s 2026 editorial planning estimates for the whole state from our <a href="national-funeral-cost-index.html">National Funeral Cost Index</a>&mdash;not a funeral-home quote and not official NFDA state figures. The burial plot is listed separately.' + noLocalNote + '</p>' +
+          '</div>';
+        }
+        function render() {
+          if (!current || !current.info) { box.hidden = true; box.innerHTML = ""; return; }
+          var info = current.info;
+          var rec = current.rec;
+          var gplMatch = current.gplMatch;
+          var hasLocal = !!(gplMatch && gplMatch.tier === "local" && gplMatch.homes && gplMatch.homes.length > 0);
+          zipStateMeta.state = info.abbr || "";
+          zipStateMeta.zip = info.zip || "";
+          zipStateMeta.hasLocalGpl = hasLocal;
+
+          var parts = [];
+          if (hasLocal && window.FuneralZip && window.FuneralZip.renderLocalGplHtml) {
+            /* Display real posted local funeral home prices FIRST */
+            parts.push(window.FuneralZip.renderLocalGplHtml(gplMatch, info.name, info.zip, { maxItems: 6 }));
+            if (current.recLoaded) parts.push(buildStateEstimateHtml(info, rec, true));
+          } else {
+            /* Fall back to clearly labeled state editorial estimates first */
+            if (current.recLoaded) parts.push(buildStateEstimateHtml(info, rec, false));
+            /* Still show state-level posted GPL examples if the state has verified homes */
+            if (gplMatch && gplMatch.tier === "state_examples" && gplMatch.homes && gplMatch.homes.length > 0 && window.FuneralZip && window.FuneralZip.renderLocalGplHtml) {
+              parts.push(window.FuneralZip.renderLocalGplHtml(gplMatch, info.name, info.zip, { maxItems: 4 }));
+            }
+          }
+          if (!parts.length) {
+            box.hidden = true;
+            box.innerHTML = "";
+            return;
+          }
+          box.innerHTML = parts.join("");
           box.hidden = false;
         }
         window.fcaRenderStateBaseline = render;
         function clearZip(msg) {
           current = null;
+          zipStateMeta = { state: "", zip: "", hasLocalGpl: false };
           zipIn.removeAttribute("aria-invalid");
           statusEl.innerHTML = msg || "";
           render();
+        }
+        function runLookupForInfo(FZ, info, regionNote) {
+          current = { info: info, rec: null, gplMatch: null, gplLoaded: false, recLoaded: false };
+          var placeName = info.abbr === "DC" ? "the District of Columbia" : info.name;
+          statusEl.textContent = (info.zip ? "ZIP " + info.zip + " is in " : "Showing ") + placeName + "." + regionNote + " Checking verified local General Price Lists…";
+          FZ.loadLocalGpl(function (gplData) {
+            if (!current || current.info !== info) return;
+            var match = FZ.matchLocalGpl(info.zip || "", info.abbr, gplData);
+            current.gplMatch = match;
+            current.gplLoaded = true;
+            var gplNote = match.tier === "local"
+              ? " Found " + match.localCount + " verified local posted GPL" + (match.localCount === 1 ? "" : "s") + "."
+              : (match.tier === "state_examples"
+                ? " No exact-metro GPL yet; showing statewide estimates + " + match.stateCount + " verified " + info.name + " GPLs."
+                : " No local GPL posted yet; showing clearly labeled statewide estimates.");
+            statusEl.textContent = (info.zip ? "ZIP " + info.zip + " is in " : "State: ") + placeName + "." + regionNote + gplNote;
+            if (info.zip) {
+              var lookupKey = info.zip + "|" + info.abbr;
+              if (lookupKey !== lastTrackedLookupKey) {
+                lastTrackedLookupKey = lookupKey;
+                trackEvent("gpl_lookup", {
+                  zip_prefix: info.zip.slice(0, 3),
+                  state: info.abbr,
+                  matched_homes: match.localCount
+                });
+              }
+            }
+            render();
+          }, function () {
+            if (!current || current.info !== info) return;
+            current.gplLoaded = true;
+            render();
+          });
+          FZ.loadStateIndex(function (data) {
+            if (!current || current.info !== info) return;
+            current.rec = data.byName[info.name] || null;
+            current.recLoaded = true;
+            render();
+          }, function () {
+            if (!current || current.info !== info) return;
+            current.recLoaded = true;
+            render();
+          });
         }
         function handle() {
           var digits = zipIn.value.replace(/\D/g, "");
@@ -256,6 +354,7 @@
             if (zipIn.value.replace(/\D/g, "").slice(0, 5) !== digits.slice(0, 5)) return;
             if (!info.ok) {
               current = null;
+              zipStateMeta = { state: "", zip: "", hasLocalGpl: false };
               zipIn.setAttribute("aria-invalid", "true");
               statusEl.innerHTML = '<span class="est-zip-err">We could not match ZIP ' + esc(info.zip) + " to one of the 50 states. Check the five digits, or choose your region from the list.</span>";
               render(); return;
@@ -269,22 +368,41 @@
               }
               regionNote = " Region set to " + costData[info.region].name + ".";
             }
-            current = { info: info, rec: null };
-            var placeName = info.abbr === "DC" ? "the District of Columbia" : info.name;
-            statusEl.textContent = "ZIP " + info.zip + " is in " + placeName + "." + regionNote;
-            FZ.loadStateIndex(function (data) {
-              if (!current || current.info !== info) return;
-              current.rec = data.byName[info.name] || null;
-              render();
-            }, function () {
-              if (!current || current.info !== info) return;
-              statusEl.textContent = "ZIP " + info.zip + " is in " + placeName + "." + regionNote + " The state table could not load right now.";
-            });
+            runLookupForInfo(FZ, info, regionNote);
           });
         }
         zipIn.addEventListener("input", handle);
         zipIn.addEventListener("change", handle);
         if (serviceSel) serviceSel.addEventListener("change", function () { if (current) render(); });
+
+        /* Hydrate ?zip=XXXXX and/or ?state=XX query params (e.g. from state-page lookup bars) */
+        (function hydrateQueryParams() {
+          var qs = new URLSearchParams(window.location.search || "");
+          var qZip = (qs.get("zip") || "").replace(/\D/g, "").slice(0, 5);
+          var qState = (qs.get("state") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2);
+          if (!qZip && !qState) return;
+          if (qZip.length === 5) {
+            zipIn.value = qZip;
+            handle();
+          } else if (qState.length === 2) {
+            withZip(function (FZ) {
+              var stName = FZ.ABBR_NAME[qState];
+              if (!stName) return;
+              var reg = FZ.STATE_REGION[qState] || null;
+              var regionNote = "";
+              if (reg && regionSel && costData[reg]) {
+                regionSel.value = reg;
+                regionSel.dispatchEvent(new Event("change", { bubbles: true }));
+                regionNote = " Region set to " + costData[reg].name + ".";
+              }
+              runLookupForInfo(FZ, { ok: true, zip: "", abbr: qState, name: stName, region: reg }, regionNote);
+            });
+          }
+          var calcSec = document.getElementById("calculator");
+          if (calcSec && (window.location.hash === "#calculator" || qZip || qState)) {
+            setTimeout(function () { calcSec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+          }
+        })();
       })();
 
       /* Itemized GPL / "Compare a Funeral Home Quote" panel.
@@ -476,6 +594,21 @@
           return badge(d > b * 0.25 ? "high" : "warn", "+" + money(d) + " above " + word);
         }
 
+        var rfTimer = null;
+        var lastRfSig = "";
+        function scheduleRedFlagTrack(flagCount, pricedCount, mode) {
+          var sig = flagCount + "|" + pricedCount + "|" + mode;
+          if (sig === lastRfSig || pricedCount === 0) return;
+          clearTimeout(rfTimer);
+          rfTimer = setTimeout(function () {
+            lastRfSig = sig;
+            trackEvent("red_flag_audit_run", {
+              flags_detected: flagCount,
+              priced_lines: pricedCount,
+              basis: mode
+            });
+          }, 500);
+        }
         function update() {
           if (!built) return;
           var s = state();
@@ -536,6 +669,7 @@
               redFlagsEl.className = "gpl-redflags gpl-redflags--clear";
               redFlagsEl.textContent = "FTC Funeral Rule check: No common pricing red flags detected on the line items entered.";
             }
+            scheduleRedFlagTrack(flags.length, priced, mode);
           }
           summaryEl.innerHTML = '<div class="gpl-summary-grid">' +
             '<div><span class="gpl-summary-label">Your itemized total</span><span class="gpl-summary-value">' + money(tot) + "</span></div>" +
@@ -656,7 +790,7 @@
           return checked ? checked.value : "nonservice";
         }
 
-        function updateBenefits() {
+        function updateBenefits(fromUser) {
           if (!bfOut) return;
           if (bfVetWrap) bfVetWrap.hidden = !(bfVet && bfVet.checked);
           var offset = 0;
@@ -693,11 +827,19 @@
             oopHtml = '<p class="fca-benefit-oop">Potential Local Hardship Relief Available</p>';
           }
           bfOut.innerHTML = oopHtml + '<ul class="fca-benefit-list">' + notes.join("") + '</ul><p class="small muted" style="margin:0.4rem 0 0;">Note: VA and SSA payments are typically reimbursed after application and proof of payment, while county hardship programs generally require approval before signing a funeral contract.</p>';
+          if (fromUser === true) {
+            trackEvent("benefit_screener_complete", {
+              veteran: !!(bfVet && bfVet.checked),
+              ssa: !!(bfSsa && bfSsa.checked),
+              hardship: !!(bfHardship && bfHardship.checked),
+              estimated_offset: offset
+            });
+          }
         }
 
-        window.__fcaUpdateBenefits = updateBenefits;
-        [bfVet, bfSsa, bfHardship].forEach(function (el) { if (el) el.addEventListener("change", updateBenefits); });
-        document.querySelectorAll('input[name="bfVetType"]').forEach(function (r) { r.addEventListener("change", updateBenefits); });
+        window.__fcaUpdateBenefits = function () { updateBenefits(false); };
+        [bfVet, bfSsa, bfHardship].forEach(function (el) { if (el) el.addEventListener("change", function () { updateBenefits(true); }); });
+        document.querySelectorAll('input[name="bfVetType"]').forEach(function (r) { r.addEventListener("change", function () { updateBenefits(true); }); });
 
         function buildShareHash() {
           var p = new URLSearchParams();

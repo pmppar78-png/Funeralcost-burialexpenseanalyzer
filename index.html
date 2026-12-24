@@ -2838,7 +2838,7 @@ img {
       <div class="estimator-controls">
         <div class="estimator-field estimator-field--zip">
           <label for="estZip">ZIP code (optional)</label>
-          <span class="field-hint" id="estZipHint">Sets your region and shows our 2026 estimate for your state. It is not a local funeral-home price.</span>
+          <span class="field-hint" id="estZipHint">Shows real posted local funeral-home General Price Lists where available, plus your region and 2026 state planning estimates.</span>
           <input id="estZip" class="est-zip-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit U.S. ZIP" aria-describedby="estZipHint estZipStatus" />
           <div class="est-zip-status" id="estZipStatus" aria-live="polite"></div>
         </div>
@@ -3769,7 +3769,8 @@ img {
      has loaded and the browser is idle, whichever comes first. */
   (function(){
     var started=false;
-    function start(){ if(started) return; started=true; var s=document.createElement('script'); s.src='calculator.js?v=20261129c'; document.body.appendChild(s); }
+    function start(){ if(started) return; started=true; var s=document.createElement('script'); s.src='calculator.js?v=20261224a'; document.body.appendChild(s); }
+    if(/[?&](zip|state)=/.test(location.search)||location.hash==='#calculator'||location.hash.indexOf('#est=')===0){ start(); }
     var calc=document.getElementById('calculator');
     if(calc && 'IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ io.disconnect(); start(); return; } } },{rootMargin:'400px 0px'});
@@ -3785,7 +3786,7 @@ img {
   // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
   // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
   // Reads each link's address only; it never changes a link.
-  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms'};
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms','everyday-life.sjv.io':'Everyday Life Insurance'};
   function fcaIsAff(a,u,host){
     if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
     if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
@@ -3805,13 +3806,19 @@ img {
     var host=u.hostname.replace(/^www\./,'');
     var txt=(a.textContent||'').trim().substring(0,50);
     if(fcaIsAff(a,u,host)){
-      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
+      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,partner_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
     }else if(a.getAttribute('target')==='_blank'){
       gtag('event','outbound_click',{link_url:u.href,link_domain:host,link_text:txt,page_path:location.pathname,transport_type:'beacon'});
     }
   }
   document.addEventListener('click',fcaLinkClick,true);
   document.addEventListener('auxclick',fcaLinkClick,true);
+  // Track above-the-fold conversion/quote lead CTAs
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-fca-lead-cta]'):null;
+    if(!el)return;
+    gtag('event','lead_cta_click',{state:el.getAttribute('data-fca-state')||'',cta_label:el.getAttribute('data-fca-lead-cta')||(el.textContent||'').trim().substring(0,60),page_path:location.pathname});
+  },true);
   // Track CTA clicks
   document.querySelectorAll('.btn-primary,.cta-banner a,.btn-hero').forEach(function(a){
     a.addEventListener('click',function(){

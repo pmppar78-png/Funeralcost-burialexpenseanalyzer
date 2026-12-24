@@ -173,8 +173,191 @@
     indexPromise.then(cb, function (err) { if (errCb) errCb(err); });
   }
 
+
+  var gplPromise = null;
+  function loadLocalGpl(cb, errCb) {
+    if (!gplPromise) {
+      gplPromise = fetch("/data/local-gpl-2026.json")
+        .then(function (r) { if (!r.ok) throw new Error("gpl " + r.status); return r.json(); });
+      gplPromise.catch(function () { gplPromise = null; });
+    }
+    gplPromise.then(cb, function (err) { if (errCb) errCb(err); });
+  }
+
+  /* Metro ZIP3 clusters so nearby suburbs match their metro's posted GPLs cleanly
+     without falsely claiming a distant city in the same state is local. */
+  var METRO_CLUSTERS = [
+    ["100","101","102","103","104","110","111","112","113","114"], // NYC
+    ["900","902","903","904","905","906","907","908","910","911","912","913","914","915","916"], // Los Angeles
+    ["919","920","921"], // San Diego
+    ["940","941","943","944","945","946","947","948","949"], // SF Bay
+    ["606","607","608","600","601","602","603","604","605"], // Chicago
+    ["770","772","773","774","775"], // Houston
+    ["750","751","752","753","760","761"], // Dallas-Fort Worth
+    ["786","787"], // Austin
+    ["850","851","852","853"], // Phoenix
+    ["021","022","024"], // Boston
+    ["190","191","193","194"], // Philadelphia
+    ["150","151","152"], // Pittsburgh
+    ["330","331","332","333","334"], // Miami / South Florida
+    ["327","328","329"], // Orlando
+    ["335","336","337"], // Tampa Bay
+    ["320","322"], // Jacksonville
+    ["300","301","302","303","305"], // Atlanta
+    ["430","431","432"], // Columbus OH
+    ["440","441","442","443"], // Cleveland / Akron OH
+    ["450","451","452"], // Cincinnati OH
+    ["800","801","802","803","804"], // Denver
+    ["889","890","891"] // Las Vegas
+  ];
+  var ZIP3_CLUSTER = {};
+  METRO_CLUSTERS.forEach(function (arr, idx) {
+    arr.forEach(function (p) { ZIP3_CLUSTER[p] = idx; });
+  });
+
+  function matchLocalGpl(zip, stateAbbr, gplData) {
+    var st = String(stateAbbr || "").toUpperCase();
+    var homes = (gplData && gplData.by_state && gplData.by_state[st]) ? gplData.by_state[st] : [];
+    if (!homes.length) {
+      return { tier: "none", homes: [], localCount: 0, stateCount: 0, stateAbbr: st };
+    }
+    var digits = String(zip || "").replace(/\D/g, "").slice(0, 5);
+    if (digits.length < 5) {
+      return {
+        tier: "state_examples",
+        homes: homes.slice(0, 6).map(function (h) {
+          return { home: h, basis: "Posted GPL in " + h.city + ", " + h.state, score: 500 };
+        }),
+        localCount: 0,
+        stateCount: homes.length,
+        stateAbbr: st
+      };
+    }
+    var z3 = digits.slice(0, 3);
+    var z3Num = parseInt(z3, 10);
+    var z5Num = parseInt(digits, 10);
+    var targetCluster = Object.prototype.hasOwnProperty.call(ZIP3_CLUSTER, z3) ? ZIP3_CLUSTER[z3] : -1;
+    var localMatches = [];
+    var stateMatches = [];
+
+    homes.forEach(function (h) {
+      var hz = String(h.zip || "");
+      var hz3 = String(h.zip3 || (hz ? hz.slice(0, 3) : ""));
+      var hz3Num = hz3 ? parseInt(hz3, 10) : NaN;
+      var hCluster = (hz3 && Object.prototype.hasOwnProperty.call(ZIP3_CLUSTER, hz3)) ? ZIP3_CLUSTER[hz3] : -2;
+
+      if (hz && hz === digits) {
+        localMatches.push({ home: h, basis: "Exact ZIP match (" + h.city + ", " + h.state + ")", score: 0 });
+      } else if (hz3 && hz3 === z3) {
+        var d5 = hz ? Math.abs(parseInt(hz, 10) - z5Num) : 50;
+        localMatches.push({ home: h, basis: "Same ZIP prefix " + z3 + "xx (" + h.city + ", " + h.state + ")", score: 10 + d5 / 100 });
+      } else if (targetCluster >= 0 && hCluster === targetCluster) {
+        var dc = Number.isFinite(hz3Num) ? Math.abs(hz3Num - z3Num) : 3;
+        localMatches.push({ home: h, basis: "Same metro area (" + h.city + ", " + h.state + ")", score: 50 + dc });
+      } else if (Number.isFinite(hz3Num) && Math.abs(hz3Num - z3Num) <= 2) {
+        localMatches.push({ home: h, basis: "Nearby ZIP area (" + h.city + ", " + h.state + ")", score: 80 + Math.abs(hz3Num - z3Num) });
+      } else {
+        stateMatches.push({ home: h, basis: "Same state (" + h.city + ", " + h.state + ")", score: 500 + (Number.isFinite(hz3Num) ? Math.abs(hz3Num - z3Num) : 99) });
+      }
+    });
+
+    function sortFn(a, b) {
+      if (a.score !== b.score) return a.score - b.score;
+      var pa = a.home.direct_cremation_low || 999999;
+      var pb = b.home.direct_cremation_low || 999999;
+      if (pa !== pb) return pa - pb;
+      return a.home.home_name.localeCompare(b.home.home_name);
+    }
+
+    if (localMatches.length > 0) {
+      localMatches.sort(sortFn);
+      return {
+        tier: "local",
+        homes: localMatches.slice(0, 8),
+        localCount: localMatches.length,
+        stateCount: homes.length,
+        stateAbbr: st
+      };
+    }
+    stateMatches.sort(sortFn);
+    return {
+      tier: "state_examples",
+      homes: stateMatches.slice(0, 6),
+      localCount: 0,
+      stateCount: homes.length,
+      stateAbbr: st
+    };
+  }
+
+  function escHtml(t) {
+    return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function fmtMoney(n) {
+    if (n == null || n === "" || isNaN(Number(n))) return "\u2014";
+    return "$" + Math.round(Number(n)).toLocaleString("en-US");
+  }
+
+  function renderLocalGplHtml(match, stateName, zip, opts) {
+    opts = opts || {};
+    var maxItems = opts.maxItems || 6;
+    var items = (match && match.homes) ? match.homes.slice(0, maxItems) : [];
+    if (!items.length) return "";
+    var isLocal = match.tier === "local";
+    var badgeText = isLocal
+      ? "\u2713 " + match.localCount + " Real Local GPL" + (match.localCount === 1 ? "" : "s") + " Matched" + (zip ? " near ZIP " + escHtml(zip) : "")
+      : match.stateCount + " Verified Posted GPL" + (match.stateCount === 1 ? "" : "s") + " in " + escHtml(stateName || match.stateAbbr);
+    var heading = isLocal
+      ? "Real Posted Local Funeral Home Prices (" + escHtml(items[0].home.city) + ", " + escHtml(match.stateAbbr) + ")"
+      : "Verified Posted Funeral Home Prices Elsewhere in " + escHtml(stateName || match.stateAbbr);
+    var intro = isLocal
+      ? "Actual General Price Lists published by local funeral homes, verified directly from each provider\u2019s posted price list."
+      : "We don\u2019t yet have a posted General Price List in your exact ZIP prefix, so we\u2019re showing statewide estimates above plus verified posted GPLs from " + escHtml(stateName || match.stateAbbr) + " funeral homes below for real-world comparison.";
+
+    var cards = items.map(function (m) {
+      var h = m.home;
+      var dcText = h.direct_cremation || (h.direct_cremation_low ? fmtMoney(h.direct_cremation_low) : "See GPL");
+      var basicText = h.basic_services ? fmtMoney(h.basic_services) : "See GPL";
+      var tradOrIbLabel = h.traditional_funeral ? "Traditional Full-Service" : "Immediate Burial";
+      var tradOrIbText = h.traditional_funeral || h.immediate_burial || "See GPL";
+      var dateBits = [];
+      if (h.verified_date) dateBits.push("Verified " + escHtml(h.verified_date));
+      if (h.gpl_effective) dateBits.push("GPL eff. " + escHtml(h.gpl_effective));
+      return '<div class="fca-gpl-card">' +
+        '<div class="fca-gpl-card-head">' +
+          '<div class="fca-gpl-home-wrap">' +
+            '<strong class="fca-gpl-home-name">' + escHtml(h.home_name) + '</strong>' +
+            '<span class="fca-gpl-home-loc">' + escHtml(h.city) + ', ' + escHtml(h.state) + (h.zip ? ' ' + escHtml(h.zip) : '') + '</span>' +
+          '</div>' +
+          '<span class="fca-gpl-basis">' + escHtml(m.basis) + '</span>' +
+        '</div>' +
+        '<div class="fca-gpl-prices">' +
+          '<div class="fca-gpl-price-cell"><span class="fca-gpl-price-lbl">Direct Cremation</span><span class="fca-gpl-price-val">' + escHtml(dcText) + '</span></div>' +
+          '<div class="fca-gpl-price-cell"><span class="fca-gpl-price-lbl">Basic Services Fee</span><span class="fca-gpl-price-val">' + escHtml(basicText) + '</span></div>' +
+          '<div class="fca-gpl-price-cell"><span class="fca-gpl-price-lbl">' + tradOrIbLabel + '</span><span class="fca-gpl-price-val">' + escHtml(tradOrIbText) + '</span></div>' +
+        '</div>' +
+        '<div class="fca-gpl-card-foot">' +
+          '<span class="fca-gpl-meta">' + (dateBits.length ? dateBits.join(" \u00b7 ") : "Posted General Price List") + '</span>' +
+          '<a class="fca-gpl-source-link" href="' + escHtml(h.source_url) + '" target="_blank" rel="noopener noreferrer">View Posted GPL &rarr;</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    return '<div class="fca-gpl-results ' + (isLocal ? 'fca-gpl-results--local' : 'fca-gpl-results--state') + '">' +
+      '<div class="fca-gpl-results-top">' +
+        '<span class="fca-gpl-badge ' + (isLocal ? 'fca-gpl-badge--verified' : 'fca-gpl-badge--state') + '">' + badgeText + '</span>' +
+        '<h4 class="fca-gpl-heading">' + heading + '</h4>' +
+        '<p class="fca-gpl-sub">' + intro + '</p>' +
+      '</div>' +
+      '<div class="fca-gpl-grid">' + cards + '</div>' +
+    '</div>';
+  }
+
   window.FuneralZip = {
     ABBR_NAME: ABBR_NAME, STATE_REGION: STATE_REGION, zipToAbbr: zipToAbbr,
-    parseCsv: parseCsv, lookupZipState: lookupZipState, loadStateIndex: loadStateIndex
+    parseCsv: parseCsv, lookupZipState: lookupZipState, loadStateIndex: loadStateIndex,
+    loadLocalGpl: loadLocalGpl, matchLocalGpl: matchLocalGpl, renderLocalGplHtml: renderLocalGplHtml
   };
 })();

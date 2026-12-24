@@ -1,3 +1,16 @@
+/* Affiliate brand names used for GA4 affiliate_click / lead_cta_click reporting.
+   Pages carry the same map inline; this copy keeps the names in one place for the retired chat script.
+   Link clicks themselves are tracked by each page's delegated listener, which sends partner_domain. */
+var FCA_AFFILIATE_BRANDS = {
+  "titancasket.com": "Titan Casket",
+  "amazon.com": "Amazon",
+  "cremationclub.sjv.io": "Cremation Club",
+  "everyday-life.sjv.io": "Everyday Life Insurance",
+  "trustandwill.sjv.io": "Trust & Will",
+  "uslegalforms.sjv.io": "US Legal Forms",
+  "partingstone.sjv.io": "Parting Stone"
+};
+
 /* ============================================================
    Chat Frontend — AI Funeral Cost Expert
    Handles conversation, typing indicator, linkify, and UI
@@ -357,6 +370,12 @@ function getManagedConversation() {
 var isSending = false;
 
 async function sendMessage(message) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "chat_submit", {
+      page_path: window.location.pathname,
+      message_length: String(message || "").length
+    });
+  }
   if (isSending) return;
   isSending = true;
 

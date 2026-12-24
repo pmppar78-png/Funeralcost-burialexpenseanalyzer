@@ -1174,6 +1174,70 @@ img {
         <div class="stat-box"><span class="stat-number">$3,180</span><span class="stat-label">Avg. Casket (in the service)</span></div>
       </div>
 
+      <section class="fca-state-zip-bar" data-state-abbr="CA" data-state-name="California" aria-label="Check California local funeral home General Price Lists by ZIP code">
+        <div class="fca-state-zip-head">
+          <h2 class="fca-state-zip-title">Find Posted California Burial Price Lists Near Your ZIP</h2>
+        </div>
+        <p class="fca-state-zip-sub">Check your California ZIP code against verified price lists that funeral homes publish, focusing on nearby providers, or jump to the full itemized California burial calculator.</p>
+        <form class="fca-state-zip-form" novalidate>
+          <label class="sr-only" for="fcaZip-CA-burial">California 5-digit ZIP code</label>
+          <input id="fcaZip-CA-burial" class="fca-state-zip-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g., 90012" />
+          <button type="submit" class="fca-state-zip-btn" data-fca-lead-cta="zip_gpl_lookup" data-fca-state="CA">Check Local GPLs</button>
+          <a class="fca-state-zip-jump" href="/?state=CA#calculator" data-fca-lead-cta="open_state_calculator" data-fca-state="CA">Open Full California Calculator &rarr;</a>
+        </form>
+        <div class="fca-state-zip-status" aria-live="polite"></div>
+        <div class="fca-state-zip-preview" hidden></div>
+      </section>
+
+      <section class="fca-compare-module" aria-label="Compare real funeral and planning options in California">
+        <div class="fca-compare-head">
+          <h2 class="fca-compare-title">Compare Real Options in California</h2>
+          <p class="fca-compare-disc"><strong>Affiliate disclosure:</strong> Some California partner links appear in this box, and using them may earn us a commission; your price does not change, as our affiliate disclosure explains. Read our <a href="affiliate-disclosure.html">affiliate disclosure</a>.</p>
+        </div>
+        <div class="fca-compare-grid">
+          <div class="fca-compare-card">
+            <div>
+              <strong>Direct Cremation Membership</strong>
+              <p>See direct cremation membership pricing and pre-planning options side by side, useful context for California families even when burial is planned.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="cremation_club" data-fca-state="CA">Compare Cremation Club &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Burial &amp; Final Expense Insurance Quotes</strong>
+              <p>Look at burial insurance and final expense quotes that could help cover California burial costs.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="everyday_life" data-fca-state="CA">Compare Everyday Life Insurance &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Buy a Casket Online (FTC Protected)</strong>
+              <p>California families can buy a casket online, and the FTC Funeral Rule requires the funeral home to accept it without a handling fee.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://titancasket.com/?rfsn=9394527.96e3a1" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Titan Casket" data-fca-lead-cta="titan_casket" data-fca-state="CA">Browse Titan Casket Prices &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Wills, Trusts &amp; Final Wishes</strong>
+              <p>An online estate plan can record where and how you want to be buried in California, sparing relatives difficult guesswork.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://trustandwill.sjv.io/ZV7zyR" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Trust &amp; Will" data-fca-lead-cta="trust_and_will" data-fca-state="CA">Explore Trust &amp; Will &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>California Estate &amp; Planning Forms</strong>
+              <p>California residents can download ready-made advance directive, power of attorney and burial planning forms.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://uslegalforms.sjv.io/Pz54QQ" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="US Legal Forms" data-fca-lead-cta="us_legal_forms" data-fca-state="CA">View US Legal Forms &rarr;</a>
+          </div>
+        </div>
+        <div class="fca-lead-slot" data-fca-lead-slot="state-local-quotes" data-state="CA">
+          <div class="fca-lead-slot-copy"><strong>Need written burial prices from more than one California provider?</strong> Use the free request letter to ask two or three California funeral homes for an itemized General Price List, which federal rules entitle you to receive.</div>
+          <a class="fca-lead-slot-btn" href="gpl-request-letter.html" data-fca-lead-cta="gpl_request_letter" data-fca-state="CA">Get Free GPL Request Letter &rarr;</a>
+        </div>
+      </section>
+
+
       <div class="methodology-note" id="quick-answer">
         <p><strong>Quick answer:</strong> A traditional burial in California typically totals <strong>$20,980 to $25,480</strong> on our 2026 estimates: about $10,600 for the funeral service and a plot around $5,200, then the vault, opening and closing, and a marker. A simpler burial costs far less:</p>
         <ul>
@@ -1422,7 +1486,7 @@ img {
   // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
   // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
   // Reads each link's address only; it never changes a link.
-  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms'};
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms','everyday-life.sjv.io':'Everyday Life Insurance'};
   function fcaIsAff(a,u,host){
     if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
     if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
@@ -1442,7 +1506,7 @@ img {
     var host=u.hostname.replace(/^www\./,'');
     var txt=(a.textContent||'').trim().substring(0,50);
     if(fcaIsAff(a,u,host)){
-      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
+      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,partner_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
     }else if(a.getAttribute('target')==='_blank'){
       gtag('event','outbound_click',{link_url:u.href,link_domain:host,link_text:txt,page_path:location.pathname,transport_type:'beacon'});
     }
@@ -1469,5 +1533,6 @@ img {
   });
 })();
   </script>
+  <script src="state-zip-bar.js?v=20261224a" defer></script>
 </body>
 </html>

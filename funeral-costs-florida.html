@@ -1263,6 +1263,70 @@ img {
         <div class="stat-box"><span class="stat-number">62%</span><span class="stat-label">Est. Cremation Rate</span></div>
       </div>
 
+      <section class="fca-state-zip-bar" data-state-abbr="FL" data-state-name="Florida" aria-label="Check Florida local funeral home General Price Lists by ZIP code">
+        <div class="fca-state-zip-head">
+          <h2 class="fca-state-zip-title">Look Up Posted Florida Funeral Home Price Lists by ZIP</h2>
+        </div>
+        <p class="fca-state-zip-sub">Type a Florida ZIP and this tool searches our verified collection of General Price Lists that local funeral homes publish online, then links you to the full itemized Florida calculator.</p>
+        <form class="fca-state-zip-form" novalidate>
+          <label class="sr-only" for="fcaZip-FL-funeral">Florida 5-digit ZIP code</label>
+          <input id="fcaZip-FL-funeral" class="fca-state-zip-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g., 33101" />
+          <button type="submit" class="fca-state-zip-btn" data-fca-lead-cta="zip_gpl_lookup" data-fca-state="FL">Check Local GPLs</button>
+          <a class="fca-state-zip-jump" href="/?state=FL#calculator" data-fca-lead-cta="open_state_calculator" data-fca-state="FL">Open Full Florida Calculator &rarr;</a>
+        </form>
+        <div class="fca-state-zip-status" aria-live="polite"></div>
+        <div class="fca-state-zip-preview" hidden></div>
+      </section>
+
+      <section class="fca-compare-module" aria-label="Compare real funeral and planning options in Florida">
+        <div class="fca-compare-head">
+          <h2 class="fca-compare-title">Compare Real Options in Florida</h2>
+          <p class="fca-compare-disc"><strong>Affiliate disclosure:</strong> Some buttons here take you to partner companies, and Funeral Cost Analyzer may receive a commission if you sign up, at no extra cost to you. Read our <a href="affiliate-disclosure.html">affiliate disclosure</a>.</p>
+        </div>
+        <div class="fca-compare-grid">
+          <div class="fca-compare-card">
+            <div>
+              <strong>Direct Cremation Membership</strong>
+              <p>Thinking about cremation in Florida? See how a direct cremation membership handles pricing and planning ahead before you phone local funeral homes.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="cremation_club" data-fca-state="FL">Compare Cremation Club &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Burial &amp; Final Expense Life Insurance</strong>
+              <p>Everyday Life lets Florida shoppers compare burial and final expense life insurance quotes that may help cover a funeral.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="everyday_life" data-fca-state="FL">Compare Everyday Life Insurance &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Buy a Casket Online (FTC Protected)</strong>
+              <p>Federal rules protect Florida families who buy a casket online or from another retailer: the funeral home has to accept it and cannot add a handling charge.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://titancasket.com/?rfsn=9394527.96e3a1" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Titan Casket" data-fca-lead-cta="titan_casket" data-fca-state="FL">Browse Titan Casket Prices &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Wills, Trusts &amp; Final Wishes</strong>
+              <p>Florida families can write down funeral, cremation or burial wishes and estate plans online, so relatives are not left guessing later.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://trustandwill.sjv.io/ZV7zyR" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="Trust &amp; Will" data-fca-lead-cta="trust_and_will" data-fca-state="FL">Explore Trust &amp; Will &rarr;</a>
+          </div>
+          <div class="fca-compare-card">
+            <div>
+              <strong>Florida Estate &amp; Planning Forms</strong>
+              <p>Need Florida paperwork? Advance directive, power of attorney and funeral planning templates are ready to download and fill in.</p>
+            </div>
+            <a class="fca-compare-cta" href="https://uslegalforms.sjv.io/Pz54QQ" target="_blank" rel="sponsored nofollow noopener noreferrer" data-brand="US Legal Forms" data-fca-lead-cta="us_legal_forms" data-fca-state="FL">View US Legal Forms &rarr;</a>
+          </div>
+        </div>
+        <div class="fca-lead-slot" data-fca-lead-slot="state-local-quotes" data-state="FL">
+          <div class="fca-lead-slot-copy"><strong>Calling around Florida funeral homes for prices?</strong> Our free request template, based on the FTC Funeral Rule, helps you gather itemized written quotes from two or three providers and compare them side by side.</div>
+          <a class="fca-lead-slot-btn" href="gpl-request-letter.html" data-fca-lead-cta="gpl_request_letter" data-fca-state="FL">Get Free GPL Request Letter &rarr;</a>
+        </div>
+      </section>
+
+
       
 
       <h2 id="cost-breakdown">Florida Funeral Charges, Line by Line</h2>
@@ -1468,7 +1532,7 @@ img {
   // Track affiliate and outbound link clicks (one delegated listener, 2026-12-06).
   // Catches left, ctrl/cmd and middle clicks, and links added after load such as AI guide answers.
   // Reads each link's address only; it never changes a link.
-  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms'};
+  var fcaBrands={'titancasket.com':'Titan Casket','amazon.com':'Amazon','lawdepot.com':'LawDepot','pulvisurns.com':'Pulvis Art Urns','cremationclub.sjv.io':'Cremation Club','partingstone.sjv.io':'Parting Stone','rocketlawyer.onepath.io':'Rocket Lawyer','trustandwill.sjv.io':'Trust & Will','uslegalforms.sjv.io':'US Legal Forms','everyday-life.sjv.io':'Everyday Life Insurance'};
   function fcaIsAff(a,u,host){
     if((a.getAttribute('rel')||'').indexOf('sponsored')>-1)return true;
     if(/(^|\.)(sjv\.io|onepath\.io)$/.test(host))return true;
@@ -1488,7 +1552,7 @@ img {
     var host=u.hostname.replace(/^www\./,'');
     var txt=(a.textContent||'').trim().substring(0,50);
     if(fcaIsAff(a,u,host)){
-      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
+      gtag('event','affiliate_click',{link_url:u.href,link_domain:host,partner_domain:host,link_text:txt,partner:u.hostname,brand:a.getAttribute('data-brand')||fcaBrands[host]||host,page_path:location.pathname,transport_type:'beacon'});
     }else if(a.getAttribute('target')==='_blank'){
       gtag('event','outbound_click',{link_url:u.href,link_domain:host,link_text:txt,page_path:location.pathname,transport_type:'beacon'});
     }
@@ -1515,5 +1579,6 @@ img {
   });
 })();
   </script>
+  <script src="state-zip-bar.js?v=20261224a" defer></script>
 </body>
 </html>
