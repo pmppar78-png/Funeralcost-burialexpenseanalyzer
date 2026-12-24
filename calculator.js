@@ -207,7 +207,7 @@
         '<p class="fca-lower-cost-disc"><strong>Disclosure:</strong> Partner links below are clearly marked; we may earn a commission at no extra cost to you (<a href="affiliate-disclosure.html">affiliate disclosure</a>). Our printable binder is our own optional $24 PDF.</p>' +
         '<div class="fca-lower-cost-grid">' +
           primaryCard +
-          '<div class="fca-lower-cost-item"><div><strong>Final Expense Life Insurance</strong><span>Compare burial and final-expense life insurance quotes to help protect your family.</span></div><a class="fca-lower-cost-link" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="calc_everyday_life">Compare Everyday Life &rarr;</a></div>' +
+          '<div class="fca-lower-cost-item"><div><strong>Final Expense Life Insurance</strong><span>Compare burial and final-expense life insurance quotes to help protect your family.</span></div><a class="fca-lower-cost-link" href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored noopener noreferrer" data-brand="Everyday Life Insurance" data-fca-lead-cta="calc_everyday_life">Everyday Life Quotes &rarr;</a></div>' +
           '<div class="fca-lower-cost-item"><div><strong>2026 Planning Binder ($24 PDF)</strong><span>16-page printable binder with FTC phone scripts, 3-provider GPL worksheet &amp; fee audit.</span></div><a class="fca-lower-cost-link fca-lower-cost-link--binder" href="funeral-planning-binder.html" data-fca-binder-cta="calc_lower_cost">View Planning Binder &rarr;</a></div>' +
         '</div>';
       lowerBox.hidden = false;

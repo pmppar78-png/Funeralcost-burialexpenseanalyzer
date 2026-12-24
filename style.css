@@ -5883,3 +5883,19 @@ figure.data-chart img.chart-narrow {
 }
 
 .fca-compare-card .fca-compare-desc{margin:.35rem 0 0;font-size:.84rem;color:var(--warm-600,#4b5563);line-height:1.45}
+
+/* chat.html Helpful Next-Step Tools strip (also kept in <style id="chat-audit-ui">) */
+.fca-chat-resources{margin:.95rem 0 1rem;padding:.85rem 1.05rem;background:#f8f6f0;border:1px solid #e3dac6;border-radius:10px}
+.fca-chat-resources-title{margin:0 0 .5rem;font-size:.88rem;font-weight:700;color:#1b2a3a;letter-spacing:.01em}
+.fca-chat-resources-links{display:flex;flex-wrap:wrap;gap:.55rem}
+.fca-chat-res-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;font-weight:600;color:#1b2a3a;background:#fff;border:1px solid #d5dde5;border-radius:7px;padding:.45rem .8rem;text-decoration:none}
+.fca-chat-res-link:hover{border-color:#1b2a3a;background:#f0f4f8}
+.fca-chat-res-link--binder{background:#fdf7ea;border-color:#c59638}
+.fca-chat-res-link--binder:hover{background:#f5e7c7}
+
+/* ESG-139 audit polish: compare-box title top spacing; calculator Lower This Cost buttons stay one line on desktop */
+.fca-compare-module .fca-compare-title { margin-top: 0; }
+#estLowerCostBox .fca-lower-cost-link { white-space: nowrap; }
+@media (max-width: 420px) {
+  #estLowerCostBox .fca-lower-cost-link { white-space: normal; }
+}
