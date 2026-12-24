@@ -189,7 +189,7 @@ export default async (req, context) => {
 
   if (!apiResponse.ok) {
     let diag = "";
-    try { diag = "up=" + apiResponse.status + " " + ((await apiResponse.text()) || "").slice(0, 600); } catch (e) { diag = "readerr " + String(e && e.message); }
+    try { diag = "up=" + apiResponse.status + " " + JSON.stringify(parsed).slice(0, 600); } catch (e) { diag = "readerr " + String(e && e.message); }
     const dres = reply(
       apiResponse.status,
       "I'm having trouble reaching the AI service right now. " +
