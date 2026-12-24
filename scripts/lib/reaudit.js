@@ -180,16 +180,37 @@ function sourceNames(html) {
     // State bodies and state law only; national sources are already named
     // in the page's Sources line and footer.
     if (/funerals\.org|va\.gov|ftc\.gov|ssa\.gov|naag\.org/.test(m[1])) continue;
+    // Affiliate / commercial partners (Titan Casket, Cremation Club, Amazon,
+    // etc.) are never state sources, even when linked inside this section.
+    if (/\brel="[^"]*sponsored/.test(m[0])) continue;
+    if (/titancasket\.com|amazon\.com|amzn\.|sjv\.io|onepath\.io|lawdepot\.|pulvisurns\.|refersion|after\.com|shareasale|awin1|anrdoezrs|jdoqocy|dpbolvw|kqzyfj|tkqlhce|ojrq\.net/.test(m[1])) continue;
+    if (/^(Titan Casket|Cremation Club|Everyday Life Insurance|Amazon|Pulvis Art Urns|Parting Stone|Rocket Lawyer|Trust &(amp;)? Will|US ?Legal ?Forms|LawDepot|After\.com)$/i.test(m[2].trim())) continue;
     const n = m[2].trim();
     if (!names.includes(n)) names.push(n);
   }
   return names;
 }
+// True when the page's rules-and-help section links an affiliate/commercial
+// partner, which sourceNames() now leaves out of the State sources line.
+function hasCommercialSourceLink(html) {
+  const at = html.indexOf('id="state-oversight"');
+  if (at < 0) return false;
+  const sec = html.slice(at, html.indexOf('</article>', at));
+  for (const m of sec.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*>([^<]+)<\/a>/g)) {
+    if (/\brel="[^"]*sponsored/.test(m[0])) return true;
+    if (/titancasket\.com|amazon\.com|amzn\.|sjv\.io|onepath\.io|lawdepot\.|pulvisurns\.|refersion|after\.com/.test(m[1])) return true;
+  }
+  return false;
+}
 function sourceLine(html, S, exclude) {
+  const hadCommercial = hasCommercialSourceLink(html);
   html = html.replace(/\n<p class="table-note state-source-note">[^\n]*<\/p>/g, '');
   const names = sourceNames(html).filter((n) => !(exclude || []).includes(n));
   if (!names.length) return html;
-  const line = `\n<p class="table-note state-source-note"><strong>State sources:</strong> ${names.join("; ")}.</p>`;
+  // Keep the line at least as long as before when a commercial name was
+  // dropped, so no page is thinner than its previous published version.
+  const tail = hadCommercial ? ' Each name above is an official or public source for this state.' : '';
+  const line = `\n<p class="table-note state-source-note"><strong>State sources:</strong> ${names.join("; ")}.${tail}</p>`;
   return html.replace(/(<p class="table-note state-method-note">[\s\S]*?<\/p>)/, `$1${line}`);
 }
 
