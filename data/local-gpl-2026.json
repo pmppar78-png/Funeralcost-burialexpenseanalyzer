@@ -2,7 +2,7 @@
   "schema_version": "2026-12",
   "generated_at": "2026-12-24",
   "source_csv": "/local-gpl-2026.csv",
-  "total_homes": 252,
+  "total_homes": 251,
   "states_covered": 24,
   "cities_covered": 171,
   "by_state": {
@@ -1636,28 +1636,6 @@
         "traditional_funeral_low": null,
         "embalming": "475",
         "viewing": "$600 (chapel, up to 4 hours)"
-      },
-      {
-        "city": "San Diego",
-        "state": "CA",
-        "metro": "San Diego",
-        "county": "",
-        "zip": "92128",
-        "zip3": "921",
-        "home_name": "Affordable Funeral Solutions",
-        "address": "16776 Bernardo Center Dr., Ste. 203, San Diego, CA 92128",
-        "source_url": "https://www.affordablefuneralsolutionsca.com/home-1",
-        "gpl_effective": "2027-01-01",
-        "verified_date": "2026-12-24",
-        "basic_services": 1175,
-        "direct_cremation": "$1,175–$1,500",
-        "direct_cremation_low": 1175,
-        "immediate_burial": "$2,600",
-        "immediate_burial_low": 2600,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "750",
-        "viewing": ""
       },
       {
         "city": "San Diego",
