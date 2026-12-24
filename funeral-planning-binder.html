@@ -85,7 +85,7 @@
     "@type": "Offer",
     "priceCurrency": "USD",
     "price": "24.00",
-    "availability": "https://schema.org/PreOrder",
+    "availability": "https://schema.org/InStock",
     "url": "https://funeralcostanalyzer.com/funeral-planning-binder.html"
   }
 }
@@ -200,12 +200,12 @@
         <span class="binder-price-note">One-time purchase &bull; Instant US-Letter PDF download &bull; Print unlimited copies for your household &bull; 30-day no-hassle refund</span>
       </div>
       <div>
-        <button type="button" class="binder-cta-btn" id="fcaBinderCheckoutBtn" data-checkout-url="" data-provider="lemonsqueezy" data-price-usd="24">
+        <a class="binder-cta-btn" id="fcaBinderCheckoutBtn" href="https://mournwise.gumroad.com/l/funeral-planning-binder" target="_blank" rel="noopener" data-checkout-url="https://mournwise.gumroad.com/l/funeral-planning-binder" data-provider="gumroad" data-price-usd="24">
           Get the 16-Page Printable Binder ($24) &rarr;
-        </button>
+        </a>
       </div>
-      <div class="binder-status-box" id="fcaBinderCheckoutNotice" hidden role="status" aria-live="polite">
-        <strong>Checkout opening shortly:</strong> Our secure Lemon Squeezy instant-download checkout is finishing final payout activation. Email <a href="mailto:contact@funeralcostanalyzer.com?subject=Estate%20%26%20Funeral%20Planning%20Binder%20%28%2424%20PDF%29%20Release%20Notice">contact@funeralcostanalyzer.com</a> with &ldquo;Binder Notice&rdquo; to receive the live download link the moment checkout opens, or use our free <a href="index.html#calculator">Funeral Cost Calculator</a> and <a href="funeral-planning-checklist-printable.html">free printable checklist</a> right away.
+      <div class="binder-status-box" id="fcaBinderCheckoutNotice" role="note">
+        <strong>Secure checkout is open:</strong> Tap either gold button to open our Gumroad checkout in a new tab, where you can buy the 16-page Estate &amp; Funeral Cost Planning Binder for a one-time $24. Gumroad, a trusted checkout provider used by independent creators, processes your payment securely, and Funeral Cost Analyzer never sees or stores your card details. Your instant PDF download link appears on the confirmation screen and is emailed to the address you enter at checkout, so you can print the US-Letter pages right away or save them for later. No account or subscription is required. Every purchase includes our 30-day refund guarantee: if the binder does not help your family organize quotes or documents, email <a href="mailto:contact@funeralcostanalyzer.com?subject=Estate%20%26%20Funeral%20Planning%20Binder%20%28%2424%20PDF%29%20Refund">contact@funeralcostanalyzer.com</a> with your order receipt for a full refund. If you would rather start with free help, use our free <a href="index.html#calculator">Funeral Cost Calculator</a> and <a href="funeral-planning-checklist-printable.html">free printable checklist</a> right away.
       </div>
     </section>
 
@@ -291,9 +291,9 @@
         </div>
       </div>
       <div style="margin:1.25rem 0;">
-        <button type="button" class="binder-cta-btn" id="fcaBinderCheckoutBtnBottom" data-checkout-url="" data-provider="lemonsqueezy" data-price-usd="24">
+        <a class="binder-cta-btn" id="fcaBinderCheckoutBtnBottom" href="https://mournwise.gumroad.com/l/funeral-planning-binder" target="_blank" rel="noopener" data-checkout-url="https://mournwise.gumroad.com/l/funeral-planning-binder" data-provider="gumroad" data-price-usd="24">
           Download the 2026 Planning Binder &mdash; $24 &rarr;
-        </button>
+        </a>
       </div>
       <p class="small muted">Primary sources cited inside the binder: <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener noreferrer">FTC Funeral Rule (16 CFR Part 453)</a>, <a href="https://www.va.gov/burials-memorials/" target="_blank" rel="noopener noreferrer">U.S. Department of Veterans Affairs Burial Benefits</a>, and <a href="https://www.ssa.gov/survivor" target="_blank" rel="noopener noreferrer">Social Security Administration Survivor Benefits</a>. Educational resource only; not legal, tax, or financial advice.</p>
     </section>
@@ -321,14 +321,13 @@
 </main>
 <script id="fca-binder-checkout-config">
 (function () {
-  // Single-source checkout config: swap checkoutUrl to the live Lemon Squeezy (or Gumroad backup) URL once payout is connected.
+  // Single-source checkout config: live Gumroad checkout for the $24 Estate & Funeral Cost Planning Binder (activated Dec 24, 2026).
   window.FCA_BINDER_CHECKOUT_CONFIG = {
-    provider: "lemonsqueezy",
-    backupProvider: "gumroad",
+    provider: "gumroad",
     productName: "Estate & Funeral Cost Planning Binder (2026 Printable PDF)",
     priceUsd: 24,
     currency: "USD",
-    checkoutUrl: ""
+    checkoutUrl: "https://mournwise.gumroad.com/l/funeral-planning-binder"
   };
 
   function track(name, params) {
@@ -337,36 +336,40 @@
     }
   }
 
+  // The buttons are real <a href> links to Gumroad, so the browser opens checkout natively
+  // (reliable on phones, no popup blocker, works even if this script fails). This handler only records GA4 events.
   function handleCheckoutClick(btn) {
     var cfg = window.FCA_BINDER_CHECKOUT_CONFIG;
-    var url = (cfg.checkoutUrl || btn.getAttribute("data-checkout-url") || "").trim();
+    var url = (cfg.checkoutUrl || btn.getAttribute("data-checkout-url") || btn.getAttribute("href") || "").trim();
     track("binder_cta_click", {
       provider: cfg.provider,
       price_usd: cfg.priceUsd,
       checkout_live: Boolean(url),
-      button_id: btn.id || "binder_cta"
+      button_id: btn.id || "binder_cta",
+      transport_type: "beacon"
     });
     if (url) {
       track("begin_checkout", {
         currency: cfg.currency,
         value: cfg.priceUsd,
-        items: [{ item_id: "fca-planning-binder-2026", item_name: cfg.productName, price: cfg.priceUsd, quantity: 1 }]
+        items: [{ item_id: "fca-planning-binder-2026", item_name: cfg.productName, price: cfg.priceUsd, quantity: 1 }],
+        transport_type: "beacon"
       });
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    var notice = document.getElementById("fcaBinderCheckoutNotice");
-    if (notice) {
-      notice.hidden = false;
-      notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      // Safety net: if the link target were ever missing, go to checkout in the same tab.
+      if (!btn.getAttribute("href")) {
+        window.location.href = url;
+      }
     }
   }
 
   ["fcaBinderCheckoutBtn", "fcaBinderCheckoutBtnBottom"].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
-    if (window.FCA_BINDER_CHECKOUT_CONFIG.checkoutUrl) {
-      el.setAttribute("data-checkout-url", window.FCA_BINDER_CHECKOUT_CONFIG.checkoutUrl);
+    var cfgUrl = window.FCA_BINDER_CHECKOUT_CONFIG.checkoutUrl;
+    if (cfgUrl) {
+      el.setAttribute("data-checkout-url", cfgUrl);
+      el.setAttribute("data-provider", window.FCA_BINDER_CHECKOUT_CONFIG.provider);
+      if (el.tagName === "A") el.setAttribute("href", cfgUrl);
     }
     el.addEventListener("click", function () { handleCheckoutClick(el); });
   });
