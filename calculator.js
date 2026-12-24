@@ -200,7 +200,7 @@
     if (lowerBox) {
       var isCremation = (service === "direct-cremation" || service === "cremation-service" || service === "memorial-only");
       var primaryCard = isCremation
-        ? '<div class="fca-lower-cost-item"><div><strong>Direct Cremation Membership</strong><span>Compare pre-need direct cremation pricing and planning options with Cremation Club.</span></div><a class="fca-lower-cost-link" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="calc_cremation_club">Compare Cremation Club &rarr;</a></div>'
+        ? '<div class="fca-lower-cost-item"><div><strong>Direct Cremation Membership</strong><span>Compare pre-need direct cremation pricing and planning options with Cremation Club.</span></div><a class="fca-lower-cost-link" href="https://cremationclub.sjv.io/QY1P4Y" target="_blank" rel="sponsored noopener noreferrer" data-brand="Cremation Club" data-fca-lead-cta="calc_cremation_club">Cremation Club Plans &rarr;</a></div>'
         : '<div class="fca-lower-cost-item"><div><strong>Save on a Third-Party Casket</strong><span>FTC rules require funeral homes to accept an outside casket with $0 handling fee.</span></div><a class="fca-lower-cost-link" href="https://titancasket.com/?rfsn=9394527.96e3a1" target="_blank" rel="sponsored noopener noreferrer" data-brand="Titan Casket" data-fca-lead-cta="calc_titan_casket">Browse Titan Casket &rarr;</a></div>';
       lowerBox.innerHTML =
         '<div class="fca-lower-cost-head"><h4 class="fca-lower-cost-title">Lower This Cost</h4></div>' +
