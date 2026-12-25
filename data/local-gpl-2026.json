@@ -755,7 +755,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": ""
+        "viewing": "$500"
       },
       {
         "city": "Bishop",
@@ -1151,7 +1151,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "650",
-        "viewing": ""
+        "viewing": "$350"
       },
       {
         "city": "Escondido",
@@ -2141,7 +2141,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "535",
-        "viewing": ""
+        "viewing": "$700"
       },
       {
         "city": "Pittsburg",
@@ -2185,7 +2185,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "775",
-        "viewing": ""
+        "viewing": "$610"
       },
       {
         "city": "Quincy",
@@ -2955,7 +2955,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "700",
-        "viewing": ""
+        "viewing": "$600"
       },
       {
         "city": "Santa Barbara",
@@ -3285,7 +3285,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "700",
-        "viewing": ""
+        "viewing": "$600"
       },
       {
         "city": "Tehachapi",
@@ -3483,7 +3483,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": ""
+        "viewing": "$425"
       },
       {
         "city": "Vista",
@@ -3815,7 +3815,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "700",
-        "viewing": ""
+        "viewing": "$500"
       },
       {
         "city": "Huntley",
@@ -4367,7 +4367,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "900",
-        "viewing": ""
+        "viewing": "$1,000"
       },
       {
         "city": "Houston",
@@ -4919,7 +4919,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": ""
+        "viewing": "$400"
       },
       {
         "city": "Sun City",
@@ -5141,7 +5141,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
-        "viewing": ""
+        "viewing": "$795"
       },
       {
         "city": "Methuen",
@@ -5273,7 +5273,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "640",
-        "viewing": ""
+        "viewing": "$500"
       },
       {
         "city": "Worcester",
@@ -5761,7 +5761,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": ""
+        "viewing": "$595"
       },
       {
         "city": "Clewiston",
@@ -6179,7 +6179,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": ""
+        "viewing": "$400"
       },
       {
         "city": "Naples",
@@ -7127,7 +7127,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "950",
-        "viewing": ""
+        "viewing": "$350"
       },
       {
         "city": "Grand Junction",
@@ -7283,7 +7283,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": ""
+        "viewing": "$600"
       },
       {
         "city": "Las Vegas",
@@ -8055,7 +8055,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "585",
-        "viewing": ""
+        "viewing": "$515"
       },
       {
         "city": "Toledo",
@@ -8189,7 +8189,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1095",
-        "viewing": ""
+        "viewing": "$595"
       },
       {
         "city": "Bluffton",
@@ -9429,7 +9429,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "930",
-        "viewing": ""
+        "viewing": "$850"
       },
       {
         "city": "Milwaukee",
@@ -9695,7 +9695,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
-        "viewing": ""
+        "viewing": "$400"
       },
       {
         "city": "Everett",
@@ -10027,7 +10027,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "650",
-        "viewing": ""
+        "viewing": "$250"
       },
       {
         "city": "St. Peters",
@@ -10317,7 +10317,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": ""
+        "viewing": "$590"
       }
     ],
     "TN": [
@@ -10385,7 +10385,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "600",
-        "viewing": ""
+        "viewing": "$600"
       },
       {
         "city": "Franklin",
@@ -10407,7 +10407,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$500"
       },
       {
         "city": "Nashville",
@@ -10741,7 +10741,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "700",
-        "viewing": ""
+        "viewing": "$525"
       },
       {
         "city": "Franklin",
@@ -10785,7 +10785,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$395"
       },
       {
         "city": "Huntersville",
@@ -10939,7 +10939,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$495"
       },
       {
         "city": "Tryon",
@@ -10961,7 +10961,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": ""
+        "viewing": "$400"
       }
     ],
     "HI": [
@@ -11251,7 +11251,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "900",
-        "viewing": ""
+        "viewing": "$995"
       },
       {
         "city": "Richmond",
@@ -11851,7 +11851,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$595"
       },
       {
         "city": "Albuquerque",
@@ -11873,7 +11873,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$595"
       },
       {
         "city": "Socorro",
@@ -12235,7 +12235,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
-        "viewing": ""
+        "viewing": "$875"
       },
       {
         "city": "Charlestown",
@@ -12345,7 +12345,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "850",
-        "viewing": ""
+        "viewing": "$300"
       },
       {
         "city": "Mooresville",
@@ -12477,7 +12477,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "745",
-        "viewing": ""
+        "viewing": "$495"
       }
     ],
     "AR": [
@@ -12701,7 +12701,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$450"
       },
       {
         "city": "Twin Falls",
@@ -12723,7 +12723,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "500",
-        "viewing": ""
+        "viewing": "$300"
       }
     ],
     "CT": [
@@ -13105,7 +13105,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "595",
-        "viewing": ""
+        "viewing": "$350"
       },
       {
         "city": "Bixby",
@@ -13713,7 +13713,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": ""
+        "viewing": "$895"
       },
       {
         "city": "Westerly",
