@@ -2,9 +2,9 @@
   "schema_version": "2026-12",
   "generated_at": "2026-12-25",
   "source_csv": "/local-gpl-2026.csv",
-  "total_homes": 1323,
+  "total_homes": 1260,
   "states_covered": 50,
-  "cities_covered": 938,
+  "cities_covered": 896,
   "by_state": {
     "NY": [
       {
@@ -72,28 +72,6 @@
         "traditional_funeral_low": null,
         "embalming": "695",
         "viewing": ""
-      },
-      {
-        "city": "Castleton-On-Hudson",
-        "state": "NY",
-        "metro": "Castleton-On-Hudson",
-        "county": "",
-        "zip": "12033",
-        "zip3": "120",
-        "home_name": "Castleton Funeral Home",
-        "address": "59 Seaman Ave., Castleton-On-Hudson, NY 12033",
-        "source_url": "https://irp.cdn-website.com/b886853a/files/uploaded/Castleton+GPL+OCT-1-26+.pdf",
-        "gpl_effective": "2026-10-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 705,
-        "direct_cremation": "$2,845",
-        "direct_cremation_low": 2845,
-        "immediate_burial": "2995",
-        "immediate_burial_low": 2995,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "620",
-        "viewing": "250"
       },
       {
         "city": "Colonie",
@@ -184,28 +162,6 @@
         "viewing": "$200"
       },
       {
-        "city": "Fulton",
-        "state": "NY",
-        "metro": "Fulton",
-        "county": "",
-        "zip": "13069",
-        "zip3": "130",
-        "home_name": "Foster Funeral Home",
-        "address": "910 Fay Street, Fulton, NY 13069",
-        "source_url": "https://irp.cdn-website.com/7d14ac6e/files/uploaded/GPL+November+3-+2026.pdf",
-        "gpl_effective": "2026-11-03",
-        "verified_date": "2026-12-25",
-        "basic_services": 2565,
-        "direct_cremation": "$2,700",
-        "direct_cremation_low": 2700,
-        "immediate_burial": "3325",
-        "immediate_burial_low": 3325,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "795",
-        "viewing": "360"
-      },
-      {
         "city": "Herkimer",
         "state": "NY",
         "metro": "Herkimer",
@@ -226,28 +182,6 @@
         "traditional_funeral_low": null,
         "embalming": "425",
         "viewing": "$410"
-      },
-      {
-        "city": "Hyde Park",
-        "state": "NY",
-        "metro": "Hyde Park",
-        "county": "",
-        "zip": "12538",
-        "zip3": "125",
-        "home_name": "Sweet's Funeral Home",
-        "address": "4365 Albany Post Road, Hyde Park, NY 12538",
-        "source_url": "https://irp.cdn-website.com/34f9f9cb/files/uploaded/SFH+2025+General+Price+List+-+MASTER+%28for+Website%29.pdf",
-        "gpl_effective": "2025-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 3590,
-        "direct_cremation": "$3,590",
-        "direct_cremation_low": 3590,
-        "immediate_burial": "5560",
-        "immediate_burial_low": 5560,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "775",
-        "viewing": "90"
       },
       {
         "city": "Ilion",
@@ -514,28 +448,6 @@
         "viewing": ""
       },
       {
-        "city": "Rensselaer",
-        "state": "NY",
-        "metro": "Rensselaer",
-        "county": "",
-        "zip": "12144",
-        "zip3": "121",
-        "home_name": "W.J. Lyons Jr. Funeral Home",
-        "address": "1700 Washington Avenue, Rensselaer, NY 12144",
-        "source_url": "https://irp.cdn-website.com/32ff248e/files/uploaded/Lyon0726List+Updated+Price+List+%281%29+%281%29.pdf",
-        "gpl_effective": "2026-08-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 400,
-        "direct_cremation": "$2,445",
-        "direct_cremation_low": 2445,
-        "immediate_burial": "2995",
-        "immediate_burial_low": 2995,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "795",
-        "viewing": "375"
-      },
-      {
         "city": "Rochester",
         "state": "NY",
         "metro": "Rochester",
@@ -710,28 +622,6 @@
         "traditional_funeral_low": null,
         "embalming": "",
         "viewing": ""
-      },
-      {
-        "city": "Wellsville",
-        "state": "NY",
-        "metro": "Wellsville",
-        "county": "",
-        "zip": "14895",
-        "zip3": "148",
-        "home_name": "Olney Foust Funeral Homes & Crematory",
-        "address": "34 West State Street, Wellsville, NY 14895",
-        "source_url": "https://irp.cdn-website.com/3d293332/files/uploaded/2025+NY+GPL.pdf",
-        "gpl_effective": "2025-08-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2200,
-        "direct_cremation": "$2,500",
-        "direct_cremation_low": 2500,
-        "immediate_burial": "2400",
-        "immediate_burial_low": 2400,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "800",
-        "viewing": "100"
       }
     ],
     "CA": [
@@ -901,15 +791,15 @@
         "source_url": "https://www.happytrailsfuneralparlor.com/_files/ugd/ae7822_c7480936b97a402fb16956700960fcc6.pdf",
         "gpl_effective": "2026-04-13",
         "verified_date": "2026-12-25",
-        "basic_services": 375,
+        "basic_services": 475,
         "direct_cremation": "$975",
         "direct_cremation_low": 975,
-        "immediate_burial": "2050",
-        "immediate_burial_low": 2050,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "475",
-        "viewing": "1000"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Apple Valley",
@@ -1018,8 +908,8 @@
         "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "495",
-        "viewing": "3495"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Bakersfield",
@@ -1086,28 +976,6 @@
         "traditional_funeral_low": null,
         "embalming": "595",
         "viewing": "$495"
-      },
-      {
-        "city": "Bakersfield",
-        "state": "CA",
-        "metro": "Bakersfield",
-        "county": "",
-        "zip": "93301",
-        "zip3": "933",
-        "home_name": "Bakersfield Funeral Home",
-        "address": "3125 19th St, Bakersfield, CA 93301",
-        "source_url": "https://www.bakersfieldfuneralhome.com/_files/ugd/0475ef_266a0093919742dfba439cd96ddb64b2.pdf",
-        "gpl_effective": "2026-08-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 3790,
-        "direct_cremation": "$1,495–$1,555",
-        "direct_cremation_low": 1495,
-        "immediate_burial": "$2,595",
-        "immediate_burial_low": 2595,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "695",
-        "viewing": "$400"
       },
       {
         "city": "Bakersfield",
@@ -1322,8 +1190,8 @@
         "basic_services": 1650,
         "direct_cremation": "$965–$980",
         "direct_cremation_low": 965,
-        "immediate_burial": "$1,834–$5,012",
-        "immediate_burial_low": 1834,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "490",
@@ -1436,30 +1304,8 @@
         "immediate_burial_low": 2595,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "300",
+        "embalming": "",
         "viewing": "400"
-      },
-      {
-        "city": "Cathedral City",
-        "state": "CA",
-        "metro": "Cathedral City",
-        "county": "",
-        "zip": "92234",
-        "zip3": "922",
-        "home_name": "Smart Cremation",
-        "address": "68703 Perez Rd., Building A, Cathedral City, CA 92234",
-        "source_url": "https://www.smartcremation.com/wp-content/uploads/2025/12/CA-GPL-01.12.2026.pdf",
-        "gpl_effective": "2026-01-12",
-        "verified_date": "2026-12-25",
-        "basic_services": 2251,
-        "direct_cremation": "$1,600",
-        "direct_cremation_low": 1600,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1800",
-        "viewing": ""
       },
       {
         "city": "Cathedral City",
@@ -1652,12 +1498,12 @@
         "basic_services": 2900,
         "direct_cremation": "$1,900",
         "direct_cremation_low": 1900,
-        "immediate_burial": "1600",
-        "immediate_burial_low": 1600,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "950",
-        "viewing": "2400"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Concord",
@@ -1679,7 +1525,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "850",
-        "viewing": "$2,400"
+        "viewing": ""
       },
       {
         "city": "Concord",
@@ -2078,28 +1924,6 @@
         "viewing": ""
       },
       {
-        "city": "Gilroy",
-        "state": "CA",
-        "metro": "Gilroy",
-        "county": "",
-        "zip": "95020",
-        "zip3": "950",
-        "home_name": "Habing Family Funeral Home",
-        "address": "129 4th St., Gilroy, CA 95020",
-        "source_url": "https://irp.cdn-website.com/620bdc60/files/uploaded/CURRENT+GENERAL+PRICE+LIST+1.15.2026.pdf",
-        "gpl_effective": "2026-01-15",
-        "verified_date": "2026-12-25",
-        "basic_services": 3140,
-        "direct_cremation": "$2,734",
-        "direct_cremation_low": 2734,
-        "immediate_burial": "$4,140",
-        "immediate_burial_low": 4140,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "705",
-        "viewing": "$2,250"
-      },
-      {
         "city": "Glendale",
         "state": "CA",
         "metro": "Glendale",
@@ -2361,7 +2185,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "495",
-        "viewing": "$395"
+        "viewing": ""
       },
       {
         "city": "Ladera Ranch",
@@ -2405,7 +2229,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
-        "viewing": "350"
+        "viewing": "$995"
       },
       {
         "city": "Lake Elsinore",
@@ -2560,28 +2384,6 @@
         "traditional_funeral_low": null,
         "embalming": "",
         "viewing": "$400"
-      },
-      {
-        "city": "Long Beach",
-        "state": "CA",
-        "metro": "Long Beach",
-        "county": "",
-        "zip": "90814",
-        "zip3": "908",
-        "home_name": "Vida Eterna Funeral Home",
-        "address": "668 Obispo Ave., Long Beach, CA 90814",
-        "source_url": "https://irp.cdn-website.com/c2adcc0f/files/uploaded/_Final+GPL+%282%29.pdf",
-        "gpl_effective": "2025-12-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 1595,
-        "direct_cremation": "$1,680",
-        "direct_cremation_low": 1680,
-        "immediate_burial": "2595",
-        "immediate_burial_low": 2595,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1725",
-        "viewing": "795"
       },
       {
         "city": "Long Beach",
@@ -2845,7 +2647,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "735",
-        "viewing": "$825"
+        "viewing": ""
       },
       {
         "city": "Los Angeles",
@@ -2914,72 +2716,6 @@
         "viewing": "Chapel use $395"
       },
       {
-        "city": "Madera",
-        "state": "CA",
-        "metro": "Madera",
-        "county": "",
-        "zip": "93637",
-        "zip3": "936",
-        "home_name": "Belmont Memorial Park",
-        "address": "1121 Roberts Avenue, Madera, CA 93637",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/7d83565e-5a26-41d6-9945-a3ab744a71f1/4c600659-521f-43a0-85f6-c4163fd6e4a2.pdf",
-        "gpl_effective": "2025-11-07",
-        "verified_date": "2026-12-25",
-        "basic_services": 4865,
-        "direct_cremation": "$3,460",
-        "direct_cremation_low": 3460,
-        "immediate_burial": "4770",
-        "immediate_burial_low": 4770,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "895",
-        "viewing": "150"
-      },
-      {
-        "city": "Manteca",
-        "state": "CA",
-        "metro": "Manteca",
-        "county": "",
-        "zip": "95337",
-        "zip3": "953",
-        "home_name": "P.L. Fry & Son Funeral Home",
-        "address": "290 NORTH UNION ROAD *, Manteca, CA 95337",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/PLFryandSonFuneralHome/GPL-UPD1.pdf",
-        "gpl_effective": "2026-06-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 475,
-        "direct_cremation": "$2,595–$3,390",
-        "direct_cremation_low": 2595,
-        "immediate_burial": "$2,375–$30,495",
-        "immediate_burial_low": 2375,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "995",
-        "viewing": "$300"
-      },
-      {
-        "city": "Mcfarland",
-        "state": "CA",
-        "metro": "Mcfarland",
-        "county": "",
-        "zip": "93250",
-        "zip3": "932",
-        "home_name": "McFarland Family Funeral Home",
-        "address": "425 W. Perkins Ave, McFarland, CA 93250",
-        "source_url": "https://www.mcfarlandfamilyfuneralhome.com/_files/ugd/0475ef_f2bd9aa821b94b02a9f783fb703e5f54.pdf",
-        "gpl_effective": "2026-08-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 3790,
-        "direct_cremation": "$1,495–$1,555",
-        "direct_cremation_low": 1495,
-        "immediate_burial": "$2,595",
-        "immediate_burial_low": 2595,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "695",
-        "viewing": "$400"
-      },
-      {
         "city": "Menlo Park",
         "state": "CA",
         "metro": "Menlo Park",
@@ -3021,7 +2757,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "600",
-        "viewing": "$300"
+        "viewing": ""
       },
       {
         "city": "Modesto",
@@ -3086,8 +2822,8 @@
         "immediate_burial_low": 2495,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "600",
-        "viewing": "225"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Monterey",
@@ -3145,7 +2881,7 @@
         "source_url": "https://img1.wsimg.com/blobby/go/d9a73a3f-ef6f-49ec-8697-45cb3765241a/GPL_Dearly%20Beloved_2025-a700245.pdf",
         "gpl_effective": "2025-08-01",
         "verified_date": "2026-12-25",
-        "basic_services": 1395,
+        "basic_services": 1000,
         "direct_cremation": "$995",
         "direct_cremation_low": 995,
         "immediate_burial": "$1,500–$4,778",
@@ -3153,7 +2889,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "600",
-        "viewing": "$2,995"
+        "viewing": ""
       },
       {
         "city": "Napa",
@@ -3285,7 +3021,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "750",
-        "viewing": "$250"
+        "viewing": ""
       },
       {
         "city": "Oakland",
@@ -3365,14 +3101,14 @@
         "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/3825bffe-67c0-41f6-8644-418727992e80/45c94252-2c78-4606-bb6e-ce8370c28b97.pdf",
         "gpl_effective": "2026-11-23",
         "verified_date": "2026-12-25",
-        "basic_services": 500,
+        "basic_services": 2795,
         "direct_cremation": "$2,295",
         "direct_cremation_low": 2295,
-        "immediate_burial": "$2,000",
-        "immediate_burial_low": 2000,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "350",
+        "embalming": "",
         "viewing": "$495"
       },
       {
@@ -3417,7 +3153,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "450",
-        "viewing": "$3,000"
+        "viewing": ""
       },
       {
         "city": "Orange",
@@ -3725,7 +3461,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "725",
-        "viewing": "$300"
+        "viewing": "$275"
       },
       {
         "city": "Porterville",
@@ -4399,14 +4135,14 @@
         "source_url": "https://irp.cdn-website.com/bb2f467e/files/uploaded/CCCB+GPL+09-04.pdf",
         "gpl_effective": "2025-09-04",
         "verified_date": "2026-12-25",
-        "basic_services": 1500,
+        "basic_services": 1100,
         "direct_cremation": "$1,295",
         "direct_cremation_low": 1295,
         "immediate_burial": "$3,495",
         "immediate_burial_low": 3495,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "750",
+        "embalming": "",
         "viewing": "$500"
       },
       {
@@ -4583,7 +4319,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "635",
-        "viewing": "425"
+        "viewing": ""
       },
       {
         "city": "San Francisco",
@@ -4693,7 +4429,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1000",
-        "viewing": "$3,535"
+        "viewing": ""
       },
       {
         "city": "San Jose",
@@ -5136,28 +4872,6 @@
         "viewing": "$415"
       },
       {
-        "city": "Santa Rosa",
-        "state": "CA",
-        "metro": "Santa Rosa",
-        "county": "",
-        "zip": "95405",
-        "zip3": "954",
-        "home_name": "Daniels Chapel of the Roses",
-        "address": "1225 Sonoma Ave, Santa Rosa, CA 95405",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/DanielsChapeloftheRoses/Daniel%20chapel%20gpl.pdf",
-        "gpl_effective": "2025-07-13",
-        "verified_date": "2026-12-25",
-        "basic_services": 2725,
-        "direct_cremation": "$2,545",
-        "direct_cremation_low": 2545,
-        "immediate_burial": "3500",
-        "immediate_burial_low": 3500,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "800",
-        "viewing": "450"
-      },
-      {
         "city": "Saratoga",
         "state": "CA",
         "metro": "Saratoga",
@@ -5222,28 +4936,6 @@
         "traditional_funeral_low": null,
         "embalming": "595",
         "viewing": "$400"
-      },
-      {
-        "city": "Simi Valley",
-        "state": "CA",
-        "metro": "Simi Valley",
-        "county": "",
-        "zip": "93065",
-        "zip3": "930",
-        "home_name": "Reardon Simi Valley Funeral Home",
-        "address": "2636 Sycamore Drive, Simi Valley, CA 93065",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/ReardonSimiValleyFuneralHome/General%20Price%20List%20Effective%20Jan%2027%202025%20-%20Reardon%20Simi%20Valley%20Funeral%20Home.pdf",
-        "gpl_effective": "2025-01-27",
-        "verified_date": "2026-12-25",
-        "basic_services": 445,
-        "direct_cremation": "$2,465–$5,960",
-        "direct_cremation_low": 2465,
-        "immediate_burial": "$2,695",
-        "immediate_burial_low": 2695,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "475",
-        "viewing": "$395"
       },
       {
         "city": "Sonoma",
@@ -5565,15 +5257,15 @@
         "source_url": "https://allenmortuary.com/wp-content/uploads/2026/07/GPL-Lay-out-07-01-2026.pdf",
         "gpl_effective": "2025-07-01",
         "verified_date": "2026-12-25",
-        "basic_services": 595,
-        "direct_cremation": "$795",
-        "direct_cremation_low": 795,
+        "basic_services": 2495,
+        "direct_cremation": "$1,995",
+        "direct_cremation_low": 1995,
         "immediate_burial": "3680",
         "immediate_burial_low": 3680,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "250",
-        "viewing": "2895"
+        "embalming": "",
+        "viewing": "$395"
       },
       {
         "city": "Upland",
@@ -5595,7 +5287,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "",
-        "viewing": "$495"
+        "viewing": ""
       },
       {
         "city": "Vacaville",
@@ -5684,28 +5376,6 @@
         "traditional_funeral_low": null,
         "embalming": "525",
         "viewing": ""
-      },
-      {
-        "city": "Van Nuys",
-        "state": "CA",
-        "metro": "Van Nuys",
-        "county": "",
-        "zip": "91401",
-        "zip3": "914",
-        "home_name": "Angeleno Mortuary",
-        "address": "5948 Van Nuys Boulevard, Van Nuys, CA 91401",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/a7a996a6-6030-45b4-8cc6-98932f0bf860/047c7da9-8099-417b-8afa-be0a0cd63bcf.pdf",
-        "gpl_effective": "2025-01-27",
-        "verified_date": "2026-12-25",
-        "basic_services": 380,
-        "direct_cremation": "$2,355–$7,025",
-        "direct_cremation_low": 2355,
-        "immediate_burial": "$2,790",
-        "immediate_burial_low": 2790,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "350",
-        "viewing": "$395"
       },
       {
         "city": "Ventura",
@@ -5807,7 +5477,7 @@
         "source_url": "https://irp.cdn-website.com/dfb7e64f/files/uploaded/GPL+2026.pdf",
         "gpl_effective": "2026-01-19",
         "verified_date": "2026-12-25",
-        "basic_services": 375,
+        "basic_services": 2000,
         "direct_cremation": "$1,560",
         "direct_cremation_low": 1560,
         "immediate_burial": "2675",
@@ -5815,29 +5485,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "550",
-        "viewing": "2295"
-      },
-      {
-        "city": "West Sacramento",
-        "state": "CA",
-        "metro": "West Sacramento",
-        "county": "",
-        "zip": "95691",
-        "zip3": "956",
-        "home_name": "River Cities Funeral",
-        "address": "910 Soule Street, West Sacramento, CA 95691",
-        "source_url": "https://rivercitiesfuneralchapel.com/services/current_gpl.pdf",
-        "gpl_effective": "2026-05-18",
-        "verified_date": "2026-12-25",
-        "basic_services": 1595,
-        "direct_cremation": "$1,625–$1,850",
-        "direct_cremation_low": 1625,
-        "immediate_burial": "$3,085",
-        "immediate_burial_low": 3085,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "$495"
+        "viewing": "$900"
       },
       {
         "city": "Whittier",
@@ -6235,7 +5883,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "950",
-        "viewing": "70"
+        "viewing": ""
       },
       {
         "city": "Dixon",
@@ -6590,28 +6238,6 @@
         "viewing": "$750"
       },
       {
-        "city": "Oak Brook",
-        "state": "IL",
-        "metro": "Oak Brook",
-        "county": "",
-        "zip": "60523",
-        "zip3": "605",
-        "home_name": "After Cremation IL1",
-        "address": "1415 West 22nd Street, Oak Brook, IL 60523",
-        "source_url": "https://cdn.after.com/files/gpl/gpl_il1.pdf",
-        "gpl_effective": "2026-12-13",
-        "verified_date": "2026-12-25",
-        "basic_services": 1295,
-        "direct_cremation": "$1,295",
-        "direct_cremation_low": 1295,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "300"
-      },
-      {
         "city": "Palatine",
         "state": "IL",
         "metro": "Palatine",
@@ -6645,14 +6271,14 @@
         "source_url": "https://cdn.f1connect.net/cdn/13505D-5TQ/gpl/Kennedy%20and%20Sons%20Funeral%20Directors%20PC%20GPL.pdf",
         "gpl_effective": "2025-01-01",
         "verified_date": "2026-12-25",
-        "basic_services": 5750,
+        "basic_services": 2750,
         "direct_cremation": "$3,500",
         "direct_cremation_low": 3500,
         "immediate_burial": "",
         "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "450",
+        "embalming": "",
         "viewing": "450"
       },
       {
@@ -7007,7 +6633,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "700",
-        "viewing": "$100"
+        "viewing": ""
       },
       {
         "city": "Bryan",
@@ -7096,28 +6722,6 @@
         "traditional_funeral_low": null,
         "embalming": "",
         "viewing": ""
-      },
-      {
-        "city": "Conroe",
-        "state": "TX",
-        "metro": "Conroe",
-        "county": "",
-        "zip": "77301",
-        "zip3": "773",
-        "home_name": "The Meadow Memorials",
-        "address": "501 E Davis Street, Conroe, TX 77301",
-        "source_url": "https://cdn.prod.website-files.com/65b3cf2b987e0c48cf09d9bb/6970e874ff842be2f92fb5a3_f3a37a052cc503c2c563f74f7895c26c_TX%20GPL%20%2810_16_26%29.pdf",
-        "gpl_effective": "2026-11-23",
-        "verified_date": "2026-12-25",
-        "basic_services": 2500,
-        "direct_cremation": "$995–$1,295",
-        "direct_cremation_low": 995,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1000",
-        "viewing": "$600"
       },
       {
         "city": "Cooper",
@@ -7272,28 +6876,6 @@
         "traditional_funeral_low": null,
         "embalming": "1095",
         "viewing": "$595 (first 2 hours)"
-      },
-      {
-        "city": "Dallas",
-        "state": "TX",
-        "metro": "Dallas",
-        "county": "",
-        "zip": "75234",
-        "zip3": "752",
-        "home_name": "North Dallas Funeral Home",
-        "address": "2710 VALLEY VIEW LANE, Dallas, TX 75234",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/NorthDallasFuneralHome/NDFH-GPL-2026.pdf",
-        "gpl_effective": "2026-02-23",
-        "verified_date": "2026-12-25",
-        "basic_services": 3995,
-        "direct_cremation": "$2,395–$3,695",
-        "direct_cremation_low": 2395,
-        "immediate_burial": "$6,775",
-        "immediate_burial_low": 6775,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1495",
-        "viewing": "$695"
       },
       {
         "city": "Denton",
@@ -7516,28 +7098,6 @@
         "viewing": "$250"
       },
       {
-        "city": "Hallettsville",
-        "state": "TX",
-        "metro": "Hallettsville",
-        "county": "",
-        "zip": "77964",
-        "zip3": "779",
-        "home_name": "Kubena Funeral Home",
-        "address": "507 South Main Street, Hallettsville, TX 77964",
-        "source_url": "https://irp.cdn-website.com/3814bac9/files/uploaded/General+Price+List+1+January+2026+%28gold%29.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 3000,
-        "direct_cremation": "$2,400",
-        "direct_cremation_low": 2400,
-        "immediate_burial": "$2,500",
-        "immediate_burial_low": 2500,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "850",
-        "viewing": "$365"
-      },
-      {
         "city": "Haltom City",
         "state": "TX",
         "metro": "Haltom City",
@@ -7645,7 +7205,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1790",
-        "viewing": "$895"
+        "viewing": ""
       },
       {
         "city": "Houston",
@@ -7711,7 +7271,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "750",
-        "viewing": "$250"
+        "viewing": ""
       },
       {
         "city": "Houston",
@@ -7846,28 +7406,6 @@
         "viewing": "$75"
       },
       {
-        "city": "Kilgore",
-        "state": "TX",
-        "metro": "Kilgore",
-        "county": "",
-        "zip": "75662",
-        "zip3": "756",
-        "home_name": "Rader Funeral Home",
-        "address": "401 N. Martin St., Kilgore, TX 75662",
-        "source_url": "https://irp.cdn-website.com/4a03aecd/files/uploaded/Cremation+Services+Price+List+January+1-+2026.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 7895,
-        "direct_cremation": "$3,445",
-        "direct_cremation_low": 3445,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "$1,795"
-      },
-      {
         "city": "Kingwood",
         "state": "TX",
         "metro": "Kingwood",
@@ -7975,7 +7513,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
-        "viewing": "200"
+        "viewing": ""
       },
       {
         "city": "Mansfield",
@@ -8044,28 +7582,6 @@
         "viewing": "$550"
       },
       {
-        "city": "Mineral Wells",
-        "state": "TX",
-        "metro": "Mineral Wells",
-        "county": "",
-        "zip": "76067",
-        "zip3": "760",
-        "home_name": "Bumgardner Funeral Home",
-        "address": "302 West Hubbard Street, Mineral Wells, TX 76067",
-        "source_url": "https://irp.cdn-website.com/0279b68c/files/uploaded/Baum+Carlock+Bumgardner+Combined+Price+List+November+1-+2025+.pdf",
-        "gpl_effective": "2025-11-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 4220,
-        "direct_cremation": "$3,155",
-        "direct_cremation_low": 3155,
-        "immediate_burial": "2855",
-        "immediate_burial_low": 2855,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "425",
-        "viewing": "200"
-      },
-      {
         "city": "Normangee",
         "state": "TX",
         "metro": "Normangee",
@@ -8128,7 +7644,7 @@
         "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "1245",
+        "embalming": "",
         "viewing": "$400"
       },
       {
@@ -8198,28 +7714,6 @@
         "viewing": "$400"
       },
       {
-        "city": "Pleasanton",
-        "state": "TX",
-        "metro": "Pleasanton",
-        "county": "",
-        "zip": "78064",
-        "zip3": "780",
-        "home_name": "Hurley Funeral Home",
-        "address": "118 West Oaklawn Road, Pleasanton, TX 78064",
-        "source_url": "https://irp.cdn-website.com/99b999f1/files/uploaded/Hurley+Funeral+Home+-+2026+GPL.pdf",
-        "gpl_effective": "2026-07-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2850,
-        "direct_cremation": "$2,900",
-        "direct_cremation_low": 2900,
-        "immediate_burial": "3300",
-        "immediate_burial_low": 3300,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "995",
-        "viewing": "475"
-      },
-      {
         "city": "Richardson",
         "state": "TX",
         "metro": "Richardson",
@@ -8275,7 +7769,7 @@
         "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/HeartofTexasCremations/GPL%20May%204.pdf",
         "gpl_effective": "2025-05-04",
         "verified_date": "2026-12-25",
-        "basic_services": 695,
+        "basic_services": 145,
         "direct_cremation": "$695",
         "direct_cremation_low": 695,
         "immediate_burial": "",
@@ -8283,7 +7777,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "825",
-        "viewing": "$150"
+        "viewing": ""
       },
       {
         "city": "San Antonio",
@@ -8370,7 +7864,7 @@
         "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "750",
+        "embalming": "700",
         "viewing": "200"
       },
       {
@@ -8385,7 +7879,7 @@
         "source_url": "https://irp.cdn-website.com/a0938ef2/files/uploaded/General+Price+List+for+Website+10-25.pdf",
         "gpl_effective": "2025-10-02",
         "verified_date": "2026-12-25",
-        "basic_services": 5485,
+        "basic_services": 3095,
         "direct_cremation": "$1,495",
         "direct_cremation_low": 1495,
         "immediate_burial": "$3,745",
@@ -8393,7 +7887,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": "$100"
+        "viewing": ""
       },
       {
         "city": "Tyler",
@@ -8416,28 +7910,6 @@
         "traditional_funeral_low": null,
         "embalming": "700",
         "viewing": "400"
-      },
-      {
-        "city": "Tyler",
-        "state": "TX",
-        "metro": "Tyler",
-        "county": "",
-        "zip": "75703",
-        "zip3": "757",
-        "home_name": "Stewart Family Funeral Home",
-        "address": "7525 Old Jacksonville Highway, Tyler, TX 75703",
-        "source_url": "https://cdn.f1connect.net/cdn/10970D-HS0/gpl/Stewart%20Family%20Funeral%20Home%20GPL.pdf",
-        "gpl_effective": "2026-03-25",
-        "verified_date": "2026-12-25",
-        "basic_services": 5495,
-        "direct_cremation": "$4,700–$4,850",
-        "direct_cremation_low": 4700,
-        "immediate_burial": "$6,005",
-        "immediate_burial_low": 6005,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1295",
-        "viewing": "$500"
       },
       {
         "city": "Waco",
@@ -8539,14 +8011,14 @@
         "source_url": "https://irp.cdn-website.com/2b70e2a8/files/uploaded/GPL_11232026.pdf",
         "gpl_effective": "2026-11-23",
         "verified_date": "2026-12-25",
-        "basic_services": 2595,
+        "basic_services": 2995,
         "direct_cremation": "$2,595",
         "direct_cremation_low": 2595,
         "immediate_burial": "3745",
         "immediate_burial_low": 3745,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "725",
+        "embalming": "",
         "viewing": "325"
       },
       {
@@ -8704,28 +8176,6 @@
         "traditional_funeral_low": null,
         "embalming": "350",
         "viewing": "400"
-      },
-      {
-        "city": "Cottonwood",
-        "state": "AZ",
-        "metro": "Cottonwood",
-        "county": "",
-        "zip": "86326",
-        "zip3": "863",
-        "home_name": "Bueler Funeral Home",
-        "address": "255 S. Sixth Street, Cottonwood, AZ 86326",
-        "source_url": "https://s3.amazonaws.com/CFSV2/fileuploads/11524/GeneralPriceListNEW412025.pdf",
-        "gpl_effective": "2025-04-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 3650,
-        "direct_cremation": "$1,700",
-        "direct_cremation_low": 1700,
-        "immediate_burial": "2800",
-        "immediate_burial_low": 2800,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1750",
-        "viewing": "3300"
       },
       {
         "city": "Gilbert",
@@ -9006,8 +8456,8 @@
         "basic_services": 885,
         "direct_cremation": "$975–$1,825",
         "direct_cremation_low": 975,
-        "immediate_burial": "$975",
-        "immediate_burial_low": 975,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "",
@@ -9034,28 +8484,6 @@
         "traditional_funeral_low": null,
         "embalming": "Not offered",
         "viewing": "$395 (identification viewing)"
-      },
-      {
-        "city": "Phoenix",
-        "state": "AZ",
-        "metro": "Phoenix",
-        "county": "",
-        "zip": "85016",
-        "zip3": "850",
-        "home_name": "The Meadow Memorials",
-        "address": "2345 East Thomas Road, Suite 90, Phoenix, AZ 85016",
-        "source_url": "https://cdn.prod.website-files.com/65b3cf2b987e0c48cf09d9bb/69cd4704bc0e5d1d5ce62212_4230304653af6fadde5c61a6f1f5a800_AZ%20Meadow%20GPL%20%285_26_26%29.pdf",
-        "gpl_effective": "2026-11-23",
-        "verified_date": "2026-12-25",
-        "basic_services": 2500,
-        "direct_cremation": "$995–$1,295",
-        "direct_cremation_low": 995,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "$600"
       },
       {
         "city": "Phoenix",
@@ -9289,14 +8717,14 @@
         "source_url": "https://irp.cdn-website.com/0142dda5/files/uploaded/MENKE_GPL_January_1_2025_with_cover_page.pdf",
         "gpl_effective": "2025-01-01",
         "verified_date": "2026-12-25",
-        "basic_services": 3695,
+        "basic_services": 3095,
         "direct_cremation": "$2,695–$7,995",
         "direct_cremation_low": 2695,
         "immediate_burial": "$2,995–$11,095",
         "immediate_burial_low": 2995,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "300",
+        "embalming": "795",
         "viewing": "$395"
       },
       {
@@ -9477,28 +8905,6 @@
       }
     ],
     "MA": [
-      {
-        "city": "Belchertown",
-        "state": "MA",
-        "metro": "Belchertown",
-        "county": "",
-        "zip": "01007",
-        "zip3": "010",
-        "home_name": "Beers & Story Funeral Homes",
-        "address": "10 Maple Street, Belchertown, MA 01007",
-        "source_url": "https://funeralconsumerswmass.org/wp-content/uploads/2026/05/BeersStory-GPL-eff-2-13-25.pdf",
-        "gpl_effective": "2025-02-13",
-        "verified_date": "2026-12-25",
-        "basic_services": 3650,
-        "direct_cremation": "$4,960–$7,360",
-        "direct_cremation_low": 4960,
-        "immediate_burial": "$5,760",
-        "immediate_burial_low": 5760,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "810",
-        "viewing": "$620"
-      },
       {
         "city": "Boston",
         "state": "MA",
@@ -9806,28 +9212,6 @@
         "traditional_funeral_low": null,
         "embalming": "795",
         "viewing": "550"
-      },
-      {
-        "city": "Salem",
-        "state": "MA",
-        "metro": "Salem",
-        "county": "",
-        "zip": "01970",
-        "zip3": "019",
-        "home_name": "Murphy Funeral Home",
-        "address": "85 Federal St, Salem, MA 01970",
-        "source_url": "https://irp.cdn-website.com/a3a6cf4f/files/uploaded/General+Price+List+.pdf",
-        "gpl_effective": "2026-10-17",
-        "verified_date": "2026-12-25",
-        "basic_services": 3850,
-        "direct_cremation": "$2,435",
-        "direct_cremation_low": 2435,
-        "immediate_burial": "5390",
-        "immediate_burial_low": 5390,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1060",
-        "viewing": "920"
       },
       {
         "city": "Shelburne Falls",
@@ -10929,7 +10313,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "775",
-        "viewing": "$150"
+        "viewing": "$440"
       },
       {
         "city": "Willow Grove",
@@ -11086,28 +10470,6 @@
         "traditional_funeral_low": null,
         "embalming": "960",
         "viewing": "$800"
-      },
-      {
-        "city": "Fort Lauderdale",
-        "state": "FL",
-        "metro": "Fort Lauderdale",
-        "county": "",
-        "zip": "33309",
-        "zip3": "333",
-        "home_name": "After Cremation FL3",
-        "address": "6750 N. Andrews Avenue, Suite 200, Fort Lauderdale, FL 33309",
-        "source_url": "https://cdn.after.com/files/gpl/gpl_fl3.pdf",
-        "gpl_effective": "2026-12-13",
-        "verified_date": "2026-12-25",
-        "basic_services": 995,
-        "direct_cremation": "$995",
-        "direct_cremation_low": 995,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "450"
       },
       {
         "city": "Fort Myers",
@@ -11300,28 +10662,6 @@
         "basic_services": 395,
         "direct_cremation": "$595",
         "direct_cremation_low": 595,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": ""
-      },
-      {
-        "city": "Lakeland",
-        "state": "FL",
-        "metro": "Lakeland",
-        "county": "",
-        "zip": "33801",
-        "zip3": "338",
-        "home_name": "After Cremation FL2",
-        "address": "238 N Massachusetts Ave G04, Lakeland, FL 33801",
-        "source_url": "https://cdn.after.com/files/gpl/gpl_fl2.pdf",
-        "gpl_effective": "2026-12-14",
-        "verified_date": "2026-12-25",
-        "basic_services": 995,
-        "direct_cremation": "$995",
-        "direct_cremation_low": 995,
         "immediate_burial": "",
         "immediate_burial_low": null,
         "traditional_funeral": "",
@@ -11635,7 +10975,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": "$100"
+        "viewing": ""
       },
       {
         "city": "Orlando",
@@ -11745,7 +11085,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$550"
+        "viewing": ""
       },
       {
         "city": "Punta Gorda",
@@ -11806,8 +11146,8 @@
         "basic_services": 2190,
         "direct_cremation": "$2,295",
         "direct_cremation_low": 2295,
-        "immediate_burial": "$2,855",
-        "immediate_burial_low": 2855,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "750",
@@ -12385,7 +11725,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "750",
-        "viewing": "$1,100"
+        "viewing": ""
       },
       {
         "city": "Boulder",
@@ -12496,28 +11836,6 @@
         "traditional_funeral_low": null,
         "embalming": "860",
         "viewing": "$460"
-      },
-      {
-        "city": "Colorado Springs",
-        "state": "CO",
-        "metro": "Colorado Springs",
-        "county": "",
-        "zip": "80910",
-        "zip3": "809",
-        "home_name": "Shrine Of Remembrance Colorado Springs Funeral Home",
-        "address": "1730 East Fountain Boulevard, Colorado Springs, CO 80910",
-        "source_url": "https://www.shrineofremembrance.com/wp-content/uploads/2026/03/CURRENT-SORGPL130.pdf",
-        "gpl_effective": "2026-03-19",
-        "verified_date": "2026-12-25",
-        "basic_services": 975,
-        "direct_cremation": "$1,945–$4,405",
-        "direct_cremation_low": 1945,
-        "immediate_burial": "$3,825",
-        "immediate_burial_low": 3825,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "$295"
       },
       {
         "city": "Commerce City",
@@ -12700,28 +12018,6 @@
         "state": "CO",
         "metro": "Denver",
         "county": "",
-        "zip": "80247",
-        "zip3": "802",
-        "home_name": "Fairmount Funeral Home & Cemetery",
-        "address": "430 S. Quebec St, Denver, CO 80247",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/ce323bec-ade4-4173-8563-3c34b74b6bfd/dccd6f1d-bee9-4dca-bacc-52f08371d40e.pdf",
-        "gpl_effective": "2026-10-12",
-        "verified_date": "2026-12-25",
-        "basic_services": 1450,
-        "direct_cremation": "$2,800",
-        "direct_cremation_low": 2800,
-        "immediate_burial": "$2,995",
-        "immediate_burial_low": 2995,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "795",
-        "viewing": "$495"
-      },
-      {
-        "city": "Denver",
-        "state": "CO",
-        "metro": "Denver",
-        "county": "",
         "zip": "80246",
         "zip3": "802",
         "home_name": "Horan & McConaty Funeral Service",
@@ -12781,7 +12077,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "495",
-        "viewing": "$295"
+        "viewing": ""
       },
       {
         "city": "Grand Junction",
@@ -13040,8 +12336,8 @@
         "gpl_effective": "2025-02-03",
         "verified_date": "2026-12-25",
         "basic_services": 1000,
-        "direct_cremation": "$1,600–$1,699",
-        "direct_cremation_low": 1600,
+        "direct_cremation": "$1,099",
+        "direct_cremation_low": 1099,
         "immediate_burial": "$1,600–$2,095",
         "immediate_burial_low": 1600,
         "traditional_funeral": "",
@@ -13069,7 +12365,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$695"
+        "viewing": ""
       },
       {
         "city": "Las Vegas",
@@ -13512,28 +12808,6 @@
         "traditional_funeral_low": null,
         "embalming": "770",
         "viewing": "$630"
-      },
-      {
-        "city": "Cleveland",
-        "state": "OH",
-        "metro": "Cleveland",
-        "county": "",
-        "zip": "44109",
-        "zip3": "441",
-        "home_name": "Busch Funeral and Crematory Services",
-        "address": "4334 Pearl Road, Cleveland, OH 44109",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/BuschFuneralandCrematoryService/BU_GPL_2025_25-001_web%20(1).pdf",
-        "gpl_effective": "2025-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 585,
-        "direct_cremation": "$3,195",
-        "direct_cremation_low": 3195,
-        "immediate_burial": "2325",
-        "immediate_burial_low": 2325,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "820",
-        "viewing": "3670"
       },
       {
         "city": "Columbus",
@@ -14038,7 +13312,7 @@
         "immediate_burial_low": 2400,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "300",
+        "embalming": "",
         "viewing": ""
       },
       {
@@ -14237,7 +13511,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$500"
+        "viewing": ""
       },
       {
         "city": "Parma",
@@ -14613,7 +13887,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": "$350"
+        "viewing": ""
       },
       {
         "city": "Bluffton",
@@ -14660,28 +13934,6 @@
         "viewing": "$395"
       },
       {
-        "city": "Chester",
-        "state": "SC",
-        "metro": "Chester",
-        "county": "",
-        "zip": "29706",
-        "zip3": "297",
-        "home_name": "Barron Funeral Home",
-        "address": "133 Wylie Street, Chester, SC 29706",
-        "source_url": "https://irp.cdn-website.com/1c2984f2/files/uploaded/Barron+GPL+6.20.2026.pdf",
-        "gpl_effective": "2026-06-20",
-        "verified_date": "2026-12-25",
-        "basic_services": 2595,
-        "direct_cremation": "$2,595",
-        "direct_cremation_low": 2595,
-        "immediate_burial": "$3,585",
-        "immediate_burial_low": 3585,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "875",
-        "viewing": "$325"
-      },
-      {
         "city": "Columbia",
         "state": "SC",
         "metro": "Columbia",
@@ -14726,28 +13978,6 @@
         "viewing": ""
       },
       {
-        "city": "Florence",
-        "state": "SC",
-        "metro": "Florence",
-        "county": "",
-        "zip": "29505",
-        "zip3": "295",
-        "home_name": "Stoudenmire-Dowling Funeral Home",
-        "address": "2402 South Irby Street, Florence, SC 29505",
-        "source_url": "https://irp.cdn-website.com/7f212d0a/files/uploaded/Stoudenmire-Dowling_GPL_03.01.2025.pdf",
-        "gpl_effective": "2025-03-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2095,
-        "direct_cremation": "$2,700",
-        "direct_cremation_low": 2700,
-        "immediate_burial": "$3,075",
-        "immediate_burial_low": 3075,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "795",
-        "viewing": "$500"
-      },
-      {
         "city": "Graniteville",
         "state": "SC",
         "metro": "Graniteville",
@@ -14768,28 +13998,6 @@
         "traditional_funeral_low": null,
         "embalming": "900",
         "viewing": "$500"
-      },
-      {
-        "city": "Great Falls",
-        "state": "SC",
-        "metro": "Great Falls",
-        "county": "",
-        "zip": "29055",
-        "zip3": "290",
-        "home_name": "Dantzler-Baker Funeral Home",
-        "address": "26 Underwood Avenue, Great Falls, SC 29055",
-        "source_url": "https://irp.cdn-website.com/3601f8af/files/uploaded/DBFH-GPL+10.30.2025.pdf",
-        "gpl_effective": "2025-10-30",
-        "verified_date": "2026-12-25",
-        "basic_services": 2395,
-        "direct_cremation": "$2,360–$6,260",
-        "direct_cremation_low": 2360,
-        "immediate_burial": "$3,585–$5,285",
-        "immediate_burial_low": 3585,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "850",
-        "viewing": "$250"
       },
       {
         "city": "Greenville",
@@ -14828,12 +14036,12 @@
         "basic_services": 1900,
         "direct_cremation": "$995–$3,995",
         "direct_cremation_low": 995,
-        "immediate_burial": "$2,195",
-        "immediate_burial_low": 2195,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "595",
-        "viewing": "$550"
+        "viewing": ""
       },
       {
         "city": "Hilton Head Island",
@@ -14946,28 +14154,6 @@
         "viewing": "$395"
       },
       {
-        "city": "North",
-        "state": "SC",
-        "metro": "North",
-        "county": "",
-        "zip": "29112",
-        "zip3": "291",
-        "home_name": "Culler-McAlhany Funeral Home",
-        "address": "4541 Savannah Hwy, North, SC 29112",
-        "source_url": "https://irp.cdn-website.com/076caba4/files/uploaded/Culler-McAlhany_GPL_02.28.2025.pdf",
-        "gpl_effective": "2025-02-28",
-        "verified_date": "2026-12-25",
-        "basic_services": 2860,
-        "direct_cremation": "$2,810",
-        "direct_cremation_low": 2810,
-        "immediate_burial": "$2,860",
-        "immediate_burial_low": 2860,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "800",
-        "viewing": "$375"
-      },
-      {
         "city": "North Augusta",
         "state": "SC",
         "metro": "North Augusta",
@@ -14980,10 +14166,10 @@
         "gpl_effective": "2026-10-01",
         "verified_date": "2026-12-25",
         "basic_services": 4028,
-        "direct_cremation": "$740",
-        "direct_cremation_low": 740,
-        "immediate_burial": "4028",
-        "immediate_burial_low": 4028,
+        "direct_cremation": "$4,025",
+        "direct_cremation_low": 4025,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1055",
@@ -15096,7 +14282,7 @@
         "immediate_burial_low": 3996,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "650",
+        "embalming": "",
         "viewing": "$320"
       },
       {
@@ -15194,28 +14380,6 @@
         "state": "GA",
         "metro": "Atlanta",
         "county": "",
-        "zip": "30313",
-        "zip3": "303",
-        "home_name": "Carl M. Williams Funeral Directors",
-        "address": "492 LARKIN STREET, Atlanta, GA 30313",
-        "source_url": "https://irp.cdn-website.com/c7680cf1/files/uploaded/General+Price+List+March+30-+2025.pdf",
-        "gpl_effective": "2025-03-30",
-        "verified_date": "2026-12-25",
-        "basic_services": 2395,
-        "direct_cremation": "$525",
-        "direct_cremation_low": 525,
-        "immediate_burial": "3195",
-        "immediate_burial_low": 3195,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1025",
-        "viewing": "450"
-      },
-      {
-        "city": "Atlanta",
-        "state": "GA",
-        "metro": "Atlanta",
-        "county": "",
         "zip": "30331",
         "zip3": "303",
         "home_name": "Murray Brothers Funeral Home — Cascade Chapel",
@@ -15234,26 +14398,26 @@
         "viewing": "$350 (facility); $300 (chapel wake)"
       },
       {
-        "city": "Augusta",
+        "city": "Atlanta",
         "state": "GA",
-        "metro": "Augusta",
+        "metro": "Atlanta",
         "county": "",
-        "zip": "30901",
-        "zip3": "309",
-        "home_name": "Augusta Cremation And Funeral Care",
-        "address": "723 Walton Way, Augusta, GA 30901",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/AugustaCremationAndFuneralCare/2027%20Augusta%20Cremation%20Price%20Listpdf-1.pdf",
-        "gpl_effective": "2026-10-01",
+        "zip": "30313",
+        "zip3": "303",
+        "home_name": "Carl M. Williams Funeral Directors",
+        "address": "492 LARKIN STREET, Atlanta, GA 30313",
+        "source_url": "https://irp.cdn-website.com/c7680cf1/files/uploaded/General+Price+List+March+30-+2025.pdf",
+        "gpl_effective": "2025-03-30",
         "verified_date": "2026-12-25",
-        "basic_services": 2500,
-        "direct_cremation": "$1,095",
-        "direct_cremation_low": 1095,
-        "immediate_burial": "4825",
-        "immediate_burial_low": 4825,
+        "basic_services": 2395,
+        "direct_cremation": "$2,695",
+        "direct_cremation_low": 2695,
+        "immediate_burial": "3195",
+        "immediate_burial_low": 3195,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "495",
-        "viewing": "495"
+        "embalming": "1025",
+        "viewing": "450"
       },
       {
         "city": "Augusta",
@@ -16152,8 +15316,8 @@
         "basic_services": 2995,
         "direct_cremation": "$3,025",
         "direct_cremation_low": 3025,
-        "immediate_burial": "$1,195–$2,995",
-        "immediate_burial_low": 1195,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
@@ -16196,8 +15360,8 @@
         "basic_services": 2995,
         "direct_cremation": "$2,495",
         "direct_cremation_low": 2495,
-        "immediate_burial": "1295",
-        "immediate_burial_low": 1295,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1095",
@@ -16312,28 +15476,6 @@
         "traditional_funeral_low": null,
         "embalming": "975",
         "viewing": "$1,100"
-      },
-      {
-        "city": "Millville",
-        "state": "NJ",
-        "metro": "Millville",
-        "county": "",
-        "zip": "08332",
-        "zip3": "083",
-        "home_name": "Barr Funeral Home",
-        "address": "2104 East Main Street, Millville, NJ 08332",
-        "source_url": "https://irp.cdn-website.com/e595f5ca/files/uploaded/Barr+GPL+Sm+Jan+1+2026.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2985,
-        "direct_cremation": "$2,295",
-        "direct_cremation_low": 2295,
-        "immediate_burial": "2650",
-        "immediate_burial_low": 2650,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "850",
-        "viewing": "295"
       },
       {
         "city": "Mount Laurel",
@@ -16577,7 +15719,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1090",
-        "viewing": "$175"
+        "viewing": ""
       },
       {
         "city": "Baltimore",
@@ -16929,7 +16071,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "845",
-        "viewing": "710"
+        "viewing": ""
       },
       {
         "city": "Pikesville",
@@ -17127,7 +16269,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$895"
+        "viewing": ""
       }
     ],
     "WI": [
@@ -17152,50 +16294,6 @@
         "traditional_funeral_low": null,
         "embalming": "",
         "viewing": "$250"
-      },
-      {
-        "city": "Baldwin",
-        "state": "WI",
-        "metro": "Baldwin",
-        "county": "",
-        "zip": "54002",
-        "zip3": "540",
-        "home_name": "O'Connell Family Funeral Home",
-        "address": "1010 Newton Street, Baldwin, WI 54002",
-        "source_url": "https://irp.cdn-website.com/8801af39/files/uploaded/GPL_NEW.pdf",
-        "gpl_effective": "2025-10-17",
-        "verified_date": "2026-12-25",
-        "basic_services": 3095,
-        "direct_cremation": "$460",
-        "direct_cremation_low": 460,
-        "immediate_burial": "3595",
-        "immediate_burial_low": 3595,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1000",
-        "viewing": "495"
-      },
-      {
-        "city": "Birnamwood",
-        "state": "WI",
-        "metro": "Birnamwood",
-        "county": "",
-        "zip": "54414",
-        "zip3": "544",
-        "home_name": "Schmidt-Schulta Funeral Home",
-        "address": "445 Main St, Birnamwood, WI 54414",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/SchmidtSchultaFuneralHome/General%20Price%20Lists/january%201,%202026.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2870,
-        "direct_cremation": "$2,870",
-        "direct_cremation_low": 2870,
-        "immediate_burial": "2755",
-        "immediate_burial_low": 2755,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "750",
-        "viewing": "530"
       },
       {
         "city": "Blanchardville",
@@ -17261,7 +16359,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "495",
-        "viewing": "$200"
+        "viewing": ""
       },
       {
         "city": "Brookfield",
@@ -17298,10 +16396,10 @@
         "gpl_effective": "2025-01-15",
         "verified_date": "2026-12-25",
         "basic_services": 2750,
-        "direct_cremation": "$3,732",
-        "direct_cremation_low": 3732,
-        "immediate_burial": "3732",
-        "immediate_burial_low": 3732,
+        "direct_cremation": "$4,200–$4,350",
+        "direct_cremation_low": 4200,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "850",
@@ -17348,7 +16446,7 @@
         "immediate_burial_low": 4875,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "800",
+        "embalming": "",
         "viewing": "$195"
       },
       {
@@ -17371,7 +16469,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "640",
-        "viewing": "600"
+        "viewing": ""
       },
       {
         "city": "Hartford",
@@ -17454,8 +16552,8 @@
         "basic_services": 4399,
         "direct_cremation": "$1,395",
         "direct_cremation_low": 1395,
-        "immediate_burial": "1330",
-        "immediate_burial_low": 1330,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "930",
@@ -17502,7 +16600,7 @@
         "immediate_burial_low": 5395,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "895",
+        "embalming": "",
         "viewing": "595"
       },
       {
@@ -17613,7 +16711,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "675",
-        "viewing": "$525"
+        "viewing": ""
       },
       {
         "city": "Omro",
@@ -17926,28 +17024,6 @@
         "viewing": ""
       },
       {
-        "city": "Bellingham",
-        "state": "WA",
-        "metro": "Bellingham",
-        "county": "",
-        "zip": "98226",
-        "zip3": "982",
-        "home_name": "Mt. Baker Cremation Society",
-        "address": "4131 Hannegan Rd Suite 106, Bellingham, WA 98226",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/902d9495-4117-43c3-932f-3761791933ba/a816b0f5-78bc-4738-b288-2e42f014452e.pdf",
-        "gpl_effective": "2025-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 595,
-        "direct_cremation": "$895",
-        "direct_cremation_low": 895,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "$300"
-      },
-      {
         "city": "Bremerton",
         "state": "WA",
         "metro": "Bremerton",
@@ -18064,28 +17140,6 @@
         "county": "",
         "zip": "98201",
         "zip3": "982",
-        "home_name": "Choice Cremation of the Cascades",
-        "address": "3305 Colby Ave., Everett, WA 98201",
-        "source_url": "https://irp.cdn-website.com/503381a9/files/uploaded/Choice+Cremation+of+the+Cascades+GPL+1-01-26.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 350,
-        "direct_cremation": "$1,095",
-        "direct_cremation_low": 1095,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "100"
-      },
-      {
-        "city": "Everett",
-        "state": "WA",
-        "metro": "Everett",
-        "county": "",
-        "zip": "98201",
-        "zip3": "982",
         "home_name": "Solie Funeral Home",
         "address": "3301 Colby Avenue, Everett, WA 98201",
         "source_url": "https://irp.cdn-website.com/65cfb607/files/uploaded/Solie+GPL+7-1-2026.pdf",
@@ -18188,72 +17242,6 @@
         "traditional_funeral_low": null,
         "embalming": "645",
         "viewing": ""
-      },
-      {
-        "city": "Mount Vernon",
-        "state": "WA",
-        "metro": "Mount Vernon",
-        "county": "",
-        "zip": "98273",
-        "zip3": "982",
-        "home_name": "Hawthorne Funeral Home",
-        "address": "1825 E College Way, Mount Vernon, WA 98273",
-        "source_url": "https://irp.cdn-website.com/d10c3904/files/uploaded/2025+New+folded+GPL+-+HFH.pdf",
-        "gpl_effective": "2025-07-15",
-        "verified_date": "2026-12-25",
-        "basic_services": 2495,
-        "direct_cremation": "$1,550",
-        "direct_cremation_low": 1550,
-        "immediate_burial": "$4,050",
-        "immediate_burial_low": 4050,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "725",
-        "viewing": "$2,325"
-      },
-      {
-        "city": "Mount Vernon",
-        "state": "WA",
-        "metro": "Mount Vernon",
-        "county": "",
-        "zip": "98273",
-        "zip3": "982",
-        "home_name": "Kern Funeral Home",
-        "address": "1122 So. 3rd Street, Mount Vernon, WA 98273",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/KernFuneralHome/Kern%20GPL%20Dec%201,%202025.pdf",
-        "gpl_effective": "2025-12-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 1740,
-        "direct_cremation": "$1,987–$6,880",
-        "direct_cremation_low": 1987,
-        "immediate_burial": "$2,885–$12,885",
-        "immediate_burial_low": 2885,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "650",
-        "viewing": "$190"
-      },
-      {
-        "city": "Oak Harbor",
-        "state": "WA",
-        "metro": "Oak Harbor",
-        "county": "",
-        "zip": "98277",
-        "zip3": "982",
-        "home_name": "Wallin-Stucky Funeral Home",
-        "address": "1811 NE 16th Ave. #A 5533 East Harbor Road, Oak Harbor, WA 98277",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/939ad34f-cfe9-4d21-8ff7-a99be72604e6/1c8e2eb9-92b0-41d5-8c26-1d28d1947e4f.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 595,
-        "direct_cremation": "$2,200",
-        "direct_cremation_low": 2200,
-        "immediate_burial": "$2,400",
-        "immediate_burial_low": 2400,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "600",
-        "viewing": "$300"
       },
       {
         "city": "Port Townsend",
@@ -18560,8 +17548,8 @@
         "immediate_burial_low": 2345,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "595",
-        "viewing": "$495"
+        "embalming": "",
+        "viewing": ""
       }
     ],
     "MO": [
@@ -18673,7 +17661,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
-        "viewing": "$250"
+        "viewing": ""
       },
       {
         "city": "Hannibal",
@@ -18734,8 +17722,8 @@
         "basic_services": 3395,
         "direct_cremation": "$3,590",
         "direct_cremation_low": 3590,
-        "immediate_burial": "$4,780",
-        "immediate_burial_low": 4780,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "995",
@@ -18760,8 +17748,8 @@
         "immediate_burial_low": 4640,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "730",
-        "viewing": "$535"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Jefferson City",
@@ -18822,12 +17810,12 @@
         "basic_services": 3095,
         "direct_cremation": "$1,795",
         "direct_cremation_low": 1795,
-        "immediate_burial": "1295",
-        "immediate_burial_low": 1295,
+        "immediate_burial": "$3,995",
+        "immediate_burial_low": 3995,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "495",
-        "viewing": "2025"
+        "embalming": "1295",
+        "viewing": "$695"
       },
       {
         "city": "Kansas City",
@@ -18932,11 +17920,11 @@
         "basic_services": 2995,
         "direct_cremation": "$2,700",
         "direct_cremation_low": 2700,
-        "immediate_burial": "1295",
-        "immediate_burial_low": 1295,
+        "immediate_burial": "$4,595",
+        "immediate_burial_low": 4595,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "495",
+        "embalming": "1295",
         "viewing": "695"
       },
       {
@@ -19002,7 +17990,7 @@
         "immediate_burial_low": 4640,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "730",
+        "embalming": "",
         "viewing": "$535"
       },
       {
@@ -19025,7 +18013,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "980",
-        "viewing": "515"
+        "viewing": ""
       },
       {
         "city": "Poplar Bluff",
@@ -19459,11 +18447,11 @@
         "source_url": "https://irp.cdn-website.com/4dc0dae2/files/uploaded/Vista+St.+George+GPL+%282026%29.pdf",
         "gpl_effective": "2026-01-01",
         "verified_date": "2026-12-25",
-        "basic_services": 1125,
+        "basic_services": 995,
         "direct_cremation": "$1,820",
         "direct_cremation_low": 1820,
-        "immediate_burial": "$2,995",
-        "immediate_burial_low": 2995,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
@@ -19512,7 +18500,7 @@
         "immediate_burial_low": 4395,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "625",
+        "embalming": "595",
         "viewing": "$400"
       },
       {
@@ -19706,12 +18694,12 @@
         "basic_services": 3285,
         "direct_cremation": "$3,175",
         "direct_cremation_low": 3175,
-        "immediate_burial": "$4,580",
-        "immediate_burial_low": 4580,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$295"
+        "viewing": ""
       },
       {
         "city": "North St. Paul",
@@ -19843,7 +18831,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "395"
+        "viewing": ""
       },
       {
         "city": "West Saint Paul",
@@ -19903,15 +18891,15 @@
         "source_url": "https://irp.cdn-website.com/4df4a574/files/uploaded/General+Price+List+09.15.2026.pdf",
         "gpl_effective": "2026-09-15",
         "verified_date": "2026-12-25",
-        "basic_services": 5145,
+        "basic_services": 1695,
         "direct_cremation": "$2,460–$7,555",
         "direct_cremation_low": 2460,
         "immediate_burial": "$2,330–$18,070",
         "immediate_burial_low": 2330,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "350",
-        "viewing": "$150"
+        "embalming": "725",
+        "viewing": ""
       },
       {
         "city": "Chattanooga",
@@ -20022,28 +19010,6 @@
         "traditional_funeral_low": null,
         "embalming": "950",
         "viewing": ""
-      },
-      {
-        "city": "Crossville",
-        "state": "TN",
-        "metro": "Crossville",
-        "county": "",
-        "zip": "38555",
-        "zip3": "385",
-        "home_name": "Bilbrey Funeral Home",
-        "address": "76 E. Adams St., Crossville, TN 38555",
-        "source_url": "https://irp.cdn-website.com/6c57a2e6/files/uploaded/General+Price+List+editable+10.22.2025.pdf",
-        "gpl_effective": "2025-10-22",
-        "verified_date": "2026-12-25",
-        "basic_services": 2545,
-        "direct_cremation": "$1,795",
-        "direct_cremation_low": 1795,
-        "immediate_burial": "$2,000",
-        "immediate_burial_low": 2000,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "700",
-        "viewing": "$300"
       },
       {
         "city": "Franklin",
@@ -20200,72 +19166,6 @@
         "viewing": "$1,200"
       },
       {
-        "city": "Memphis",
-        "state": "TN",
-        "metro": "Memphis",
-        "county": "",
-        "zip": "38119",
-        "zip3": "381",
-        "home_name": "Smart Cremation Memphis",
-        "address": "1000 South Yates Road, Memphis, TN 38119",
-        "source_url": "https://cdn.f1connect.net/cdn/9090D-Fyc/gpl/Smart%20Cremation%20Memphis%20GPL.pdf",
-        "gpl_effective": "2025-12-27",
-        "verified_date": "2026-12-25",
-        "basic_services": 1735,
-        "direct_cremation": "$790–$1,835",
-        "direct_cremation_low": 790,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": ""
-      },
-      {
-        "city": "Nashville",
-        "state": "TN",
-        "metro": "Nashville",
-        "county": "",
-        "zip": "37211",
-        "zip3": "372",
-        "home_name": "Crawford Funeral Home",
-        "address": "2714 Grandview Avenue, Nashville, TN 37211",
-        "source_url": "https://irp.cdn-website.com/51c0607d/files/uploaded/GPL.pdf",
-        "gpl_effective": "2026-06-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2500,
-        "direct_cremation": "$500",
-        "direct_cremation_low": 500,
-        "immediate_burial": "$3,440",
-        "immediate_burial_low": 3440,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "895",
-        "viewing": "$350"
-      },
-      {
-        "city": "Nashville",
-        "state": "TN",
-        "metro": "Nashville",
-        "county": "",
-        "zip": "37204",
-        "zip3": "372",
-        "home_name": "Cremco Services",
-        "address": "700 Craighead Street, Suite 100, Nashville, TN 37204",
-        "source_url": "https://irp.cdn-website.com/b544e3c2/files/uploaded/The_Cremation_Company_General_Price_List.pdf",
-        "gpl_effective": "2026-10-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 995,
-        "direct_cremation": "$970–$995",
-        "direct_cremation_low": 970,
-        "immediate_burial": "$970",
-        "immediate_burial_low": 970,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "$495"
-      },
-      {
         "city": "Nashville",
         "state": "TN",
         "metro": "Nashville",
@@ -20330,6 +19230,28 @@
         "traditional_funeral_low": null,
         "embalming": "695",
         "viewing": "300"
+      },
+      {
+        "city": "Nashville",
+        "state": "TN",
+        "metro": "Nashville",
+        "county": "",
+        "zip": "37211",
+        "zip3": "372",
+        "home_name": "Crawford Funeral Home",
+        "address": "2714 Grandview Avenue, Nashville, TN 37211",
+        "source_url": "https://irp.cdn-website.com/51c0607d/files/uploaded/GPL.pdf",
+        "gpl_effective": "2026-06-01",
+        "verified_date": "2026-12-25",
+        "basic_services": 2500,
+        "direct_cremation": "$2,125–$6,690",
+        "direct_cremation_low": 2125,
+        "immediate_burial": "$3,440",
+        "immediate_burial_low": 3440,
+        "traditional_funeral": "",
+        "traditional_funeral_low": null,
+        "embalming": "895",
+        "viewing": "$350"
       },
       {
         "city": "Nashville",
@@ -20730,28 +19652,6 @@
         "traditional_funeral_low": null,
         "embalming": "",
         "viewing": ""
-      },
-      {
-        "city": "Burlington",
-        "state": "NC",
-        "metro": "Burlington",
-        "county": "",
-        "zip": "27215",
-        "zip3": "272",
-        "home_name": "Rich & Thompson Funeral & Cremation Services",
-        "address": "306 Glenwood Ave. 207 E. Elm St, Burlington, NC 27215",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/710b55f9-0762-42f1-bf4c-bcebe2357e3b/d9aa3c22-5a56-480c-a89d-96b55b45d079.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 5245,
-        "direct_cremation": "$2,545",
-        "direct_cremation_low": 2545,
-        "immediate_burial": "$2,970",
-        "immediate_burial_low": 2970,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "725",
-        "viewing": "$475"
       },
       {
         "city": "Burlington",
@@ -21216,28 +20116,6 @@
         "viewing": "$595"
       },
       {
-        "city": "Lenoir",
-        "state": "NC",
-        "metro": "Lenoir",
-        "county": "",
-        "zip": "28645",
-        "zip3": "286",
-        "home_name": "Evans Funeral Service & Crematory",
-        "address": "1070 Taylorsville Road SE, Lenoir, NC 28645",
-        "source_url": "https://irp.cdn-website.com/52a49747/files/uploaded/Evans_GPL_02.11.2025_with_packages.pdf",
-        "gpl_effective": "2025-02-11",
-        "verified_date": "2026-12-25",
-        "basic_services": 2600,
-        "direct_cremation": "$1,700",
-        "direct_cremation_low": 1700,
-        "immediate_burial": "$2,750",
-        "immediate_burial_low": 2750,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "610",
-        "viewing": "$480"
-      },
-      {
         "city": "Lillington",
         "state": "NC",
         "metro": "Lillington",
@@ -21271,7 +20149,7 @@
         "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/e3ed0f71-d156-45ef-912f-d5cd87bf4e38/2b232866-1c09-43c9-916f-83cfb8f3c77e.pdf",
         "gpl_effective": "2026-01-21",
         "verified_date": "2026-12-25",
-        "basic_services": 900,
+        "basic_services": 1875,
         "direct_cremation": "$1,800–$3,795",
         "direct_cremation_low": 1800,
         "immediate_burial": "$2,845–$4,840",
@@ -22250,7 +21128,7 @@
         "immediate_burial_low": 2615,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "250",
+        "embalming": "",
         "viewing": "$250"
       },
       {
@@ -22297,7 +21175,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": "395"
+        "viewing": ""
       },
       {
         "city": "Beaverton",
@@ -22311,7 +21189,7 @@
         "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/ThreadgillsMemorialServices/TMS%20GPL%202025.pdf",
         "gpl_effective": "2025-02-01",
         "verified_date": "2026-12-25",
-        "basic_services": 530,
+        "basic_services": 2400,
         "direct_cremation": "$1,250",
         "direct_cremation_low": 1250,
         "immediate_burial": "$2,115",
@@ -22319,7 +21197,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "560",
-        "viewing": "$250"
+        "viewing": ""
       },
       {
         "city": "Canby",
@@ -22377,7 +21255,7 @@
         "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/SunsetHillsFuneralHome/2025%20Sunset%20Hills%20GPL%2012012025v1.0%20CPL01152026v1.3%20WEB%20%281%29.pdf",
         "gpl_effective": "2025-12-01",
         "verified_date": "2026-12-25",
-        "basic_services": 8695,
+        "basic_services": 2195,
         "direct_cremation": "$1,495",
         "direct_cremation_low": 1495,
         "immediate_burial": "2225",
@@ -22385,7 +21263,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": "185"
+        "viewing": ""
       },
       {
         "city": "Eugene",
@@ -22451,7 +21329,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "510",
-        "viewing": "$390"
+        "viewing": ""
       },
       {
         "city": "Happy Valley",
@@ -22520,28 +21398,6 @@
         "viewing": "$755"
       },
       {
-        "city": "Medford",
-        "state": "OR",
-        "metro": "Medford",
-        "county": "",
-        "zip": "97504",
-        "zip3": "975",
-        "home_name": "Perl Funeral Home & Siskiyou Memorial Park",
-        "address": "2100 Siskiyou Blvd, Medford, OR 97504",
-        "source_url": "https://irp.cdn-website.com/c96afaa2/files/uploaded/Perl+General+Price+List+2026-af48f35f.pdf",
-        "gpl_effective": "2026-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 995,
-        "direct_cremation": "$1,630–$7,725",
-        "direct_cremation_low": 1630,
-        "immediate_burial": "$1,995",
-        "immediate_burial_low": 1995,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "595",
-        "viewing": "$195"
-      },
-      {
         "city": "Ontario",
         "state": "OR",
         "metro": "Ontario",
@@ -22597,7 +21453,7 @@
         "source_url": "https://cdn.f1connect.net/cdn/15744D-Oz4/gpl/Holman-Hankins-Bowker%20and%20Waud%20GPL.pdf",
         "gpl_effective": "2026-03-01",
         "verified_date": "2026-12-25",
-        "basic_services": 485,
+        "basic_services": 2895,
         "direct_cremation": "$2,070",
         "direct_cremation_low": 2070,
         "immediate_burial": "$2,070",
@@ -23047,7 +21903,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": "$195"
+        "viewing": ""
       },
       {
         "city": "Junction City",
@@ -23091,7 +21947,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "900",
-        "viewing": "$350"
+        "viewing": ""
       },
       {
         "city": "Kansas City",
@@ -23174,12 +22030,12 @@
         "basic_services": 3000,
         "direct_cremation": "$1,375",
         "direct_cremation_low": 1375,
-        "immediate_burial": "$11,751",
-        "immediate_burial_low": 11751,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "425",
-        "viewing": "$200"
+        "viewing": ""
       },
       {
         "city": "Olathe",
@@ -23281,14 +22137,14 @@
         "source_url": "https://irp.cdn-website.com/ef53886e/files/uploaded/gplnew2026d.pdf",
         "gpl_effective": "2026-11-01",
         "verified_date": "2026-12-25",
-        "basic_services": 2748,
+        "basic_services": 2898,
         "direct_cremation": "$4,398–$4,673",
         "direct_cremation_low": 4398,
         "immediate_burial": "3148",
         "immediate_burial_low": 3148,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "250",
+        "embalming": "",
         "viewing": "250"
       },
       {
@@ -23465,7 +22321,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "650",
-        "viewing": "$350"
+        "viewing": ""
       },
       {
         "city": "Wamego",
@@ -23599,29 +22455,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "750",
-        "viewing": "4645"
-      },
-      {
-        "city": "Albuquerque",
-        "state": "NM",
-        "metro": "Albuquerque",
-        "county": "",
-        "zip": "87107",
-        "zip3": "871",
-        "home_name": "Direct Funeral Services",
-        "address": "2919 4TH ST, Albuquerque, NM 87107",
-        "source_url": "https://irp.cdn-website.com/c9e43e98/files/uploaded/Direct+Funeral+-+Cremation+GPL20252Sided.pdf",
-        "gpl_effective": "2025-07-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 450,
-        "direct_cremation": "$1,095",
-        "direct_cremation_low": 1095,
-        "immediate_burial": "$1,595",
-        "immediate_burial_low": 1595,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "490",
-        "viewing": "$195"
+        "viewing": ""
       },
       {
         "city": "Albuquerque",
@@ -23644,6 +22478,28 @@
         "traditional_funeral_low": null,
         "embalming": "650",
         "viewing": "$500"
+      },
+      {
+        "city": "Albuquerque",
+        "state": "NM",
+        "metro": "Albuquerque",
+        "county": "",
+        "zip": "87107",
+        "zip3": "871",
+        "home_name": "Direct Funeral Services",
+        "address": "2919 4TH ST, Albuquerque, NM 87107",
+        "source_url": "https://irp.cdn-website.com/c9e43e98/files/uploaded/Direct+Funeral+-+Cremation+GPL20252Sided.pdf",
+        "gpl_effective": "2025-07-01",
+        "verified_date": "2026-12-25",
+        "basic_services": 995,
+        "direct_cremation": "$1,215–$1,365",
+        "direct_cremation_low": 1215,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
+        "traditional_funeral": "",
+        "traditional_funeral_low": null,
+        "embalming": "490",
+        "viewing": ""
       },
       {
         "city": "Albuquerque",
@@ -23914,28 +22770,6 @@
         "viewing": "$1,200"
       },
       {
-        "city": "Battle Creek",
-        "state": "MI",
-        "metro": "Battle Creek",
-        "county": "",
-        "zip": "49015",
-        "zip3": "490",
-        "home_name": "Kempf Family Funeral and Cremation Services",
-        "address": "2838 Capital Ave. SW, Battle Creek, MI 49015",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/fc9216bc-c274-4ddb-b9ce-ca2f6af4c822/40e3442c-0e07-4a88-b4a1-a54a0e933879.pdf",
-        "gpl_effective": "2026-02-06",
-        "verified_date": "2026-12-25",
-        "basic_services": 4995,
-        "direct_cremation": "$4,020",
-        "direct_cremation_low": 4020,
-        "immediate_burial": "6643",
-        "immediate_burial_low": 6643,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "895",
-        "viewing": "250"
-      },
-      {
         "city": "Big Rapids",
         "state": "MI",
         "metro": "Big Rapids",
@@ -23978,28 +22812,6 @@
         "traditional_funeral_low": null,
         "embalming": "925",
         "viewing": "$745"
-      },
-      {
-        "city": "Charlotte",
-        "state": "MI",
-        "metro": "Charlotte",
-        "county": "",
-        "zip": "48813",
-        "zip3": "488",
-        "home_name": "Burkhead-Green-Kilgo Funeral Home",
-        "address": "206 West Lawrence Avenue, Charlotte, MI 48813",
-        "source_url": "https://irp.cdn-website.com/0863e3c5/files/uploaded/GPL+June+23-+2025.pdf",
-        "gpl_effective": "2025-06-23",
-        "verified_date": "2026-12-25",
-        "basic_services": 1195,
-        "direct_cremation": "$1,500",
-        "direct_cremation_low": 1500,
-        "immediate_burial": "3750",
-        "immediate_burial_low": 3750,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "225"
       },
       {
         "city": "Essexville",
@@ -24175,7 +22987,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": "$300"
+        "viewing": ""
       },
       {
         "city": "Holland",
@@ -24219,7 +23031,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "979",
-        "viewing": "$451"
+        "viewing": ""
       },
       {
         "city": "Hudsonville",
@@ -24234,8 +23046,8 @@
         "gpl_effective": "2025-07-01",
         "verified_date": "2026-12-25",
         "basic_services": 2695,
-        "direct_cremation": "$1,345",
-        "direct_cremation_low": 1345,
+        "direct_cremation": "$2,895–$6,195",
+        "direct_cremation_low": 2895,
         "immediate_burial": "$3,095",
         "immediate_burial_low": 3095,
         "traditional_funeral": "",
@@ -24284,7 +23096,7 @@
         "immediate_burial_low": 2900,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "350",
+        "embalming": "700",
         "viewing": "$350"
       },
       {
@@ -24324,12 +23136,12 @@
         "basic_services": 2550,
         "direct_cremation": "$2,450",
         "direct_cremation_low": 2450,
-        "immediate_burial": "$6,645",
-        "immediate_burial_low": 6645,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "275",
-        "viewing": "$1,950"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Monroe",
@@ -24726,7 +23538,7 @@
         "immediate_burial_low": 5890,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "500",
+        "embalming": "",
         "viewing": "1080"
       },
       {
@@ -24749,7 +23561,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "900",
-        "viewing": "$650"
+        "viewing": ""
       },
       {
         "city": "New Iberia",
@@ -25127,7 +23939,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "725",
-        "viewing": "207"
+        "viewing": ""
       },
       {
         "city": "Elkhart",
@@ -25222,28 +24034,6 @@
         "state": "IN",
         "metro": "Indianapolis",
         "county": "",
-        "zip": "46220",
-        "zip3": "462",
-        "home_name": "After Cremation IN1",
-        "address": "6117 N College Ave Ste. 4, Indianapolis, IN 46220",
-        "source_url": "https://cdn.after.com/files/gpl/gpl_in1.pdf",
-        "gpl_effective": "2026-12-21",
-        "verified_date": "2026-12-25",
-        "basic_services": 1020,
-        "direct_cremation": "$1,020",
-        "direct_cremation_low": 1020,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": ""
-      },
-      {
-        "city": "Indianapolis",
-        "state": "IN",
-        "metro": "Indianapolis",
-        "county": "",
         "zip": "46227",
         "zip3": "462",
         "home_name": "Cremation Society of Indiana",
@@ -25252,8 +24042,8 @@
         "gpl_effective": "2026-02-06",
         "verified_date": "2026-12-25",
         "basic_services": 450,
-        "direct_cremation": "$1,090–$1,885",
-        "direct_cremation_low": 1090,
+        "direct_cremation": "$950–$1,640",
+        "direct_cremation_low": 950,
         "immediate_burial": "1885",
         "immediate_burial_low": 1885,
         "traditional_funeral": "",
@@ -25364,8 +24154,8 @@
         "basic_services": 3195,
         "direct_cremation": "$2,195–$8,790",
         "direct_cremation_low": 2195,
-        "immediate_burial": "1295",
-        "immediate_burial_low": 1295,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1295",
@@ -25458,28 +24248,6 @@
         "traditional_funeral_low": null,
         "embalming": "850",
         "viewing": "$795"
-      },
-      {
-        "city": "Marion",
-        "state": "IN",
-        "metro": "Marion",
-        "county": "",
-        "zip": "46952",
-        "zip3": "469",
-        "home_name": "Needham-Storey-Wampner Funeral & Cremation Service",
-        "address": "1341 North Baldwin Avenue, Marion, IN 46952",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/Needham-Storey-WampnerFuneralService/NSW%20GPL%2011-10-25%20V6.pdf",
-        "gpl_effective": "2025-11-10",
-        "verified_date": "2026-12-25",
-        "basic_services": 4200,
-        "direct_cremation": "$2,520",
-        "direct_cremation_low": 2520,
-        "immediate_burial": "2990",
-        "immediate_burial_low": 2990,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "1030",
-        "viewing": "1341"
       },
       {
         "city": "Mooresville",
@@ -25655,7 +24423,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "950",
-        "viewing": "$300"
+        "viewing": ""
       },
       {
         "city": "Terre Haute",
@@ -25833,7 +24601,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "850",
-        "viewing": "$150"
+        "viewing": ""
       },
       {
         "city": "Hot Springs",
@@ -26382,12 +25150,12 @@
         "basic_services": 2750,
         "direct_cremation": "$3,700",
         "direct_cremation_low": 3700,
-        "immediate_burial": "3600",
-        "immediate_burial_low": 3600,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "950",
-        "viewing": "500"
+        "viewing": ""
       },
       {
         "city": "New Haven",
@@ -26452,8 +25220,8 @@
         "immediate_burial_low": 5465,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "500",
-        "viewing": "495"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Seymour",
@@ -26566,28 +25334,6 @@
         "traditional_funeral_low": null,
         "embalming": "1485",
         "viewing": "$95"
-      },
-      {
-        "city": "Des Moines",
-        "state": "IA",
-        "metro": "Des Moines",
-        "county": "",
-        "zip": "50309",
-        "zip3": "503",
-        "home_name": "Hamilton's Funeral Home",
-        "address": "605 Lyon Street, Des Moines, IA 50309",
-        "source_url": "https://assets.hamiltonsfuneralhome.com/GPL-for-web.pdf?v=1783709052",
-        "gpl_effective": "2026-07-13",
-        "verified_date": "2026-12-25",
-        "basic_services": 3230,
-        "direct_cremation": "$610",
-        "direct_cremation_low": 610,
-        "immediate_burial": "3370",
-        "immediate_burial_low": 3370,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "870",
-        "viewing": "75"
       },
       {
         "city": "Des Moines",
@@ -26741,7 +25487,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "825",
-        "viewing": "$250"
+        "viewing": ""
       },
       {
         "city": "Spencer",
@@ -26875,7 +25621,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1050",
-        "viewing": "$400"
+        "viewing": ""
       },
       {
         "city": "Glasgow",
@@ -27117,29 +25863,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "675",
-        "viewing": "$195"
-      },
-      {
-        "city": "Paducah",
-        "state": "KY",
-        "metro": "Paducah",
-        "county": "",
-        "zip": "42001",
-        "zip3": "420",
-        "home_name": "Cremation Society of Paducah",
-        "address": "2001 Park Ave., Paducah, KY 42001",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/CremationSocietyofPaducah/CSOP_20GPL_202.5.26.pdf",
-        "gpl_effective": "2026-02-06",
-        "verified_date": "2026-12-25",
-        "basic_services": 2470,
-        "direct_cremation": "$1,870–$2,070",
-        "direct_cremation_low": 1870,
-        "immediate_burial": "5773",
-        "immediate_burial_low": 5773,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "675",
-        "viewing": "195"
+        "viewing": ""
       },
       {
         "city": "Perryville",
@@ -27184,28 +25908,6 @@
         "traditional_funeral_low": null,
         "embalming": "1750",
         "viewing": "$750"
-      },
-      {
-        "city": "Smithland",
-        "state": "KY",
-        "metro": "Smithland",
-        "county": "",
-        "zip": "42081",
-        "zip3": "420",
-        "home_name": "Smith Funeral Chapel",
-        "address": "319 East Adair St., Smithland, KY 42081",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/SmithFuneralChapelKY/Smith%20GPL%20.pdf",
-        "gpl_effective": "2025-12-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2395,
-        "direct_cremation": "$1,695–$1,895",
-        "direct_cremation_low": 1695,
-        "immediate_burial": "5698",
-        "immediate_burial_low": 5698,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "675",
-        "viewing": "195"
       }
     ],
     "OK": [
@@ -27368,28 +26070,6 @@
         "state": "OK",
         "metro": "Durant",
         "county": "",
-        "zip": "74702",
-        "zip3": "747",
-        "home_name": "Brown’s Durant Funeral Service and Crematory",
-        "address": "4900 W. US, Durant, OK 74702",
-        "source_url": "https://www.brownsfuneralservice.com/download/219490/DurantGPL.pdf",
-        "gpl_effective": "2025-01-30",
-        "verified_date": "2026-12-25",
-        "basic_services": 1990,
-        "direct_cremation": "$1,945–$2,055",
-        "direct_cremation_low": 1945,
-        "immediate_burial": "$2,895–$3,740",
-        "immediate_burial_low": 2895,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "890",
-        "viewing": "$300"
-      },
-      {
-        "city": "Durant",
-        "state": "OK",
-        "metro": "Durant",
-        "county": "",
         "zip": "74701",
         "zip3": "747",
         "home_name": "Brown’s Funeral Service",
@@ -27422,8 +26102,8 @@
         "basic_services": 2095,
         "direct_cremation": "$1,905–$2,304",
         "direct_cremation_low": 1905,
-        "immediate_burial": "$3,665–$9,070",
-        "immediate_burial_low": 3665,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "",
@@ -27595,9 +26275,9 @@
         "source_url": "https://s3.amazonaws.com/CFSV2/fileuploads/13543/GeneralPriceListAugust12025.pdf",
         "gpl_effective": "2025-08-01",
         "verified_date": "2026-12-25",
-        "basic_services": 760,
-        "direct_cremation": "$2,290",
-        "direct_cremation_low": 2290,
+        "basic_services": 1495,
+        "direct_cremation": "$1,430",
+        "direct_cremation_low": 1430,
         "immediate_burial": "$2,290",
         "immediate_burial_low": 2290,
         "traditional_funeral": "",
@@ -27690,7 +26370,7 @@
         "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "595",
+        "embalming": "",
         "viewing": "$120"
       },
       {
@@ -27734,8 +26414,8 @@
         "immediate_burial_low": 2795,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "1595",
-        "viewing": "$450"
+        "embalming": "1295",
+        "viewing": ""
       },
       {
         "city": "Vici",
@@ -27782,28 +26462,6 @@
         "traditional_funeral_low": null,
         "embalming": "795",
         "viewing": "$700"
-      },
-      {
-        "city": "Omaha",
-        "state": "NE",
-        "metro": "Omaha",
-        "county": "",
-        "zip": "67117",
-        "zip3": "671",
-        "home_name": "Arbor Cremation Society",
-        "address": "7010 L Street, Omaha, NE 67117",
-        "source_url": "https://d1q40j6jx1d8h6.cloudfront.net/SiteBuilder/Attachments/15e3f656-af8a-48b0-9d5a-28d4ad8f3274/c59b8713-cca4-4a76-a3b3-b98c4155ce25.pdf",
-        "gpl_effective": "2026-09-25",
-        "verified_date": "2026-12-25",
-        "basic_services": 995,
-        "direct_cremation": "$895–$1,095",
-        "direct_cremation_low": 895,
-        "immediate_burial": "",
-        "immediate_burial_low": null,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "",
-        "viewing": "325"
       },
       {
         "city": "Omaha",
@@ -27936,7 +26594,7 @@
         "immediate_burial_low": 1900,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "1715",
+        "embalming": "",
         "viewing": "200"
       },
       {
@@ -28006,28 +26664,6 @@
         "traditional_funeral_low": null,
         "embalming": "575",
         "viewing": "$450"
-      },
-      {
-        "city": "Brunswick",
-        "state": "ME",
-        "metro": "Brunswick",
-        "county": "",
-        "zip": "04011",
-        "zip3": "040",
-        "home_name": "Brackett Funeral Home",
-        "address": "29 Federal Street, Brunswick, ME 04011",
-        "source_url": "https://fh-content.s3.amazonaws.com/release/Content/Media/BrackettFuneralHome/2026%20BFH%20Price%20List.pdf",
-        "gpl_effective": "2025-10-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 2922,
-        "direct_cremation": "$5,237",
-        "direct_cremation_low": 5237,
-        "immediate_burial": "5407",
-        "immediate_burial_low": 5407,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "795",
-        "viewing": "475"
       },
       {
         "city": "Calais",
@@ -28137,7 +26773,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": "150"
+        "viewing": ""
       },
       {
         "city": "South Portland",
@@ -28222,12 +26858,12 @@
         "basic_services": 3595,
         "direct_cremation": "$3,125–$4,885",
         "direct_cremation_low": 3125,
-        "immediate_burial": "$5,090",
-        "immediate_burial_low": 5090,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "885",
-        "viewing": "$395"
+        "viewing": ""
       },
       {
         "city": "Iuka",
@@ -28242,10 +26878,10 @@
         "gpl_effective": "2025-05-01",
         "verified_date": "2026-12-25",
         "basic_services": 2150,
-        "direct_cremation": "$3,105",
-        "direct_cremation_low": 3105,
-        "immediate_burial": "$3,900–$12,530",
-        "immediate_burial_low": 3900,
+        "direct_cremation": "$2,450",
+        "direct_cremation_low": 2450,
+        "immediate_burial": "",
+        "immediate_burial_low": null,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "595",
@@ -28315,7 +26951,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "650",
-        "viewing": "$750"
+        "viewing": ""
       },
       {
         "city": "Picayune",
@@ -28454,28 +27090,6 @@
         "viewing": "$250/hr"
       },
       {
-        "city": "Hampton",
-        "state": "NH",
-        "metro": "Hampton",
-        "county": "",
-        "zip": "03842",
-        "zip3": "038",
-        "home_name": "Remick & Gendron Funeral Home - Crematory",
-        "address": "811 Lafayette Road, Hampton, NH 03842",
-        "source_url": "https://cdn.f1connect.net/cdn/10046D-hSk/gpl/Remick%20and%20Gendron%20Funeral%20Home%20GPL.pdf",
-        "gpl_effective": "2025-01-01",
-        "verified_date": "2026-12-25",
-        "basic_services": 5865,
-        "direct_cremation": "$1,460–$1,610",
-        "direct_cremation_low": 1460,
-        "immediate_burial": "$3,270",
-        "immediate_burial_low": 3270,
-        "traditional_funeral": "",
-        "traditional_funeral_low": null,
-        "embalming": "950",
-        "viewing": "$225"
-      },
-      {
         "city": "Jaffrey",
         "state": "NH",
         "metro": "Jaffrey",
@@ -28487,15 +27101,15 @@
         "source_url": "https://irp.cdn-website.com/fdd33012/files/uploaded/CFH_AUGUST_2025_Price_Information_Guide_PDF-5cf53e25.pdf",
         "gpl_effective": "2025-08-15",
         "verified_date": "2026-12-25",
-        "basic_services": 4695,
+        "basic_services": 3295,
         "direct_cremation": "$5,935–$6,285",
         "direct_cremation_low": 5935,
         "immediate_burial": "$6,425–$22,620",
         "immediate_burial_low": 6425,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "1595",
-        "viewing": "$795"
+        "embalming": "",
+        "viewing": ""
       },
       {
         "city": "Keene",
@@ -28943,7 +27557,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "850",
-        "viewing": "$500"
+        "viewing": ""
       },
       {
         "city": "Bluefield",
@@ -29009,7 +27623,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "900",
-        "viewing": "4035"
+        "viewing": ""
       },
       {
         "city": "Huntington",
@@ -29096,7 +27710,7 @@
         "immediate_burial_low": 2960,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "385",
+        "embalming": "",
         "viewing": "495"
       },
       {
