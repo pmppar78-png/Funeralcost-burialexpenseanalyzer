@@ -9,7 +9,9 @@
     "check:fragments": "node scripts/check-fragment-sentences.js",
     "check:jsonld": "node scripts/check-json-ld.js",
     "check:new-duplicates": "node scripts/check-new-duplicates.js",
-    "build:gpl": "node scripts/build-local-gpl-json.js"
+    "build:gpl": "node scripts/build-local-gpl-json.js",
+    "build:directory": "node scripts/gpl/build-directory-and-study.js",
+    "verify:phase2": "node scripts/verify-phase2-guards.js"
   },
   "dependencies": {
     "@netlify/blobs": "8.2.0",
