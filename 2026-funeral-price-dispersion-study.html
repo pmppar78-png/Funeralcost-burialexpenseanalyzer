@@ -36,6 +36,35 @@
     .gpl-state-pill { display: inline-block; padding: 0.35rem 0.7rem; background: #fff; border: 1px solid #c9b8a8; border-radius: 999px; font-size: 0.84rem; color: #2c1e16; text-decoration: none; font-weight: 600; }
     .gpl-state-pill:hover { background: #f3ece4; border-color: #5c3d2e; }
     .gpl-home-addr { display: block; font-size: 0.8rem; color: #594a42; font-weight: 400; margin-top: 0.15rem; }
+    /* Desktop GPL tables: keep all columns, including Source / Official GPL, inside the 796px wrapper. Mobile stacked cards (<=480px) stay unchanged. */
+    @media (min-width: 481px) {
+      table.guide-table.gpl-fit-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+        font-size: 0.75rem;
+      }
+      table.guide-table.gpl-fit-table th,
+      table.guide-table.gpl-fit-table td {
+        padding: 0.4rem 0.28rem;
+        overflow-wrap: break-word;
+        word-break: normal;
+        vertical-align: top;
+      }
+      table.guide-table.gpl-fit-table th {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Funeral home"] {
+        max-width: 10.75rem;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Source"],
+      table.guide-table.gpl-fit-table td[data-label="Source"] a,
+      table.guide-table.gpl-fit-table th:last-child {
+        white-space: nowrap;
+      }
+    }
     .gpl-cite-box { background: #f8f4ef; border: 1px solid #dfd3c6; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
     @media (max-width: 480px) {
       .gpl-table-caption { display: block; width: 100%; }

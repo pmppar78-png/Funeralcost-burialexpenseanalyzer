@@ -36,6 +36,32 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+function escapeRegExp(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function homeNameContainsCity(homeName, city) {
+  const name = String(homeName || '');
+  const c = String(city || '').trim();
+  if (!name || !c) return false;
+  const re = new RegExp('(^|[^A-Za-z0-9])' + escapeRegExp(c) + '($|[^A-Za-z0-9])', 'i');
+  return re.test(name);
+}
+
+// Never append " (City)" when the home name already contains that city.
+function formatHomeWithCity(homeName, city) {
+  if (!city || homeNameContainsCity(homeName, city)) return homeName;
+  return `${homeName} (${city})`;
+}
+
+function formatHomeWithCityState(homeName, city, state) {
+  if (city && homeNameContainsCity(homeName, city)) {
+    return state ? `${homeName} (${state})` : homeName;
+  }
+  const bits = [city, state].filter(Boolean);
+  return bits.length ? `${homeName} (${bits.join(', ')})` : homeName;
+}
+
 function fmt$(n) {
   if (n == null || !Number.isFinite(n)) return '—';
   return '$' + Math.round(n).toLocaleString('en-US');
@@ -137,6 +163,35 @@ function renderPage({ filename, title, description, canonicalPath, datePublished
     .gpl-state-pill { display: inline-block; padding: 0.35rem 0.7rem; background: #fff; border: 1px solid #c9b8a8; border-radius: 999px; font-size: 0.84rem; color: #2c1e16; text-decoration: none; font-weight: 600; }
     .gpl-state-pill:hover { background: #f3ece4; border-color: #5c3d2e; }
     .gpl-home-addr { display: block; font-size: 0.8rem; color: #594a42; font-weight: 400; margin-top: 0.15rem; }
+    /* Desktop GPL tables: keep all columns, including Source / Official GPL, inside the 796px wrapper. Mobile stacked cards (<=480px) stay unchanged. */
+    @media (min-width: 481px) {
+      table.guide-table.gpl-fit-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+        font-size: 0.75rem;
+      }
+      table.guide-table.gpl-fit-table th,
+      table.guide-table.gpl-fit-table td {
+        padding: 0.4rem 0.28rem;
+        overflow-wrap: break-word;
+        word-break: normal;
+        vertical-align: top;
+      }
+      table.guide-table.gpl-fit-table th {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Funeral home"] {
+        max-width: 10.75rem;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Source"],
+      table.guide-table.gpl-fit-table td[data-label="Source"] a,
+      table.guide-table.gpl-fit-table th:last-child {
+        white-space: nowrap;
+      }
+    }
     .gpl-cite-box { background: #f8f4ef; border: 1px solid #dfd3c6; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
     @media (max-width: 480px) {
       .gpl-table-caption { display: block; width: 100%; }
@@ -240,7 +295,7 @@ function main() {
     const stLowDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => a.direct_cremation_low - b.direct_cremation_low)[0];
     const stHighDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => b.direct_cremation_low - a.direct_cremation_low)[0];
     const stSpreadNote = (stLowDcHome && stHighDcHome && stLowDcHome.home_name !== stHighDcHome.home_name)
-      ? `In ${stateInLabel}, published direct cremation pricing runs from ${fmt$(stLowDcHome.direct_cremation_low)} at ${stLowDcHome.home_name} (${stLowDcHome.city}) to ${fmt$(stHighDcHome.direct_cremation_low)} at ${stHighDcHome.home_name} (${stHighDcHome.city}), a ${fmt$(stHighDcHome.direct_cremation_low - stLowDcHome.direct_cremation_low)} gap across verified ${st} providers.`
+      ? `In ${stateInLabel}, published direct cremation pricing runs from ${fmt$(stLowDcHome.direct_cremation_low)} at ${formatHomeWithCity(stLowDcHome.home_name, stLowDcHome.city)} to ${fmt$(stHighDcHome.direct_cremation_low)} at ${formatHomeWithCity(stHighDcHome.home_name, stHighDcHome.city)}, a ${fmt$(stHighDcHome.direct_cremation_low - stLowDcHome.direct_cremation_low)} gap across verified ${st} providers.`
       : `In ${stateInLabel}, ${stLowDcHome ? `${stLowDcHome.home_name} in ${stLowDcHome.city} lists direct cremation starting at ${fmt$(stLowDcHome.direct_cremation_low)}` : `verified ${st} listings reflect each provider's posted FTC line items`} with unlisted services intentionally left blank.`;
     const stTableIntro = `For ${stateName} families comparing providers in ${stCityClause}, the FTC Funeral Rule (16 CFR Part 453) guarantees an itemized General Price List on request; ${sDc.n} of ${homes.length} ${st} providers below post direct cremation figures and ${sBasic.n} itemize a separate basic services fee, each linked directly to the ${stateName} funeral home's own source document.`;
     const stVerifyNote = `This ${stateName} directory (${homes.length} ${st} funeral ${homes.length === 1 ? 'home' : 'homes'} across ${cities.length} ${cities.length === 1 ? 'city' : 'cities'}) includes ${st2026Count} lists dated in 2026 and ${st2025Count} dated in 2025 (effective ${stOldestEff} through ${stNewestEff}), transcribed exclusively from each ${stateName} provider's own GPL with zero synthetic estimates and scheduled for full ${st} re-verification every January.`;
@@ -283,8 +338,8 @@ function main() {
       <section>
         <h2>Verified ${esc(stateName)} General Price List Table</h2>
         <p>${esc(stTableIntro)}</p>
-        <div class="guide-table-wrapper">
-          <table class="guide-table">
+        <div class="guide-table-wrapper gpl-fit-wrap">
+          <table class="guide-table gpl-fit-table">
             <caption class="gpl-table-caption">Verified ${esc(stateName)} Funeral Home General Price Lists (2025&ndash;2026 Effective Dates)</caption>
             <thead>
               <tr>
@@ -334,7 +389,7 @@ ${rowsHtml}
         itemListElement: homes.slice(0, 50).map((h, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          name: `${h.home_name} (${h.city}, ${h.state})`,
+          name: formatHomeWithCityState(h.home_name, h.city, h.state),
           url: h.source_url
         }))
       },
@@ -427,8 +482,8 @@ ${rowsHtml}
         <div class="gpl-state-pills" aria-label="State GPL Directory Links">
         ${statePillsHtml}
         </div>
-        <div class="guide-table-wrapper">
-          <table class="guide-table">
+        <div class="guide-table-wrapper gpl-fit-wrap">
+          <table class="guide-table gpl-fit-table">
             <caption class="gpl-table-caption">2026 Verified Funeral Home GPL Coverage &amp; Medians by State</caption>
             <thead>
               <tr>
@@ -451,8 +506,8 @@ ${stateTableRowsHtml}
       <section id="additional-states-gpls">
         <h2>Additional Verified States (1&ndash;2 Providers Currently Audited)</h2>
         <p>States with one or two verified General Price Lists are displayed directly below rather than on separate thin state pages. Once a state reaches three or more verified homes, it graduates to its own dedicated state directory page.</p>
-        <div class="guide-table-wrapper">
-          <table class="guide-table">
+        <div class="guide-table-wrapper gpl-fit-wrap">
+          <table class="guide-table gpl-fit-table">
             <caption class="gpl-table-caption">Verified 2025&ndash;2026 Funeral Home GPLs in Emerging Coverage States (${hubOnlyHomes.length} Homes Across ${hubOnlySummaries.length} States)</caption>
             <thead>
               <tr>

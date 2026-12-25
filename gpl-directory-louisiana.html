@@ -36,6 +36,35 @@
     .gpl-state-pill { display: inline-block; padding: 0.35rem 0.7rem; background: #fff; border: 1px solid #c9b8a8; border-radius: 999px; font-size: 0.84rem; color: #2c1e16; text-decoration: none; font-weight: 600; }
     .gpl-state-pill:hover { background: #f3ece4; border-color: #5c3d2e; }
     .gpl-home-addr { display: block; font-size: 0.8rem; color: #594a42; font-weight: 400; margin-top: 0.15rem; }
+    /* Desktop GPL tables: keep all columns, including Source / Official GPL, inside the 796px wrapper. Mobile stacked cards (<=480px) stay unchanged. */
+    @media (min-width: 481px) {
+      table.guide-table.gpl-fit-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+        font-size: 0.75rem;
+      }
+      table.guide-table.gpl-fit-table th,
+      table.guide-table.gpl-fit-table td {
+        padding: 0.4rem 0.28rem;
+        overflow-wrap: break-word;
+        word-break: normal;
+        vertical-align: top;
+      }
+      table.guide-table.gpl-fit-table th {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Funeral home"] {
+        max-width: 10.75rem;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Source"],
+      table.guide-table.gpl-fit-table td[data-label="Source"] a,
+      table.guide-table.gpl-fit-table th:last-child {
+        white-space: nowrap;
+      }
+    }
     .gpl-cite-box { background: #f8f4ef; border: 1px solid #dfd3c6; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
     @media (max-width: 480px) {
       .gpl-table-caption { display: block; width: 100%; }
@@ -46,7 +75,7 @@
   {"@context":"https://schema.org","@type":"Dataset","name":"Verified Louisiana Funeral Home General Price Lists (2026 Directory)","description":"Compare 4 verified Louisiana funeral home General Price Lists across 4 cities with direct source links, effective dates, direct cremation prices, and basic services fees.","url":"https://funeralcostanalyzer.com/gpl-directory-louisiana.html","datePublished":"2026-12-24","dateModified":"2026-12-24","creator":{"@type":"Organization","name":"FuneralCostAnalyzer","url":"https://funeralcostanalyzer.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://funeralcostanalyzer.com/local-gpl-2026.csv"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ItemList","name":"Verified Louisiana Funeral Home General Price Lists","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"Bossier City Chapel (Bossier City, LA)","url":"https://irp.cdn-website.com/fbe10deb/files/uploaded/Boone_1.10.25_GPL.pdf"},{"@type":"ListItem","position":2,"name":"E.J. Fielding Funeral Home & Cremation Services (Covington, LA)","url":"https://cdn.f1connect.net/cdn/15090D-70/gpl/EJ%20Fielding%20Funeral%20Home%20and%20Cremation%20Services%20GPL.pdf"},{"@type":"ListItem","position":3,"name":"Crain Funeral Home (Franklinton, LA)","url":"https://cdn.f1connect.net/cdn/9387D-piU/gpl/Crain%20Funeral%20Home%20GPL.pdf"},{"@type":"ListItem","position":4,"name":"Frioux-David Funeral Homes (New Iberia, LA)","url":"https://irp.cdn-website.com/9797671d/files/uploaded/2026+GPL.docx.pdf"}]}
+  {"@context":"https://schema.org","@type":"ItemList","name":"Verified Louisiana Funeral Home General Price Lists","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"Bossier City Chapel (LA)","url":"https://irp.cdn-website.com/fbe10deb/files/uploaded/Boone_1.10.25_GPL.pdf"},{"@type":"ListItem","position":2,"name":"E.J. Fielding Funeral Home & Cremation Services (Covington, LA)","url":"https://cdn.f1connect.net/cdn/15090D-70/gpl/EJ%20Fielding%20Funeral%20Home%20and%20Cremation%20Services%20GPL.pdf"},{"@type":"ListItem","position":3,"name":"Crain Funeral Home (Franklinton, LA)","url":"https://cdn.f1connect.net/cdn/9387D-piU/gpl/Crain%20Funeral%20Home%20GPL.pdf"},{"@type":"ListItem","position":4,"name":"Frioux-David Funeral Homes (New Iberia, LA)","url":"https://irp.cdn-website.com/9797671d/files/uploaded/2026+GPL.docx.pdf"}]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://funeralcostanalyzer.com/"},{"@type":"ListItem","position":2,"name":"Verified GPL Directory","item":"https://funeralcostanalyzer.com/funeral-home-gpl-directory.html"},{"@type":"ListItem","position":3,"name":"Louisiana","item":"https://funeralcostanalyzer.com/gpl-directory-louisiana.html"}]}
@@ -117,7 +146,7 @@
       <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a> &middot; Louisiana GPL Index &middot; <time datetime="2026-12-24">Dec 24, 2026</time></p>
 
       <div class="gpl-answer-box">
-        <p><strong>Direct answer:</strong> Across <strong>4 verified Louisiana funeral homes</strong> in 4 cities with published 2025&ndash;2026 General Price Lists, the verified median <strong>direct cremation</strong> starting price is <strong>$2,845</strong> (range $1,050&ndash;$3,220) and the verified median <strong>basic services fee</strong> is <strong>$2,785</strong> (range $1,290&ndash;$3,100). In Louisiana, published direct cremation pricing runs from $1,050 at Bossier City Chapel (Bossier City) to $3,220 at E.J. Fielding Funeral Home &amp; Cremation Services (Covington), a $2,170 gap across verified LA providers.</p>
+        <p><strong>Direct answer:</strong> Across <strong>4 verified Louisiana funeral homes</strong> in 4 cities with published 2025&ndash;2026 General Price Lists, the verified median <strong>direct cremation</strong> starting price is <strong>$2,845</strong> (range $1,050&ndash;$3,220) and the verified median <strong>basic services fee</strong> is <strong>$2,785</strong> (range $1,290&ndash;$3,100). In Louisiana, published direct cremation pricing runs from $1,050 at Bossier City Chapel to $3,220 at E.J. Fielding Funeral Home &amp; Cremation Services (Covington), a $2,170 gap across verified LA providers.</p>
       </div>
 
       <div class="gpl-kpi-grid">
@@ -146,8 +175,8 @@
       <section>
         <h2>Verified Louisiana General Price List Table</h2>
         <p>For Louisiana families comparing providers in Bossier City, Covington, Franklinton and New Iberia, the FTC Funeral Rule (16 CFR Part 453) guarantees an itemized General Price List on request; 4 of 4 LA providers below post direct cremation figures and 4 itemize a separate basic services fee, each linked directly to the Louisiana funeral home's own source document.</p>
-        <div class="guide-table-wrapper">
-          <table class="guide-table">
+        <div class="guide-table-wrapper gpl-fit-wrap">
+          <table class="guide-table gpl-fit-table">
             <caption class="gpl-table-caption">Verified Louisiana Funeral Home General Price Lists (2025&ndash;2026 Effective Dates)</caption>
             <thead>
               <tr>

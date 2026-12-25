@@ -36,6 +36,35 @@
     .gpl-state-pill { display: inline-block; padding: 0.35rem 0.7rem; background: #fff; border: 1px solid #c9b8a8; border-radius: 999px; font-size: 0.84rem; color: #2c1e16; text-decoration: none; font-weight: 600; }
     .gpl-state-pill:hover { background: #f3ece4; border-color: #5c3d2e; }
     .gpl-home-addr { display: block; font-size: 0.8rem; color: #594a42; font-weight: 400; margin-top: 0.15rem; }
+    /* Desktop GPL tables: keep all columns, including Source / Official GPL, inside the 796px wrapper. Mobile stacked cards (<=480px) stay unchanged. */
+    @media (min-width: 481px) {
+      table.guide-table.gpl-fit-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+        font-size: 0.75rem;
+      }
+      table.guide-table.gpl-fit-table th,
+      table.guide-table.gpl-fit-table td {
+        padding: 0.4rem 0.28rem;
+        overflow-wrap: break-word;
+        word-break: normal;
+        vertical-align: top;
+      }
+      table.guide-table.gpl-fit-table th {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Funeral home"] {
+        max-width: 10.75rem;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Source"],
+      table.guide-table.gpl-fit-table td[data-label="Source"] a,
+      table.guide-table.gpl-fit-table th:last-child {
+        white-space: nowrap;
+      }
+    }
     .gpl-cite-box { background: #f8f4ef; border: 1px solid #dfd3c6; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
     @media (max-width: 480px) {
       .gpl-table-caption { display: block; width: 100%; }
@@ -46,7 +75,7 @@
   {"@context":"https://schema.org","@type":"Dataset","name":"Verified Oregon Funeral Home General Price Lists (2026 Directory)","description":"Compare 12 verified Oregon funeral home General Price Lists across 6 cities with direct source links, effective dates, direct cremation prices, and basic services fees.","url":"https://funeralcostanalyzer.com/gpl-directory-oregon.html","datePublished":"2026-12-24","dateModified":"2026-12-24","creator":{"@type":"Organization","name":"FuneralCostAnalyzer","url":"https://funeralcostanalyzer.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://funeralcostanalyzer.com/local-gpl-2026.csv"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ItemList","name":"Verified Oregon Funeral Home General Price Lists","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"Alpha Cremation Services (Eugene, OR)","url":"https://framerusercontent.com/assets/UoNN0q13h9CRt5oVdDoNM5Ga0.pdf"},{"@type":"ListItem","position":2,"name":"Rest Haven Memorial Park and Funeral Home (Eugene, OR)","url":"https://irp.cdn-website.com/d671a0b8/files/uploaded/GPL+October+2026+%281%29.pdf"},{"@type":"ListItem","position":3,"name":"West Lawn Memorial Funeral Home (Eugene, OR)","url":"https://framerusercontent.com/assets/Nxthqe7mlJxWI2SF8sJYQ4jsPj8.pdf"},{"@type":"ListItem","position":4,"name":"Gethsemani Funeral Home (Happy Valley, OR)","url":"https://irp.cdn-website.com/02f98d65/files/uploaded/2026+General+Price+List+with+Packages.pdf"},{"@type":"ListItem","position":5,"name":"Sunnyside Funeral, Cremation & Memorial Gardens (Happy Valley, OR)","url":"https://framerusercontent.com/assets/LJtsv7EFBVRIvTPAdSn71bhpT2I.pdf"},{"@type":"ListItem","position":6,"name":"Omega Funeral and Cremation Service (Portland, OR)","url":"https://omegaservices.com/wp-content/uploads/2026/05/General-Price-List.pdf"},{"@type":"ListItem","position":7,"name":"After Cremation (After OR1 LLC) (Portland, OR)","url":"https://cdn.after.com/files/gpl/gpl_or1.pdf"},{"@type":"ListItem","position":8,"name":"Crown Cremation Services (Portland, OR)","url":"https://framerusercontent.com/assets/PgmiBu1WWv8zzn0XqCJy5WNZsU.pdf"},{"@type":"ListItem","position":9,"name":"Rose City Funeral Home (Portland, OR)","url":"https://irp.cdn-website.com/fb90754b/files/uploaded/OCT+RCFH+GPL+2026+-+Updated-d7993620.pdf"},{"@type":"ListItem","position":10,"name":"Weddle Funeral Service (Stayton, OR)","url":"https://irp.cdn-website.com/72323d78/files/uploaded/GPLOCT2026.pdf"},{"@type":"ListItem","position":11,"name":"Waud’s Funeral Home (Tillamook, OR)","url":"https://s3.amazonaws.com/fh-content/release/Content/Media/WaudsFuneralHome/General%20Price%20List%202026.pdf"},{"@type":"ListItem","position":12,"name":"Crown Memorial Center, Cremation & Burial – Tualatin (Tualatin, OR)","url":"https://framerusercontent.com/assets/PWLa7miLH07dCypDILenFeb61ss.pdf"}]}
+  {"@context":"https://schema.org","@type":"ItemList","name":"Verified Oregon Funeral Home General Price Lists","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"Alpha Cremation Services (Eugene, OR)","url":"https://framerusercontent.com/assets/UoNN0q13h9CRt5oVdDoNM5Ga0.pdf"},{"@type":"ListItem","position":2,"name":"Rest Haven Memorial Park and Funeral Home (Eugene, OR)","url":"https://irp.cdn-website.com/d671a0b8/files/uploaded/GPL+October+2026+%281%29.pdf"},{"@type":"ListItem","position":3,"name":"West Lawn Memorial Funeral Home (Eugene, OR)","url":"https://framerusercontent.com/assets/Nxthqe7mlJxWI2SF8sJYQ4jsPj8.pdf"},{"@type":"ListItem","position":4,"name":"Gethsemani Funeral Home (Happy Valley, OR)","url":"https://irp.cdn-website.com/02f98d65/files/uploaded/2026+General+Price+List+with+Packages.pdf"},{"@type":"ListItem","position":5,"name":"Sunnyside Funeral, Cremation & Memorial Gardens (Happy Valley, OR)","url":"https://framerusercontent.com/assets/LJtsv7EFBVRIvTPAdSn71bhpT2I.pdf"},{"@type":"ListItem","position":6,"name":"Omega Funeral and Cremation Service (Portland, OR)","url":"https://omegaservices.com/wp-content/uploads/2026/05/General-Price-List.pdf"},{"@type":"ListItem","position":7,"name":"After Cremation (After OR1 LLC) (Portland, OR)","url":"https://cdn.after.com/files/gpl/gpl_or1.pdf"},{"@type":"ListItem","position":8,"name":"Crown Cremation Services (Portland, OR)","url":"https://framerusercontent.com/assets/PgmiBu1WWv8zzn0XqCJy5WNZsU.pdf"},{"@type":"ListItem","position":9,"name":"Rose City Funeral Home (Portland, OR)","url":"https://irp.cdn-website.com/fb90754b/files/uploaded/OCT+RCFH+GPL+2026+-+Updated-d7993620.pdf"},{"@type":"ListItem","position":10,"name":"Weddle Funeral Service (Stayton, OR)","url":"https://irp.cdn-website.com/72323d78/files/uploaded/GPLOCT2026.pdf"},{"@type":"ListItem","position":11,"name":"Waud’s Funeral Home (Tillamook, OR)","url":"https://s3.amazonaws.com/fh-content/release/Content/Media/WaudsFuneralHome/General%20Price%20List%202026.pdf"},{"@type":"ListItem","position":12,"name":"Crown Memorial Center, Cremation & Burial – Tualatin (OR)","url":"https://framerusercontent.com/assets/PWLa7miLH07dCypDILenFeb61ss.pdf"}]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://funeralcostanalyzer.com/"},{"@type":"ListItem","position":2,"name":"Verified GPL Directory","item":"https://funeralcostanalyzer.com/funeral-home-gpl-directory.html"},{"@type":"ListItem","position":3,"name":"Oregon","item":"https://funeralcostanalyzer.com/gpl-directory-oregon.html"}]}
@@ -146,8 +175,8 @@
       <section>
         <h2>Verified Oregon General Price List Table</h2>
         <p>For Oregon families comparing providers in Eugene, Happy Valley, Portland, Stayton, and 2 additional Oregon communities, the FTC Funeral Rule (16 CFR Part 453) guarantees an itemized General Price List on request; 12 of 12 OR providers below post direct cremation figures and 12 itemize a separate basic services fee, each linked directly to the Oregon funeral home's own source document.</p>
-        <div class="guide-table-wrapper">
-          <table class="guide-table">
+        <div class="guide-table-wrapper gpl-fit-wrap">
+          <table class="guide-table gpl-fit-table">
             <caption class="gpl-table-caption">Verified Oregon Funeral Home General Price Lists (2025&ndash;2026 Effective Dates)</caption>
             <thead>
               <tr>
