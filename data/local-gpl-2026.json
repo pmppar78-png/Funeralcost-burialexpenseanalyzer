@@ -240,10 +240,10 @@
         "gpl_effective": "2026-08-01",
         "verified_date": "2026-12-25",
         "basic_services": 2600,
-        "direct_cremation": "$2,600",
-        "direct_cremation_low": 2600,
-        "immediate_burial": "$2,100",
-        "immediate_burial_low": 2100,
+        "direct_cremation": "$2,500",
+        "direct_cremation_low": 2500,
+        "immediate_burial": "$2,900",
+        "immediate_burial_low": 2900,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1100",
@@ -1195,7 +1195,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "850",
-        "viewing": "$795"
+        "viewing": "$995"
       },
       {
         "city": "Costa Mesa",
@@ -2097,7 +2097,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "635",
-        "viewing": "$1,975"
+        "viewing": "$325"
       },
       {
         "city": "Los Angeles",
@@ -3153,7 +3153,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": "$795"
+        "viewing": "$595"
       },
       {
         "city": "San Bernardino",
@@ -4558,8 +4558,8 @@
         "basic_services": 3200,
         "direct_cremation": "$2,810",
         "direct_cremation_low": 2810,
-        "immediate_burial": "$2,395",
-        "immediate_burial_low": 2395,
+        "immediate_burial": "$3,130",
+        "immediate_burial_low": 3130,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "880",
@@ -4886,8 +4886,8 @@
         "gpl_effective": "2026-03-01",
         "verified_date": "2026-12-25",
         "basic_services": 3395,
-        "direct_cremation": "$1,500–$7,500",
-        "direct_cremation_low": 1500,
+        "direct_cremation": "$2,995",
+        "direct_cremation_low": 2995,
         "immediate_burial": "$3,752",
         "immediate_burial_low": 3752,
         "traditional_funeral": "",
@@ -4915,7 +4915,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$235"
+        "viewing": "$495"
       },
       {
         "city": "Grayslake",
@@ -5599,7 +5599,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": "$300"
+        "viewing": "$585"
       },
       {
         "city": "Edcouch",
@@ -6098,8 +6098,8 @@
         "gpl_effective": "2026-05-01",
         "verified_date": "2026-12-25",
         "basic_services": 2195,
-        "direct_cremation": "$2,195–$2,995",
-        "direct_cremation_low": 2195,
+        "direct_cremation": "$2,900",
+        "direct_cremation_low": 2900,
         "immediate_burial": "$3,695",
         "immediate_burial_low": 3695,
         "traditional_funeral": "",
@@ -6303,7 +6303,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "825",
-        "viewing": "$1,450"
+        "viewing": "$600"
       },
       {
         "city": "Waco",
@@ -7849,7 +7849,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1295",
-        "viewing": "$500"
+        "viewing": "$200"
       },
       {
         "city": "Harrisburg",
@@ -7871,7 +7871,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "800",
-        "viewing": "$300"
+        "viewing": "$600"
       },
       {
         "city": "Jamestown",
@@ -8262,8 +8262,8 @@
         "basic_services": 1120,
         "direct_cremation": "$1,995",
         "direct_cremation_low": 1995,
-        "immediate_burial": "$1,995",
-        "immediate_burial_low": 1995,
+        "immediate_burial": "$2,395",
+        "immediate_burial_low": 2395,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "580",
@@ -8325,7 +8325,7 @@
         "source_url": "https://metrofsi.com/images/pricelist/MetropolitanPriceList.pdf",
         "gpl_effective": "2026-10-01",
         "verified_date": "2026-12-25",
-        "basic_services": 1300,
+        "basic_services": 1825,
         "direct_cremation": "$875",
         "direct_cremation_low": 875,
         "immediate_burial": "$2,000",
@@ -8333,7 +8333,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "400",
-        "viewing": "$2,095"
+        "viewing": "$1,300"
       }
     ],
     "FL": [
@@ -9767,7 +9767,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": "$1,195"
+        "viewing": "$395"
       },
       {
         "city": "Denver",
@@ -10893,7 +10893,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "980",
-        "viewing": "$375"
+        "viewing": ""
       },
       {
         "city": "Marietta",
@@ -11018,8 +11018,8 @@
         "gpl_effective": "2026-06-01",
         "verified_date": "2026-12-25",
         "basic_services": 1625,
-        "direct_cremation": "$1,625",
-        "direct_cremation_low": 1625,
+        "direct_cremation": "$2,395",
+        "direct_cremation_low": 2395,
         "immediate_burial": "$2,555–$6,250",
         "immediate_burial_low": 2555,
         "traditional_funeral": "",
@@ -11621,7 +11621,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "",
-        "viewing": "$1,150"
+        "viewing": ""
       },
       {
         "city": "Myrtle Beach",
@@ -12527,7 +12527,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1175",
-        "viewing": "$175"
+        "viewing": "$500"
       },
       {
         "city": "Cape May Court House",
@@ -13315,7 +13315,7 @@
         "source_url": "https://irp.cdn-website.com/6e274c60/files/uploaded/2025+CSW+GPL+7-1-25-77a271db.pdf",
         "gpl_effective": "2025-07-01",
         "verified_date": "2026-12-25",
-        "basic_services": 795,
+        "basic_services": 1500,
         "direct_cremation": "$2,295",
         "direct_cremation_low": 2295,
         "immediate_burial": "",
@@ -13455,7 +13455,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$595"
+        "viewing": "$295"
       },
       {
         "city": "Milwaukee",
@@ -13521,7 +13521,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1600",
-        "viewing": "$725"
+        "viewing": "$620"
       },
       {
         "city": "Omro",
@@ -13653,7 +13653,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "895",
-        "viewing": "$1,625"
+        "viewing": "$265"
       },
       {
         "city": "Waukesha",
@@ -13711,7 +13711,7 @@
         "source_url": "https://irp.cdn-website.com/cf54fa3b/files/uploaded/CSOM+GPL+November+12-+2026.pdf",
         "gpl_effective": "2026-11-12",
         "verified_date": "2026-12-25",
-        "basic_services": 1685,
+        "basic_services": 1550,
         "direct_cremation": "$975–$1,055",
         "direct_cremation_low": 975,
         "immediate_burial": "$3,450",
@@ -13985,7 +13985,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": "$395"
+        "viewing": "$580"
       },
       {
         "city": "Lakewood",
@@ -14536,7 +14536,7 @@
         "immediate_burial_low": 1495,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
-        "embalming": "395",
+        "embalming": "",
         "viewing": "$195"
       },
       {
@@ -15625,7 +15625,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "732",
-        "viewing": "$962"
+        "viewing": "$575"
       },
       {
         "city": "Brevard",
@@ -15999,7 +15999,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1000",
-        "viewing": "$200"
+        "viewing": "$600"
       },
       {
         "city": "Huntersville",
@@ -16436,14 +16436,14 @@
         "gpl_effective": "2026-07-10",
         "verified_date": "2026-12-25",
         "basic_services": 2695,
-        "direct_cremation": "$3,670–$3,695",
+        "direct_cremation": "$3,670–$11,665",
         "direct_cremation_low": 3670,
         "immediate_burial": "$3,870",
         "immediate_burial_low": 3870,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "795",
-        "viewing": "$275"
+        "viewing": "$595"
       },
       {
         "city": "Craigsville",
@@ -17149,7 +17149,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "",
-        "viewing": "$300"
+        "viewing": ""
       },
       {
         "city": "Portland",
@@ -19360,12 +19360,12 @@
         "basic_services": 500,
         "direct_cremation": "$1,114",
         "direct_cremation_low": 1114,
-        "immediate_burial": "$1,199",
-        "immediate_burial_low": 1199,
+        "immediate_burial": "$1,399",
+        "immediate_burial_low": 1399,
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "595",
-        "viewing": "$195"
+        "viewing": "$295"
       },
       {
         "city": "Little Rock",
@@ -19653,7 +19653,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "595",
-        "viewing": "$250"
+        "viewing": "$125"
       },
       {
         "city": "Rigby",
@@ -20209,7 +20209,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "1325",
-        "viewing": "$370"
+        "viewing": "$495"
       },
       {
         "city": "Louisville",
@@ -20629,7 +20629,7 @@
         "traditional_funeral": "",
         "traditional_funeral_low": null,
         "embalming": "695",
-        "viewing": "$495"
+        "viewing": "$395"
       },
       {
         "city": "Tulsa",
