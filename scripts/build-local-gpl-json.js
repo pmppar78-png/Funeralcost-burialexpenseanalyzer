@@ -95,6 +95,8 @@ function normKey(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+const CITY_STRICT_RE = /^[A-Za-z][A-Za-z .'-]{1,40}$/;
+const GENERIC_HOME_RE = /^(?:Funeral Home,? Inc\.?|Funeral Care|Cremation Plans|Funeral Service|Funeral & Memorial)$/i;
 const SYNTHETIC_RE = /\b(?:sample\s+funeral|example\s+funeral|placeholder|tbd|synthetic|fabricated|estimated\s+typical|lorem\s+ipsum|test\s+home|not\s+stated)\b/i;
 
 function main() {
@@ -140,6 +142,12 @@ function main() {
     if (!homeName) errors.push(rowLabel + ': missing home_name');
     if (!address) errors.push(rowLabel + ': missing address');
     if (!city) errors.push(rowLabel + ': missing city');
+    else if (!CITY_STRICT_RE.test(city) || city.includes(',') || /\d/.test(city) || /^[NESW](?:,|\.)\s/i.test(city)) {
+      errors.push(rowLabel + ': invalid or malformed city "' + city + '"');
+    }
+    if (GENERIC_HOME_RE.test(homeName)) {
+      errors.push(rowLabel + ': generic/truncated home_name "' + homeName + '"');
+    }
     if (!state || !US_STATES.has(state)) errors.push(rowLabel + ': invalid or missing state "' + state + '"');
     if (!/^https:\/\//i.test(sourceUrl)) errors.push(rowLabel + ': missing or non-https source_url "' + sourceUrl + '"');
     if (!/^202[5-9]-\d{2}-\d{2}$/.test(gplEffective)) errors.push(rowLabel + ': missing, undated, or pre-2025 gpl_effective "' + gplEffective + '"');
@@ -176,6 +184,17 @@ function main() {
     }
 
     const ibLowNum = parseFirstPrice(r.immediate_burial);
+    if (dcLowNum !== null && dcLowNum < 450) errors.push(rowLabel + ': direct_cremation_low (' + dcLowNum + ') below $450 sanity floor');
+    if (basicNum !== null && basicNum > 9500) errors.push(rowLabel + ': basic_services (' + basicNum + ') above $9,500 sanity ceiling');
+    if (ibLowNum !== null && ibLowNum < 450) errors.push(rowLabel + ': immediate_burial_low (' + ibLowNum + ') below $450 sanity floor');
+    if (r.direct_cremation) {
+      const dcAll = String(r.direct_cremation).replace(/,/g, '').match(/\d+(?:\.\d{1,2})?/g);
+      if (dcAll && dcAll.length >= 2) {
+        const lo = Math.round(parseFloat(dcAll[0]));
+        const hi = Math.round(parseFloat(dcAll[1]));
+        if (lo > hi) errors.push(rowLabel + ': direct_cremation range inverted (' + lo + ' > ' + hi + ')');
+      }
+    }
     const tradDisplay = (r.traditional_funeral || r.traditional_burial || '').trim();
     const tradNum = parseFirstPrice(tradDisplay);
 
