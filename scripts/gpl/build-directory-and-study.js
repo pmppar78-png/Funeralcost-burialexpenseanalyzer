@@ -173,8 +173,10 @@ function main() {
 
   const generatedUrls = [];
 
-  // 1. Build State Directory Pages
+  // 1. Build State Directory Pages (ONLY for states with >= 3 verified homes)
+  const MIN_STANDALONE_HOMES = 3;
   const stateSummaries = [];
+  const hubOnlyHomes = [];
   for (const st of stateCodes) {
     const stateName = STATE_NAMES[st] || st;
     const stateSlug = slugify(stateName);
@@ -185,7 +187,13 @@ function main() {
     const sDc = stats(homes.map(h => h.direct_cremation_low));
     const sEmb = stats(homes.map(h => parseNum(h.embalming)));
 
-    stateSummaries.push({ st, stateName, stateSlug, filename, count: homes.length, citiesCount: cities.length, sBasic, sDc, sEmb });
+    const isStandalone = homes.length >= MIN_STANDALONE_HOMES;
+    const targetHref = isStandalone ? filename : 'funeral-home-gpl-directory.html#additional-states-gpls';
+    stateSummaries.push({ st, stateName, stateSlug, filename, targetHref, isStandalone, count: homes.length, citiesCount: cities.length, sBasic, sDc, sEmb });
+    if (!isStandalone) {
+      for (const h of homes) hubOnlyHomes.push({ ...h, stateName });
+      continue;
+    }
 
     const funeralStateFile = `funeral-costs-${stateSlug}.html`;
     const cremStateFile = `cremation-costs-${stateSlug}.html`;
@@ -205,13 +213,13 @@ function main() {
             </tr>`).join('\n');
 
     const relatedLinks = [
-      '<li><a href="funeral-home-gpl-directory.html">National Verified Funeral Home GPL Directory (All ' + stateCodes.length + ' States)</a></li>',
-      '<li><a href="2026-funeral-price-dispersion-study.html">2026 U.S. Direct Cremation &amp; Basic-Services Fee Dispersion Study</a></li>',
-      '<li><a href="2026-funeral-basic-services-fee-study.html">2026 U.S. Funeral Home Basic Services Fee &amp; Online GPL Transparency Study</a></li>',
-      hasFuneralState ? `<li><a href="${funeralStateFile}">Average Funeral Costs in ${esc(stateName)} (State Guide)</a></li>` : '',
-      hasCremState ? `<li><a href="${cremStateFile}">Cremation Costs in ${esc(stateName)} (State Guide)</a></li>` : '',
-      '<li><a href="/#calculator">Interactive Funeral &amp; Cremation Cost Calculator</a></li>',
-      '<li><a href="ftc-funeral-rule-guide.html">Your Rights Under the FTC Funeral Rule (16 CFR Part 453)</a></li>'
+      `<li><a href="funeral-home-gpl-directory.html">All ${stateCodes.length} States GPL Directory</a></li>`,
+      '<li><a href="2026-funeral-price-dispersion-study.html">2026 Price Dispersion Study</a></li>',
+      '<li><a href="2026-funeral-basic-services-fee-study.html">2026 Basic Services Fee Study</a></li>',
+      hasFuneralState ? `<li><a href="${funeralStateFile}">${esc(stateName)} Funeral Costs Guide</a></li>` : '',
+      hasCremState ? `<li><a href="${cremStateFile}">${esc(stateName)} Cremation Costs Guide</a></li>` : '',
+      '<li><a href="/#calculator">Funeral Cost Calculator</a></li>',
+      '<li><a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a></li>'
     ].filter(Boolean).join('\n          ');
 
     const stEffs = homes.map(h => h.gpl_effective).filter(Boolean).sort();
@@ -344,18 +352,32 @@ ${rowsHtml}
   const hubTitle = 'National Verified Funeral Home General Price List Directory (2026)';
   const hubDesc = `Browse ${data.total_homes} verified U.S. funeral home General Price Lists across ${data.states_covered} states and ${data.cities_covered} cities. Compare real posted direct cremation, basic services, immediate burial, and embalming prices with official GPL source links.`;
 
-  const statePillsHtml = stateSummaries.map(s =>
+  const standaloneSummaries = stateSummaries.filter(s => s.isStandalone);
+  const hubOnlySummaries = stateSummaries.filter(s => !s.isStandalone);
+  const statePillsHtml = standaloneSummaries.map(s =>
     `<a class="gpl-state-pill" href="${s.filename}">${esc(s.stateName)} (${s.count})</a>`
   ).join('\n        ');
 
   const stateTableRowsHtml = stateSummaries.map(s => `            <tr>
-              <td data-label="State"><a href="${s.filename}"><strong>${esc(s.stateName)}</strong></a></td>
+              <td data-label="State"><a href="${s.isStandalone ? s.filename : '#additional-states-gpls'}"><strong>${esc(s.stateName)}</strong></a></td>
               <td data-label="Verified homes">${s.count}</td>
               <td data-label="Cities">${s.citiesCount}</td>
               <td data-label="Median basic services">${fmt$(s.sBasic.median)}</td>
               <td data-label="Median direct cremation">${fmt$(s.sDc.median)}</td>
               <td data-label="Direct cremation range">${s.sDc.n >= 2 ? `${fmt$(s.sDc.min)}&ndash;${fmt$(s.sDc.max)}` : fmt$(s.sDc.median)}</td>
-              <td data-label="Directory"><a href="${s.filename}">View ${esc(s.st)} GPLs &rarr;</a></td>
+              <td data-label="Directory"><a href="${s.isStandalone ? s.filename : '#additional-states-gpls'}">${s.isStandalone ? `View ${esc(s.st)} GPLs &rarr;` : 'View on this page &darr;'}</a></td>
+            </tr>`).join('\n');
+
+  const additionalStatesRowsHtml = hubOnlyHomes.map(h => `            <tr>
+              <td data-label="State"><strong>${esc(h.stateName)}</strong></td>
+              <td data-label="Funeral home"><strong>${esc(h.home_name)}</strong><span class="gpl-home-addr">${esc(h.address)}</span></td>
+              <td data-label="City">${esc(h.city)}</td>
+              <td data-label="GPL effective">${esc(h.gpl_effective)}</td>
+              <td data-label="Basic services">${h.basic_services ? fmt$(h.basic_services) : '—'}</td>
+              <td data-label="Direct cremation">${h.direct_cremation ? esc(h.direct_cremation) : '—'}</td>
+              <td data-label="Immediate burial">${h.immediate_burial ? esc(h.immediate_burial) : '—'}</td>
+              <td data-label="Embalming">${h.embalming ? (String(h.embalming).startsWith('$') || /not/i.test(h.embalming) ? esc(h.embalming) : fmt$(parseNum(h.embalming))) : '—'}</td>
+              <td data-label="Source"><a href="${esc(h.source_url)}" target="_blank" rel="noopener noreferrer">Official GPL</a></td>
             </tr>`).join('\n');
 
   const hubMainHtml = `      <nav class="guide-breadcrumb" aria-label="Breadcrumb">
@@ -418,6 +440,32 @@ ${stateTableRowsHtml}
         </div>
       </section>
 
+      <section id="additional-states-gpls">
+        <h2>Additional Verified States (1&ndash;2 Providers Currently Audited)</h2>
+        <p>States with one or two verified General Price Lists are displayed directly below rather than on separate thin state pages. Once a state reaches three or more verified homes, it graduates to its own dedicated state directory page.</p>
+        <div class="guide-table-wrapper">
+          <table class="guide-table">
+            <caption class="gpl-table-caption">Verified 2025&ndash;2026 Funeral Home GPLs in Emerging Coverage States (${hubOnlyHomes.length} Homes Across ${hubOnlySummaries.length} States)</caption>
+            <thead>
+              <tr>
+                <th scope="col">State</th>
+                <th scope="col">Funeral home</th>
+                <th scope="col">City</th>
+                <th scope="col">GPL effective</th>
+                <th scope="col">Basic services</th>
+                <th scope="col">Direct cremation</th>
+                <th scope="col">Immediate burial</th>
+                <th scope="col">Embalming</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+${additionalStatesRowsHtml}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section>
         <h2>Original Research &amp; Major Metro Price Comparisons</h2>
         <ul>
@@ -471,8 +519,8 @@ ${stateTableRowsHtml}
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Verified U.S. Funeral Home GPL Directories by State',
-      numberOfItems: stateSummaries.length,
-      itemListElement: stateSummaries.map((s, i) => ({
+      numberOfItems: standaloneSummaries.length,
+      itemListElement: standaloneSummaries.map((s, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: s.stateName + ' Verified Funeral Home GPLs',
@@ -947,7 +995,7 @@ ${studyStateRows}
               </tr>
               <tr>
                 <td data-label="Transparency / Disclosure Metric"><strong>California Online Mandate Benchmark (CA B&amp;P &sect; 7685(b))</strong></td>
-                <td data-label="Verified Count">${caHomes.length} CA homes vs. ${nonCaHomes.length} in 39 other states</td>
+                <td data-label="Verified Count">${caHomes.length} CA homes vs. ${nonCaHomes.length} in ${data.states_covered - 1} other states</td>
                 <td data-label="Share of Dataset">CA 2026 freshness: ${pct(ca2026, caHomes.length)} vs. ${pct(nonCa2026, nonCaHomes.length)}</td>
                 <td data-label="Notes">CA median basic services: ${fmt$(caBasic.median)} (n=${caBasic.n}) vs. non-CA median: ${fmt$(nonCaBasic.median)} (n=${nonCaBasic.n})</td>
               </tr>
@@ -1077,7 +1125,7 @@ ${bsCityRowsHtml}
   // 5. HARD GUARD: Zero repeated 9+ word <p> sentences across all state directory pages
   const sentenceMap = new Map();
   const dupSentences = [];
-  for (const s of stateSummaries) {
+  for (const s of standaloneSummaries) {
     const html = fs.readFileSync(path.join(ROOT, s.filename), 'utf8');
     const mainM = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
     const body = mainM ? mainM[1] : html;
@@ -1102,7 +1150,7 @@ ${bsCityRowsHtml}
     console.error('STATE PAGE DUPLICATE SENTENCE GUARD FAIL:', dupSentences.slice(0, 10));
     process.exit(1);
   }
-  console.log('State-page uniqueness guard [PASS]: 0 repeated 9+ word <p> sentences across all ' + stateSummaries.length + ' state directories.');
+  console.log('State-page uniqueness guard [PASS]: 0 repeated 9+ word <p> sentences across all ' + standaloneSummaries.length + ' standalone state directories.');
 
   console.log('Generated', generatedUrls.length, 'Phase 2 pages (1 Hub + 2 Studies + ' + stateCodes.length + ' State GPL Directories) + sitemap-directory.xml');
   console.log('National verified stats:', JSON.stringify({ homes: data.total_homes, states: data.states_covered, cities: data.cities_covered, natDc, natBasic, natEmb, natIb, topCitySpread }));

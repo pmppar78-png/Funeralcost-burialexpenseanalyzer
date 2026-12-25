@@ -98,6 +98,90 @@ function main() {
     }
   }
 
+
+  // 4. METRO_PAGES_GUARD: all 13 metro price pages must have >=8 <th> in <thead>, >=3 <tbody> rows, and 100% data-label on <td>
+  const metroFiles = allHtmlFiles.filter(f => /^funeral-home-prices-.*\.html$/.test(f));
+  if (metroFiles.length < 13) errors.push('Expected 13 funeral-home-prices-*.html metro pages, found ' + metroFiles.length);
+  for (const mf of metroFiles) {
+    const mhtml = fs.readFileSync(path.join(ROOT, mf), 'utf8');
+    const tables = [...mhtml.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map(m => m[1]);
+    const priceTable = tables.find(t => /Basic Services|Direct Cremation|Funeral Home/i.test(t) && /<thead/i.test(t)) || tables[tables.length - 1] || '';
+    const theadM = priceTable.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i);
+    const tbodyM = priceTable.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i);
+    const thCount = theadM ? (theadM[1].match(/<th\b/gi) || []).length : 0;
+    const trCount = tbodyM ? (tbodyM[1].match(/<tr\b/gi) || []).length : 0;
+    if (thCount < 8) errors.push(mf + ': posted-price table has only ' + thCount + ' <th> headers in <thead> (min 8)');
+    if (trCount < 3) errors.push(mf + ': posted-price table has only ' + trCount + ' <tbody> rows (min 3)');
+    for (const tbl of tables) {
+      const tb = tbl.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i);
+      if (!tb) continue;
+      const tds = [...tb[1].matchAll(/<td\b([^>]*)>/gi)];
+      const missing = tds.filter(td => !/data-label\s*=/i.test(td[1])).length;
+      if (missing > 0) errors.push(mf + ': ' + missing + ' <td> cell(s) missing data-label');
+    }
+  }
+
+  // 5. INBOUND_LINKS_GUARD: hub + both studies must not be orphaned
+  const requiredInbound = [
+    ['index.html', ['funeral-home-gpl-directory.html', '2026-funeral-price-dispersion-study.html', '2026-funeral-basic-services-fee-study.html']],
+    ['sitemap-index.html', ['funeral-home-gpl-directory.html', '2026-funeral-price-dispersion-study.html', '2026-funeral-basic-services-fee-study.html']],
+    ['funeral-price-comparison.html', ['funeral-home-gpl-directory.html', '2026-funeral-price-dispersion-study.html', '2026-funeral-basic-services-fee-study.html']],
+    ['funeral-costs-by-state.html', ['funeral-home-gpl-directory.html']],
+  ];
+  for (const [srcFile, targets] of requiredInbound) {
+    const shtml = fs.readFileSync(path.join(ROOT, srcFile), 'utf8');
+    for (const tgt of targets) {
+      if (!shtml.includes(tgt)) errors.push(srcFile + ': missing required inbound link to ' + tgt);
+    }
+  }
+
+  // 6. STATE_DIR_THRESHOLD_AND_UNIQUENESS_GUARD: >=3 homes per standalone state page + 0 cross-state repeated 9+ word <p> sentences
+  const stateDirFiles = allHtmlFiles.filter(f => /^gpl-directory-.*\.html$/.test(f));
+  const stateSentMap = new Map();
+  for (const sf of stateDirFiles) {
+    const shtml = fs.readFileSync(path.join(ROOT, sf), 'utf8');
+    const tb = shtml.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i);
+    const rows = tb ? (tb[1].match(/<tr\b/gi) || []).length : 0;
+    if (rows < 3) errors.push(sf + ': thin standalone state directory page has only ' + rows + ' home(s) (min 3)');
+    const mainM = shtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    const body = mainM ? mainM[1] : shtml;
+    for (const pm of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const plain = pm[1].replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+      for (const sent of plain.split(/(?<=[.!?])\s+/)) {
+        const norm = sent.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        if (norm.split(' ').filter(Boolean).length >= 9) {
+          if (stateSentMap.has(norm) && stateSentMap.get(norm) !== sf) {
+            errors.push('Cross-state repeated 9+ word sentence in ' + sf + ' and ' + stateSentMap.get(norm) + ': "' + sent.slice(0, 80) + '"');
+          } else {
+            stateSentMap.set(norm, sf);
+          }
+        }
+      }
+    }
+  }
+  // 7. HUB_JSONLD_NO_RETIRED_STATE_URLS_GUARD: hub ItemList must only list active standalone state pages
+  const hubHtml = fs.readFileSync(path.join(ROOT, 'funeral-home-gpl-directory.html'), 'utf8');
+  const activeStateSet = new Set(stateDirFiles);
+  for (const jm of hubHtml.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const obj = JSON.parse(jm[1]);
+      if (obj && obj['@type'] === 'ItemList' && Array.isArray(obj.itemListElement)) {
+        for (const item of obj.itemListElement) {
+          const u = String(item.url || '');
+          const m = u.match(/\/(gpl-directory-[a-z-]+\.html)$/);
+          if (m && !activeStateSet.has(m[1])) {
+            errors.push('funeral-home-gpl-directory.html JSON-LD ItemList contains retired/non-existent state URL: ' + m[1]);
+          }
+        }
+        if (obj.itemListElement.length !== stateDirFiles.length) {
+          errors.push('funeral-home-gpl-directory.html JSON-LD ItemList count (' + obj.itemListElement.length + ') != active state pages (' + stateDirFiles.length + ')');
+        }
+      }
+    } catch (e) {
+      errors.push('funeral-home-gpl-directory.html invalid JSON-LD: ' + e.message);
+    }
+  }
+
   if (errors.length > 0) {
     console.error('PHASE 2 GUARD FAIL (' + errors.length + ' violation(s)):');
     errors.slice(0, 30).forEach(e => console.error('  - ' + e));

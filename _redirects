@@ -1131,3 +1131,31 @@ https://funeralcostanalyzer.netlify.app/sitemap-index    https://funeralcostanal
 /funeral-home-prices-dallas    https://funeralcostanalyzer.com/funeral-home-prices-dallas.html    301!
 /funeral-home-prices-san-diego    https://funeralcostanalyzer.com/funeral-home-prices-san-diego.html    301!
 /funeral-home-prices-austin    https://funeralcostanalyzer.com/funeral-home-prices-austin.html    301!
+
+# Phase 2 Repair: consolidate thin 1-2 home state GPL pages onto main hub
+/gpl-directory-arkansas.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-arkansas    /funeral-home-gpl-directory.html    301
+/gpl-directory-connecticut.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-connecticut    /funeral-home-gpl-directory.html    301
+/gpl-directory-delaware.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-delaware    /funeral-home-gpl-directory.html    301
+/gpl-directory-hawaii.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-hawaii    /funeral-home-gpl-directory.html    301
+/gpl-directory-iowa.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-iowa    /funeral-home-gpl-directory.html    301
+/gpl-directory-kentucky.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-kentucky    /funeral-home-gpl-directory.html    301
+/gpl-directory-louisiana.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-louisiana    /funeral-home-gpl-directory.html    301
+/gpl-directory-michigan.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-michigan    /funeral-home-gpl-directory.html    301
+/gpl-directory-nebraska.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-nebraska    /funeral-home-gpl-directory.html    301
+/gpl-directory-new-mexico.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-new-mexico    /funeral-home-gpl-directory.html    301
+/gpl-directory-north-dakota.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-north-dakota    /funeral-home-gpl-directory.html    301
+/gpl-directory-oklahoma.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-oklahoma    /funeral-home-gpl-directory.html    301
+/gpl-directory-utah.html    /funeral-home-gpl-directory.html    301
+/gpl-directory-utah    /funeral-home-gpl-directory.html    301
