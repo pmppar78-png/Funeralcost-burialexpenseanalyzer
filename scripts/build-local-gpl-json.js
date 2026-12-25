@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* Build /data/local-gpl-2026.json from /local-gpl-2026.csv.
-   Resilient to future expanded rows and optional columns (zip, county, metro,
-   verified_date, traditional_burial / traditional_funeral).
+   HARD BUILD-TIME GUARD: exits non-zero if any row lacks required verification metadata
+   (source_url, gpl_effective, retrieved_date, home_name, address, city, state),
+   has undated/pre-2025/synthetic entries, has duplicates, or if local-gpl-2026.csv
+   and data/local-gpl-2026.csv are out of sync.
    Run: node scripts/build-local-gpl-json.js */
 'use strict';
 
@@ -10,9 +12,15 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const CSV_PATH = path.join(ROOT, 'local-gpl-2026.csv');
+const DATA_CSV_PATH = path.join(ROOT, 'data', 'local-gpl-2026.csv');
 const OUT_PATH = path.join(ROOT, 'data', 'local-gpl-2026.json');
 
-/* Fallback 3-digit ZIP prefix by normalized "city|ST" for rows whose address omits a 5-digit ZIP. */
+const US_STATES = new Set([
+  'AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME',
+  'MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI',
+  'SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'
+]);
+
 const CITY_ZIP3_FALLBACK = {
   'new york city|NY': '100', 'new york|NY': '100', 'brooklyn|NY': '112', 'queens|NY': '113', 'bronx|NY': '104',
   'los angeles|CA': '900', 'san diego|CA': '921', 'san francisco|CA': '941', 'san jose|CA': '951', 'sacramento|CA': '958', 'fresno|CA': '937', 'oakland|CA': '946',
@@ -36,31 +44,19 @@ function parseCsv(text) {
     const ch = text[i];
     if (inQuotes) {
       if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += ch;
-      }
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
     } else {
-      if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ',') {
-        row.push(field);
-        field = '';
-      } else if (ch === '\r') {
-        continue;
-      } else if (ch === '\n') {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { row.push(field); field = ''; }
+      else if (ch === '\r') continue;
+      else if (ch === '\n') {
         row.push(field);
         if (row.some(c => c.trim() !== '')) rows.push(row);
         row = [];
         field = '';
-      } else {
-        field += ch;
-      }
+      } else field += ch;
     }
   }
   if (field.length > 0 || row.length > 0) {
@@ -69,11 +65,9 @@ function parseCsv(text) {
   }
   if (rows.length < 2) return [];
   const headers = rows[0].map(h => h.trim().toLowerCase());
-  return rows.slice(1).map(cols => {
-    const obj = {};
-    headers.forEach((h, idx) => {
-      obj[h] = (cols[idx] || '').trim();
-    });
+  return rows.slice(1).map((cols, idx) => {
+    const obj = { _rowNum: idx + 2 };
+    headers.forEach((h, i) => { obj[h] = (cols[i] || '').trim(); });
     return obj;
   });
 }
@@ -97,24 +91,83 @@ function extractZip(explicitZip, address) {
   return atEnd ? atEnd[1] : '';
 }
 
+function normKey(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+const SYNTHETIC_RE = /\b(?:sample\s+funeral|example\s+funeral|placeholder|tbd|synthetic|fabricated|estimated\s+typical|lorem\s+ipsum|test\s+home|not\s+stated)\b/i;
+
 function main() {
   if (!fs.existsSync(CSV_PATH)) {
-    throw new Error('Missing source CSV: ' + CSV_PATH);
+    console.error('BUILD GUARD FAIL: Missing source CSV: ' + CSV_PATH);
+    process.exit(1);
   }
   const raw = fs.readFileSync(CSV_PATH, 'utf8');
+  if (fs.existsSync(DATA_CSV_PATH)) {
+    const rawData = fs.readFileSync(DATA_CSV_PATH, 'utf8');
+    if (raw !== rawData) {
+      console.error('BUILD GUARD FAIL: local-gpl-2026.csv and data/local-gpl-2026.csv are out of sync!');
+      process.exit(1);
+    }
+  } else {
+    console.error('BUILD GUARD FAIL: Missing data/local-gpl-2026.csv mirror!');
+    process.exit(1);
+  }
+
   const records = parseCsv(raw);
+  if (records.length === 0) {
+    console.error('BUILD GUARD FAIL: Source CSV contains 0 rows.');
+    process.exit(1);
+  }
+
+  const errors = [];
   const byState = {};
   const citySet = new Set();
+  const seenHomeCityState = new Set();
+  const seenAddrState = new Set();
   let total = 0;
 
   for (const r of records) {
+    const rowLabel = 'Row ' + r._rowNum + ' (' + (r.home_name || 'UNNAMED') + ')';
     const state = (r.state || '').toUpperCase().trim();
-    const homeName = (r.home_name || r.name || '').trim();
-    const sourceUrl = (r.source_url || '').trim();
-    if (!state || !homeName || !/^https?:\/\//i.test(sourceUrl)) continue;
-
     const city = (r.city || '').trim();
+    const homeName = (r.home_name || r.name || '').trim();
     const address = (r.address || '').trim();
+    const sourceUrl = (r.source_url || '').trim();
+    const gplEffective = (r.gpl_effective || '').trim();
+    const verifiedDate = (r.verified_date || r.retrieved_date || '').trim();
+
+    if (!homeName) errors.push(rowLabel + ': missing home_name');
+    if (!address) errors.push(rowLabel + ': missing address');
+    if (!city) errors.push(rowLabel + ': missing city');
+    if (!state || !US_STATES.has(state)) errors.push(rowLabel + ': invalid or missing state "' + state + '"');
+    if (!/^https:\/\//i.test(sourceUrl)) errors.push(rowLabel + ': missing or non-https source_url "' + sourceUrl + '"');
+    if (!/^202[5-9]-\d{2}-\d{2}$/.test(gplEffective)) errors.push(rowLabel + ': missing, undated, or pre-2025 gpl_effective "' + gplEffective + '"');
+    if (!/^202[5-9]-\d{2}-\d{2}$/.test(verifiedDate)) errors.push(rowLabel + ': missing or invalid retrieved_date "' + verifiedDate + '"');
+
+    if (SYNTHETIC_RE.test(homeName) || SYNTHETIC_RE.test(address) || SYNTHETIC_RE.test(gplEffective)) {
+      errors.push(rowLabel + ': contains synthetic/placeholder text');
+    }
+
+    const basicNum = parseFirstPrice(r.basic_services);
+    const dcLowNum = parseFirstPrice(r.direct_cremation_low) || parseFirstPrice(r.direct_cremation);
+    const isNotAvailDc = /not\s+available/i.test(r.direct_cremation || '');
+    if (!basicNum && !dcLowNum && !isNotAvailDc) {
+      errors.push(rowLabel + ': lacks both basic_services and direct_cremation price');
+    }
+
+    const hcsKey = normKey(homeName) + '|' + normKey(city) + '|' + state;
+    if (seenHomeCityState.has(hcsKey)) {
+      errors.push(rowLabel + ': duplicate home_name + city + state');
+    }
+    seenHomeCityState.add(hcsKey);
+
+    const addrKey = normKey(address) + '|' + state;
+    if (seenAddrState.has(addrKey)) {
+      errors.push(rowLabel + ': duplicate address + state');
+    }
+    seenAddrState.add(addrKey);
+
     const zip = extractZip(r.zip || r.zip_code, address);
     let zip3 = zip ? zip.slice(0, 3) : '';
     if (!zip3) {
@@ -122,10 +175,6 @@ function main() {
       zip3 = CITY_ZIP3_FALLBACK[key] || '';
     }
 
-    const verifiedDate = (r.verified_date || r.retrieved_date || '').trim();
-    const gplEffective = (r.gpl_effective || '').trim();
-    const basicNum = parseFirstPrice(r.basic_services);
-    const dcLowNum = parseFirstPrice(r.direct_cremation_low) || parseFirstPrice(r.direct_cremation);
     const ibLowNum = parseFirstPrice(r.immediate_burial);
     const tradDisplay = (r.traditional_funeral || r.traditional_burial || '').trim();
     const tradNum = parseFirstPrice(tradDisplay);
@@ -159,7 +208,12 @@ function main() {
     total++;
   }
 
-  // Sort homes within each state deterministically by city, then direct cremation low, then name
+  if (errors.length > 0) {
+    console.error('BUILD GUARD FAIL: ' + errors.length + ' validation error(s) in local-gpl-2026.csv:');
+    errors.slice(0, 25).forEach(e => console.error('  - ' + e));
+    process.exit(1);
+  }
+
   Object.keys(byState).sort().forEach(st => {
     byState[st].sort((a, b) => {
       if (a.city !== b.city) return a.city.localeCompare(b.city);
@@ -183,7 +237,7 @@ function main() {
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
   console.log(
-    'build-local-gpl-json: wrote ' + total + ' verified posted GPLs across ' +
+    'build-local-gpl-json [GUARD PASS]: wrote ' + total + ' verified posted GPLs across ' +
     payload.states_covered + ' states and ' + payload.cities_covered + ' cities -> data/local-gpl-2026.json'
   );
 }
