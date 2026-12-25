@@ -36,6 +36,35 @@
     .gpl-state-pill { display: inline-block; padding: 0.35rem 0.7rem; background: #fff; border: 1px solid #c9b8a8; border-radius: 999px; font-size: 0.84rem; color: #2c1e16; text-decoration: none; font-weight: 600; }
     .gpl-state-pill:hover { background: #f3ece4; border-color: #5c3d2e; }
     .gpl-home-addr { display: block; font-size: 0.8rem; color: #594a42; font-weight: 400; margin-top: 0.15rem; }
+    /* Desktop GPL tables: keep all columns, including Source / Official GPL, inside the 796px wrapper. Mobile stacked cards (<=480px) stay unchanged. */
+    @media (min-width: 481px) {
+      table.guide-table.gpl-fit-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+        font-size: 0.75rem;
+      }
+      table.guide-table.gpl-fit-table th,
+      table.guide-table.gpl-fit-table td {
+        padding: 0.4rem 0.28rem;
+        overflow-wrap: break-word;
+        word-break: normal;
+        vertical-align: top;
+      }
+      table.guide-table.gpl-fit-table th {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Funeral home"] {
+        max-width: 10.75rem;
+      }
+      table.guide-table.gpl-fit-table td[data-label="Source"],
+      table.guide-table.gpl-fit-table td[data-label="Source"] a,
+      table.guide-table.gpl-fit-table th:last-child {
+        white-space: nowrap;
+      }
+    }
     .gpl-cite-box { background: #f8f4ef; border: 1px solid #dfd3c6; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
     @media (max-width: 480px) {
       .gpl-table-caption { display: block; width: 100%; }
@@ -46,7 +75,7 @@
   {"@context":"https://schema.org","@type":"Dataset","name":"Verified Indiana Funeral Home General Price Lists (2026 Directory)","description":"Compare 13 verified Indiana funeral home General Price Lists across 12 cities with direct source links, effective dates, direct cremation prices, and basic services fees.","url":"https://funeralcostanalyzer.com/gpl-directory-indiana.html","datePublished":"2026-12-24","dateModified":"2026-12-24","creator":{"@type":"Organization","name":"FuneralCostAnalyzer","url":"https://funeralcostanalyzer.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://funeralcostanalyzer.com/local-gpl-2026.csv"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ItemList","name":"Verified Indiana Funeral Home General Price Lists","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"name":"Allen Funeral Home and Crematory (Bloomington, IN)","url":"https://cdn.f1connect.net/cdn/13934D-rjY/gpl/Allen%20Funeral%20Home%20and%20Crematory%20GPL.pdf"},{"@type":"ListItem","position":2,"name":"Bussell Family Funerals (Carmel, IN)","url":"https://s3.amazonaws.com/CFSV2/fileuploads/7006/GeneralPriceListNovember12025.pdf"},{"@type":"ListItem","position":3,"name":"New Comer Cremations & Funerals - Charlestown (Charlestown, IN)","url":"https://cdn.newcomer.com/prod/price-lists/Charlestown%20GPL.pdf"},{"@type":"ListItem","position":4,"name":"Hartzler-Gutermuth-Inman Funeral Home (Elkhart, IN)","url":"https://s3.amazonaws.com/CFSV2/fileuploads/13951/2025GPL.pdf"},{"@type":"ListItem","position":5,"name":"Stillinger Family Funeral Homes (Greenfield, IN)","url":"https://irp.cdn-website.com/92b56cc0/files/uploaded/Stillinger+GPL+-+Sept.+1-+2026.pdf"},{"@type":"ListItem","position":6,"name":"Lavenia & Summers Home for Funerals (Indianapolis, IN)","url":"https://irp.cdn-website.com/388bbbcd/files/uploaded/Lavenia+Summers+GPL.pdf"},{"@type":"ListItem","position":7,"name":"Indiana Funeral Care North (Indianapolis, IN)","url":"https://irp.cdn-website.com/bbae4094/files/uploaded/GPL+SEPT+2026.pdf"},{"@type":"ListItem","position":8,"name":"Carlisle-Branson Funeral Service & Crematory (Mooresville, IN)","url":"https://carlislebranson.com/wp-content/uploads/GPL-CARL-011625-7515-v11-1.pdf"},{"@type":"ListItem","position":9,"name":"Newcomer Cremations, Funerals & Receptions — Southern Indiana Chapel (New Albany, IN)","url":"https://cdn.newcomer.com/prod/price-lists/Kentuckiana%2093%20GPL.pdf"},{"@type":"ListItem","position":10,"name":"Sproles Family Funeral Home (New Castle, IN)","url":"https://cdn.f1connect.net/cdn/13454D-8TU/gpl/Sproles%20Family%20Funeral%20Home%20GPL.pdf"},{"@type":"ListItem","position":11,"name":"Harper Community Funeral Home (New Haven, IN)","url":"https://cdn.f1connect.net/cdn/15244D-TD4/gpl/Harper%20Community%20Funeral%20Home%20GPL.pdf"},{"@type":"ListItem","position":12,"name":"Stegall-Berheide-Orr Funeral Home (Richmond, IN)","url":"https://irp.cdn-website.com/5333e02a/files/uploaded/Current+General+Price+List+2025.pdf"},{"@type":"ListItem","position":13,"name":"Tippecanoe Memory Gardens Funeral Chapel (West Lafayette, IN)","url":"https://www.tippecanoefuneralchapel.com/wp-content/uploads/2026/08/TFH-GPL-08-11-26.pdf"}]}
+  {"@context":"https://schema.org","@type":"ItemList","name":"Verified Indiana Funeral Home General Price Lists","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"name":"Allen Funeral Home and Crematory (Bloomington, IN)","url":"https://cdn.f1connect.net/cdn/13934D-rjY/gpl/Allen%20Funeral%20Home%20and%20Crematory%20GPL.pdf"},{"@type":"ListItem","position":2,"name":"Bussell Family Funerals (Carmel, IN)","url":"https://s3.amazonaws.com/CFSV2/fileuploads/7006/GeneralPriceListNovember12025.pdf"},{"@type":"ListItem","position":3,"name":"New Comer Cremations & Funerals - Charlestown (IN)","url":"https://cdn.newcomer.com/prod/price-lists/Charlestown%20GPL.pdf"},{"@type":"ListItem","position":4,"name":"Hartzler-Gutermuth-Inman Funeral Home (Elkhart, IN)","url":"https://s3.amazonaws.com/CFSV2/fileuploads/13951/2025GPL.pdf"},{"@type":"ListItem","position":5,"name":"Stillinger Family Funeral Homes (Greenfield, IN)","url":"https://irp.cdn-website.com/92b56cc0/files/uploaded/Stillinger+GPL+-+Sept.+1-+2026.pdf"},{"@type":"ListItem","position":6,"name":"Lavenia & Summers Home for Funerals (Indianapolis, IN)","url":"https://irp.cdn-website.com/388bbbcd/files/uploaded/Lavenia+Summers+GPL.pdf"},{"@type":"ListItem","position":7,"name":"Indiana Funeral Care North (Indianapolis, IN)","url":"https://irp.cdn-website.com/bbae4094/files/uploaded/GPL+SEPT+2026.pdf"},{"@type":"ListItem","position":8,"name":"Carlisle-Branson Funeral Service & Crematory (Mooresville, IN)","url":"https://carlislebranson.com/wp-content/uploads/GPL-CARL-011625-7515-v11-1.pdf"},{"@type":"ListItem","position":9,"name":"Newcomer Cremations, Funerals & Receptions — Southern Indiana Chapel (New Albany, IN)","url":"https://cdn.newcomer.com/prod/price-lists/Kentuckiana%2093%20GPL.pdf"},{"@type":"ListItem","position":10,"name":"Sproles Family Funeral Home (New Castle, IN)","url":"https://cdn.f1connect.net/cdn/13454D-8TU/gpl/Sproles%20Family%20Funeral%20Home%20GPL.pdf"},{"@type":"ListItem","position":11,"name":"Harper Community Funeral Home (New Haven, IN)","url":"https://cdn.f1connect.net/cdn/15244D-TD4/gpl/Harper%20Community%20Funeral%20Home%20GPL.pdf"},{"@type":"ListItem","position":12,"name":"Stegall-Berheide-Orr Funeral Home (Richmond, IN)","url":"https://irp.cdn-website.com/5333e02a/files/uploaded/Current+General+Price+List+2025.pdf"},{"@type":"ListItem","position":13,"name":"Tippecanoe Memory Gardens Funeral Chapel (West Lafayette, IN)","url":"https://www.tippecanoefuneralchapel.com/wp-content/uploads/2026/08/TFH-GPL-08-11-26.pdf"}]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://funeralcostanalyzer.com/"},{"@type":"ListItem","position":2,"name":"Verified GPL Directory","item":"https://funeralcostanalyzer.com/funeral-home-gpl-directory.html"},{"@type":"ListItem","position":3,"name":"Indiana","item":"https://funeralcostanalyzer.com/gpl-directory-indiana.html"}]}
@@ -146,8 +175,8 @@
       <section>
         <h2>Verified Indiana General Price List Table</h2>
         <p>For Indiana families comparing providers in Bloomington, Carmel, Charlestown, Elkhart, and 8 additional Indiana communities, the FTC Funeral Rule (16 CFR Part 453) guarantees an itemized General Price List on request; 13 of 13 IN providers below post direct cremation figures and 12 itemize a separate basic services fee, each linked directly to the Indiana funeral home's own source document.</p>
-        <div class="guide-table-wrapper">
-          <table class="guide-table">
+        <div class="guide-table-wrapper gpl-fit-wrap">
+          <table class="guide-table gpl-fit-table">
             <caption class="gpl-table-caption">Verified Indiana Funeral Home General Price Lists (2025&ndash;2026 Effective Dates)</caption>
             <thead>
               <tr>
