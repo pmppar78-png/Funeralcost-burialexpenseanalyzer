@@ -173,6 +173,13 @@ function main() {
 
   const generatedUrls = [];
 
+  const hasDC = stateCodes.includes('DC');
+  const realStatesCount = hasDC ? stateCodes.length - 1 : stateCodes.length;
+  const jurisdictionPhrase = hasDC ? `${realStatesCount} states + DC` : `${stateCodes.length} states`;
+  const jurisdictionKpi = hasDC ? `${realStatesCount} States + DC` : `${stateCodes.length} States`;
+  const jurisdictionCountWord = hasDC ? `${data.states_covered} jurisdictions` : `${jurisdictionPhrase}`;
+  const nonCaJurisdictionPhrase = hasDC ? `${realStatesCount - 1} other states + DC` : `${nonCaJurisdictionPhrase}`;
+
   // 1. Build State Directory Pages (ONLY for states with >= 3 verified homes)
   const MIN_STANDALONE_HOMES = 3;
   const stateSummaries = [];
@@ -180,6 +187,7 @@ function main() {
   for (const st of stateCodes) {
     const stateName = STATE_NAMES[st] || st;
     const stateSlug = slugify(stateName);
+    const stateInLabel = st === 'DC' ? 'the District of Columbia' : stateName;
     const filename = `gpl-directory-${stateSlug}.html`;
     const homes = data.by_state[st];
     const cities = [...new Set(homes.map(h => h.city).filter(Boolean))].sort();
@@ -213,7 +221,7 @@ function main() {
             </tr>`).join('\n');
 
     const relatedLinks = [
-      `<li><a href="funeral-home-gpl-directory.html">All ${stateCodes.length} States GPL Directory</a></li>`,
+      `<li><a href="funeral-home-gpl-directory.html">All ${jurisdictionCountWord.replace('j','J')} GPL Directory</a></li>`,
       '<li><a href="2026-funeral-price-dispersion-study.html">2026 Price Dispersion Study</a></li>',
       '<li><a href="2026-funeral-basic-services-fee-study.html">2026 Basic Services Fee Study</a></li>',
       hasFuneralState ? `<li><a href="${funeralStateFile}">${esc(stateName)} Funeral Costs Guide</a></li>` : '',
@@ -232,8 +240,8 @@ function main() {
     const stLowDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => a.direct_cremation_low - b.direct_cremation_low)[0];
     const stHighDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => b.direct_cremation_low - a.direct_cremation_low)[0];
     const stSpreadNote = (stLowDcHome && stHighDcHome && stLowDcHome.home_name !== stHighDcHome.home_name)
-      ? `In ${stateName}, published direct cremation pricing runs from ${fmt$(stLowDcHome.direct_cremation_low)} at ${stLowDcHome.home_name} (${stLowDcHome.city}) to ${fmt$(stHighDcHome.direct_cremation_low)} at ${stHighDcHome.home_name} (${stHighDcHome.city}), a ${fmt$(stHighDcHome.direct_cremation_low - stLowDcHome.direct_cremation_low)} gap across verified ${st} providers.`
-      : `In ${stateName}, ${stLowDcHome ? `${stLowDcHome.home_name} in ${stLowDcHome.city} lists direct cremation starting at ${fmt$(stLowDcHome.direct_cremation_low)}` : `verified ${st} listings reflect each provider's posted FTC line items`} with unlisted services intentionally left blank.`;
+      ? `In ${stateInLabel}, published direct cremation pricing runs from ${fmt$(stLowDcHome.direct_cremation_low)} at ${stLowDcHome.home_name} (${stLowDcHome.city}) to ${fmt$(stHighDcHome.direct_cremation_low)} at ${stHighDcHome.home_name} (${stHighDcHome.city}), a ${fmt$(stHighDcHome.direct_cremation_low - stLowDcHome.direct_cremation_low)} gap across verified ${st} providers.`
+      : `In ${stateInLabel}, ${stLowDcHome ? `${stLowDcHome.home_name} in ${stLowDcHome.city} lists direct cremation starting at ${fmt$(stLowDcHome.direct_cremation_low)}` : `verified ${st} listings reflect each provider's posted FTC line items`} with unlisted services intentionally left blank.`;
     const stTableIntro = `For ${stateName} families comparing providers in ${stCityClause}, the FTC Funeral Rule (16 CFR Part 453) guarantees an itemized General Price List on request; ${sDc.n} of ${homes.length} ${st} providers below post direct cremation figures and ${sBasic.n} itemize a separate basic services fee, each linked directly to the ${stateName} funeral home's own source document.`;
     const stVerifyNote = `This ${stateName} directory (${homes.length} ${st} funeral ${homes.length === 1 ? 'home' : 'homes'} across ${cities.length} ${cities.length === 1 ? 'city' : 'cities'}) includes ${st2026Count} lists dated in 2026 and ${st2025Count} dated in 2025 (effective ${stOldestEff} through ${stNewestEff}), transcribed exclusively from each ${stateName} provider's own GPL with zero synthetic estimates and scheduled for full ${st} re-verification every January.`;
     const title = `Verified ${stateName} Funeral Home General Price Lists (2026 Directory)`;
@@ -350,7 +358,7 @@ ${rowsHtml}
   // 2. Build National Verified GPL Directory Hub
   const hubFilename = 'funeral-home-gpl-directory.html';
   const hubTitle = 'National Verified Funeral Home General Price List Directory (2026)';
-  const hubDesc = `Browse ${data.total_homes} verified U.S. funeral home General Price Lists across ${data.states_covered} states and ${data.cities_covered} cities. Compare real posted direct cremation, basic services, immediate burial, and embalming prices with official GPL source links.`;
+  const hubDesc = `Browse ${data.total_homes} verified U.S. funeral home General Price Lists across ${jurisdictionPhrase} and ${data.cities_covered} cities. Compare real posted direct cremation, basic services, immediate burial, and embalming prices with official GPL source links.`;
 
   const standaloneSummaries = stateSummaries.filter(s => s.isStandalone);
   const hubOnlySummaries = stateSummaries.filter(s => !s.isStandalone);
@@ -387,7 +395,7 @@ ${rowsHtml}
       <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Updated <time datetime="${today}">December 24, 2026</time></p>
 
       <div class="gpl-answer-box">
-        <p><strong>Direct answer:</strong> This directory tracks <strong>${data.total_homes} verified U.S. funeral homes</strong> across <strong>${data.states_covered} states</strong> and <strong>${data.cities_covered} cities</strong> using primary 2025&ndash;2026 General Price Lists published directly by each funeral home. Across the national verified dataset, the median <strong>direct cremation</strong> starting price is <strong>${fmt$(natDc.median)}</strong> (interquartile range ${fmt$(natDc.q1)}&ndash;${fmt$(natDc.q3)}) and the median <strong>basic services fee</strong> is <strong>${fmt$(natBasic.median)}</strong> (interquartile range ${fmt$(natBasic.q1)}&ndash;${fmt$(natBasic.q3)}).</p>
+        <p><strong>Direct answer:</strong> This directory tracks <strong>${data.total_homes} verified U.S. funeral homes</strong> across <strong>${jurisdictionPhrase}</strong> and <strong>${data.cities_covered} cities</strong> using primary 2025&ndash;2026 General Price Lists published directly by each funeral home. Across the national verified dataset, the median <strong>direct cremation</strong> starting price is <strong>${fmt$(natDc.median)}</strong> (interquartile range ${fmt$(natDc.q1)}&ndash;${fmt$(natDc.q3)}) and the median <strong>basic services fee</strong> is <strong>${fmt$(natBasic.median)}</strong> (interquartile range ${fmt$(natBasic.q1)}&ndash;${fmt$(natBasic.q3)}).</p>
       </div>
 
       <div class="gpl-kpi-grid">
@@ -398,7 +406,7 @@ ${rowsHtml}
         </div>
         <div class="gpl-kpi-card">
           <div class="gpl-kpi-label">Geographic Coverage</div>
-          <div class="gpl-kpi-value">${data.states_covered} States</div>
+          <div class="gpl-kpi-value">${jurisdictionKpi}</div>
           <div class="gpl-kpi-sub">${data.cities_covered} U.S. cities</div>
         </div>
         <div class="gpl-kpi-card">
@@ -547,7 +555,7 @@ ${additionalStatesRowsHtml}
   const studyTitle = '2026 U.S. Direct Cremation & Basic-Services Fee Dispersion Study';
   const dcRatio = natDc.p10 ? (natDc.p90 / natDc.p10).toFixed(1) : '—';
   const bsRatio = natBasic.p10 ? (natBasic.p90 / natBasic.p10).toFixed(1) : '—';
-  const studyDesc = `Original 2026 analysis of ${data.total_homes} verified U.S. funeral home General Price Lists across ${data.states_covered} states: direct cremation median ${fmt$(natDc.median)} (IQR ${fmt$(natDc.q1)}–${fmt$(natDc.q3)}) and basic services median ${fmt$(natBasic.median)} (IQR ${fmt$(natBasic.q1)}–${fmt$(natBasic.q3)}).`;
+  const studyDesc = `Original 2026 analysis of ${data.total_homes} verified U.S. funeral home General Price Lists across ${jurisdictionPhrase}: direct cremation median ${fmt$(natDc.median)} (IQR ${fmt$(natDc.q1)}–${fmt$(natDc.q3)}) and basic services median ${fmt$(natBasic.median)} (IQR ${fmt$(natBasic.q1)}–${fmt$(natBasic.q3)}).`;
 
   // Compute state dispersion rows (states with n >= 4)
   const studyStateRows = stateSummaries
@@ -600,7 +608,7 @@ ${additionalStatesRowsHtml}
       <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Published <time datetime="${today}">December 24, 2026</time></p>
 
       <div class="gpl-answer-box">
-        <p><strong>Key Finding:</strong> Across <strong>${data.total_homes} verified U.S. funeral home General Price Lists</strong> across <strong>${data.states_covered} states</strong> and <strong>${data.cities_covered} cities</strong>, published <strong>direct cremation</strong> starting prices span from <strong>${fmt$(natDc.min)}</strong> to <strong>${fmt$(natDc.max)}</strong> (median <strong>${fmt$(natDc.median)}</strong>; interquartile range ${fmt$(natDc.q1)}&ndash;${fmt$(natDc.q3)}; 90th-to-10th percentile ratio of <strong>${dcRatio}x</strong>). Non-declinable <strong>basic services fees</strong> span from <strong>${fmt$(natBasic.min)}</strong> to <strong>${fmt$(natBasic.max)}</strong> (median <strong>${fmt$(natBasic.median)}</strong>; IQR ${fmt$(natBasic.q1)}&ndash;${fmt$(natBasic.q3)}; 90th-to-10th percentile ratio of <strong>${bsRatio}x</strong>).${topCitySpread ? ` Even within a single city, published direct cremation prices vary by up to <strong>${fmt$(topCitySpread.dc.spread)}</strong> (${esc(topCitySpread.label)}: ${fmt$(topCitySpread.dc.min)} to ${fmt$(topCitySpread.dc.max)} across ${topCitySpread.count} verified homes).` : ''}</p>
+        <p><strong>Key Finding:</strong> Across <strong>${data.total_homes} verified U.S. funeral home General Price Lists</strong> across <strong>${jurisdictionPhrase}</strong> and <strong>${data.cities_covered} cities</strong>, published <strong>direct cremation</strong> starting prices span from <strong>${fmt$(natDc.min)}</strong> to <strong>${fmt$(natDc.max)}</strong> (median <strong>${fmt$(natDc.median)}</strong>; interquartile range ${fmt$(natDc.q1)}&ndash;${fmt$(natDc.q3)}; 90th-to-10th percentile ratio of <strong>${dcRatio}x</strong>). Non-declinable <strong>basic services fees</strong> span from <strong>${fmt$(natBasic.min)}</strong> to <strong>${fmt$(natBasic.max)}</strong> (median <strong>${fmt$(natBasic.median)}</strong>; IQR ${fmt$(natBasic.q1)}&ndash;${fmt$(natBasic.q3)}; 90th-to-10th percentile ratio of <strong>${bsRatio}x</strong>).${topCitySpread ? ` Even within a single city, published direct cremation prices vary by up to <strong>${fmt$(topCitySpread.dc.spread)}</strong> (${esc(topCitySpread.label)}: ${fmt$(topCitySpread.dc.min)} to ${fmt$(topCitySpread.dc.max)} across ${topCitySpread.count} verified homes).` : ''}</p>
       </div>
 
       <div class="gpl-kpi-grid">
@@ -745,18 +753,18 @@ ${studyStateRows}
 
       <section>
         <h2>4. Methodology, Primary Sources &amp; Open Data</h2>
-        <p>This study analyzes <strong>${data.total_homes} verified General Price Lists</strong> collected directly from licensed U.S. funeral homes across ${data.states_covered} states. Under the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener noreferrer">Federal Trade Commission Funeral Rule (16 CFR Part 453)</a>, funeral providers must disclose itemized prices on a General Price List; in California, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&amp;sectionNum=7685." target="_blank" rel="noopener noreferrer">Business &amp; Professions Code &sect; 7685(b)</a> additionally requires funeral establishments with websites to post their GPL online.</p>
+        <p>This study analyzes <strong>${data.total_homes} verified General Price Lists</strong> collected directly from licensed U.S. funeral homes across ${jurisdictionPhrase}. Under the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener noreferrer">Federal Trade Commission Funeral Rule (16 CFR Part 453)</a>, funeral providers must disclose itemized prices on a General Price List; in California, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&amp;sectionNum=7685." target="_blank" rel="noopener noreferrer">Business &amp; Professions Code &sect; 7685(b)</a> additionally requires funeral establishments with websites to post their GPL online.</p>
         <ul>
           <li><strong>Zero synthetic or estimated prices:</strong> Every number is transcribed from a provider&rsquo;s own dated 2025&ndash;2026 GPL. Undated or pre-2025 lists are excluded by automated build guards.</li>
           <li><strong>Open CSV download:</strong> Journalists, researchers, and consumer advocates may download the full verified dataset with source URLs at <a href="/local-gpl-2026.csv">funeralcostanalyzer.com/local-gpl-2026.csv</a>.</li>
           <li><strong>Companion Study #2:</strong> <a href="2026-funeral-basic-services-fee-study.html">2026 U.S. Funeral Home Basic Services Fee &amp; Online GPL Transparency Study</a> &mdash; deep dive on non-declinable base fees, 2026 GPL freshness, and California vs. national online disclosure.</li>
-          <li><strong>Full state directory:</strong> <a href="funeral-home-gpl-directory.html">Browse all ${data.states_covered} state GPL directories</a> or estimate local costs with our <a href="/#calculator">Funeral Cost Calculator</a>.</li>
+          <li><strong>Full state directory:</strong> <a href="funeral-home-gpl-directory.html">Browse all ${standaloneSummaries.length} standalone state GPL directories</a> or estimate local costs with our <a href="/#calculator">Funeral Cost Calculator</a>.</li>
         </ul>
       </section>
 
       <section class="gpl-cite-box">
         <h2>How to Cite This Study</h2>
-        <p><strong>Suggested citation:</strong> Paradis, Paul. &ldquo;2026 U.S. Direct Cremation &amp; Basic-Services Fee Dispersion Study.&rdquo; <em>Funeral Cost Analyzer</em>, December 24, 2026. https://funeralcostanalyzer.com/2026-funeral-price-dispersion-study.html (Dataset: n = ${data.total_homes} verified U.S. funeral home General Price Lists across ${data.states_covered} states).</p>
+        <p><strong>Suggested citation:</strong> Paradis, Paul. &ldquo;2026 U.S. Direct Cremation &amp; Basic-Services Fee Dispersion Study.&rdquo; <em>Funeral Cost Analyzer</em>, December 24, 2026. https://funeralcostanalyzer.com/2026-funeral-price-dispersion-study.html (Dataset: n = ${data.total_homes} verified U.S. funeral home General Price Lists across ${jurisdictionPhrase}).</p>
         <p class="small muted">Press &amp; research inquiries: <a href="mailto:contact@funeralcostanalyzer.com">contact@funeralcostanalyzer.com</a></p>
       </section>`;
 
@@ -800,7 +808,7 @@ ${studyStateRows}
   // 3b. Build Original Data Study #2: Basic Services Fee & Online GPL Transparency Study
   const study2Filename = '2026-funeral-basic-services-fee-study.html';
   const study2Title = '2026 U.S. Funeral Home Basic Services Fee & Online GPL Transparency Study';
-  const study2Desc = `Empirical analysis of non-declinable basic services fees and online General Price List transparency across ${data.total_homes} verified U.S. funeral homes in ${data.states_covered} states (${data.cities_covered} cities).`;
+  const study2Desc = `Empirical analysis of non-declinable basic services fees and online General Price List transparency across ${data.total_homes} verified U.S. funeral homes in ${jurisdictionPhrase} (${data.cities_covered} cities).`;
 
   const pct = (n, d) => d ? ((n / d) * 100).toFixed(1) + '%' : '—';
   const bsVals = allHomes.map(h => h.basic_services).filter(n => typeof n === 'number' && n > 0);
@@ -872,7 +880,7 @@ ${studyStateRows}
       <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Published <time datetime="${today}">December 24, 2026</time></p>
 
       <div class="gpl-answer-box">
-        <p><strong>Key Finding:</strong> Across <strong>${data.total_homes} verified U.S. funeral home General Price Lists</strong> in <strong>${data.states_covered} states</strong> (${data.cities_covered} cities), <strong>${hasBsCount} providers (${pct(hasBsCount, data.total_homes)})</strong> publish a separate non-declinable <strong>basic services fee</strong>. The verified national median basic services fee is <strong>${fmt$(natBasic.median)}</strong> (interquartile range ${fmt$(natBasic.q1)}&ndash;${fmt$(natBasic.q3)}; 10th to 90th percentile ${fmt$(natBasic.p10)}&ndash;${fmt$(natBasic.p90)}, a <strong>${bsRatio2}x</strong> ratio; full range ${fmt$(natBasic.min)}&ndash;${fmt$(natBasic.max)}). In addition, <strong>${eff2026} of ${data.total_homes} verified GPLs (${pct(eff2026, data.total_homes)})</strong> carry a 2026 effective date, while ${eff2025} (${pct(eff2025, data.total_homes)}) carry a 2025 effective date.${topBsCity ? ` Even within a single city, non-declinable basic services fees vary by up to <strong>${fmt$(topBsCity.bs.spread)}</strong> (${esc(topBsCity.label)}: ${fmt$(topBsCity.bs.min)} to ${fmt$(topBsCity.bs.max)} across ${topBsCity.count} verified providers).` : ''}</p>
+        <p><strong>Key Finding:</strong> Across <strong>${data.total_homes} verified U.S. funeral home General Price Lists</strong> in <strong>${jurisdictionPhrase}</strong> (${data.cities_covered} cities), <strong>${hasBsCount} providers (${pct(hasBsCount, data.total_homes)})</strong> publish a separate non-declinable <strong>basic services fee</strong>. The verified national median basic services fee is <strong>${fmt$(natBasic.median)}</strong> (interquartile range ${fmt$(natBasic.q1)}&ndash;${fmt$(natBasic.q3)}; 10th to 90th percentile ${fmt$(natBasic.p10)}&ndash;${fmt$(natBasic.p90)}, a <strong>${bsRatio2}x</strong> ratio; full range ${fmt$(natBasic.min)}&ndash;${fmt$(natBasic.max)}). In addition, <strong>${eff2026} of ${data.total_homes} verified GPLs (${pct(eff2026, data.total_homes)})</strong> carry a 2026 effective date, while ${eff2025} (${pct(eff2025, data.total_homes)}) carry a 2025 effective date.${topBsCity ? ` Even within a single city, non-declinable basic services fees vary by up to <strong>${fmt$(topBsCity.bs.spread)}</strong> (${esc(topBsCity.label)}: ${fmt$(topBsCity.bs.min)} to ${fmt$(topBsCity.bs.max)} across ${topBsCity.count} verified providers).` : ''}</p>
       </div>
 
       <div class="gpl-kpi-grid">
@@ -1053,10 +1061,10 @@ ${bsCityRowsHtml}
 
       <section>
         <h2>5. Methodology, Primary Sources &amp; Open Data</h2>
-        <p>All statistics on this page are computed programmatically from <a href="/local-gpl-2026.csv">local-gpl-2026.csv</a> (${data.total_homes} verified U.S. funeral homes across ${data.states_covered} states and ${data.cities_covered} cities). Every record preserves the funeral home&rsquo;s direct HTTPS General Price List URL, printed effective date (2025&ndash;2026 only), and verification date, with zero synthetic or interpolated entries.</p>
+        <p>All statistics on this page are computed programmatically from <a href="/local-gpl-2026.csv">local-gpl-2026.csv</a> (${data.total_homes} verified U.S. funeral homes across ${jurisdictionPhrase} and ${data.cities_covered} cities). Every record preserves the funeral home&rsquo;s direct HTTPS General Price List URL, printed effective date (2025&ndash;2026 only), and verification date, with zero synthetic or interpolated entries.</p>
         <ul>
           <li><strong>Companion Study #1:</strong> <a href="2026-funeral-price-dispersion-study.html">2026 U.S. Direct Cremation &amp; Basic-Services Fee Dispersion Study</a></li>
-          <li><strong>National Verified Directory:</strong> <a href="funeral-home-gpl-directory.html">Browse all ${data.states_covered} state GPL directories</a></li>
+          <li><strong>National Verified Directory:</strong> <a href="funeral-home-gpl-directory.html">Browse all ${standaloneSummaries.length} standalone state GPL directories</a></li>
           <li><strong>Open CSV Download:</strong> <a href="/local-gpl-2026.csv">funeralcostanalyzer.com/local-gpl-2026.csv</a></li>
           <li><strong>Consumer Rights &amp; Tools:</strong> <a href="ftc-funeral-rule-guide.html">FTC Funeral Rule Guide</a> &middot; <a href="/#calculator">ZIP-Code Funeral Cost Calculator</a></li>
         </ul>
@@ -1064,7 +1072,7 @@ ${bsCityRowsHtml}
 
       <section class="gpl-cite-box">
         <h2>How to Cite This Study</h2>
-        <p><strong>Suggested citation:</strong> Paradis, Paul. &ldquo;2026 U.S. Funeral Home Basic Services Fee &amp; Online GPL Transparency Study.&rdquo; <em>Funeral Cost Analyzer</em>, December 24, 2026. https://funeralcostanalyzer.com/2026-funeral-basic-services-fee-study.html (Dataset: n = ${data.total_homes} verified U.S. funeral home General Price Lists across ${data.states_covered} states).</p>
+        <p><strong>Suggested citation:</strong> Paradis, Paul. &ldquo;2026 U.S. Funeral Home Basic Services Fee &amp; Online GPL Transparency Study.&rdquo; <em>Funeral Cost Analyzer</em>, December 24, 2026. https://funeralcostanalyzer.com/2026-funeral-basic-services-fee-study.html (Dataset: n = ${data.total_homes} verified U.S. funeral home General Price Lists across ${jurisdictionPhrase}).</p>
         <p class="small muted">Press &amp; research inquiries: <a href="mailto:contact@funeralcostanalyzer.com">contact@funeralcostanalyzer.com</a></p>
       </section>`;
 
