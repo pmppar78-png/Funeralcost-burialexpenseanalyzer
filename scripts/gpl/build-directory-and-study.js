@@ -228,7 +228,7 @@ function main() {
     const st2026Count = homes.filter(h => String(h.gpl_effective || '').startsWith('2026')).length;
     const st2025Count = homes.length - st2026Count;
     const stTopCities = cities.slice(0, 4).join(', ');
-    const stCityClause = cities.length > 4 ? `${stTopCities}, and ${cities.length - 4} additional ${stateName} communities` : (cities.length > 1 ? cities.slice(0, -1).join(', ') + ' and ' + cities[cities.length - 1] : (cities[0] || stateName));
+    const stCityClause = cities.length > 4 ? `${stTopCities}, and ${cities.length - 4} additional ${stateName} ${cities.length - 4 === 1 ? 'community' : 'communities'}` : (cities.length > 1 ? cities.slice(0, -1).join(', ') + ' and ' + cities[cities.length - 1] : (cities[0] || stateName));
     const stLowDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => a.direct_cremation_low - b.direct_cremation_low)[0];
     const stHighDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => b.direct_cremation_low - a.direct_cremation_low)[0];
     const stSpreadNote = (stLowDcHome && stHighDcHome && stLowDcHome.home_name !== stHighDcHome.home_name)
