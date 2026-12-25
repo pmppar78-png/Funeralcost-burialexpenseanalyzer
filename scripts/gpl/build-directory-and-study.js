@@ -214,6 +214,20 @@ function main() {
       '<li><a href="ftc-funeral-rule-guide.html">Your Rights Under the FTC Funeral Rule (16 CFR Part 453)</a></li>'
     ].filter(Boolean).join('\n          ');
 
+    const stEffs = homes.map(h => h.gpl_effective).filter(Boolean).sort();
+    const stOldestEff = stEffs[0] || '2025';
+    const stNewestEff = stEffs[stEffs.length - 1] || '2026';
+    const st2026Count = homes.filter(h => String(h.gpl_effective || '').startsWith('2026')).length;
+    const st2025Count = homes.length - st2026Count;
+    const stTopCities = cities.slice(0, 4).join(', ');
+    const stCityClause = cities.length > 4 ? `${stTopCities}, and ${cities.length - 4} additional ${stateName} communities` : (cities.length > 1 ? cities.slice(0, -1).join(', ') + ' and ' + cities[cities.length - 1] : (cities[0] || stateName));
+    const stLowDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => a.direct_cremation_low - b.direct_cremation_low)[0];
+    const stHighDcHome = homes.filter(h => h.direct_cremation_low > 0).sort((a, b) => b.direct_cremation_low - a.direct_cremation_low)[0];
+    const stSpreadNote = (stLowDcHome && stHighDcHome && stLowDcHome.home_name !== stHighDcHome.home_name)
+      ? `In ${stateName}, published direct cremation pricing runs from ${fmt$(stLowDcHome.direct_cremation_low)} at ${stLowDcHome.home_name} (${stLowDcHome.city}) to ${fmt$(stHighDcHome.direct_cremation_low)} at ${stHighDcHome.home_name} (${stHighDcHome.city}), a ${fmt$(stHighDcHome.direct_cremation_low - stLowDcHome.direct_cremation_low)} gap across verified ${st} providers.`
+      : `In ${stateName}, ${stLowDcHome ? `${stLowDcHome.home_name} in ${stLowDcHome.city} lists direct cremation starting at ${fmt$(stLowDcHome.direct_cremation_low)}` : `verified ${st} listings reflect each provider's posted FTC line items`} with unlisted services intentionally left blank.`;
+    const stTableIntro = `For ${stateName} families comparing providers in ${stCityClause}, the FTC Funeral Rule (16 CFR Part 453) guarantees an itemized General Price List on request; ${sDc.n} of ${homes.length} ${st} providers below post direct cremation figures and ${sBasic.n} itemize a separate basic services fee, each linked directly to the ${stateName} funeral home's own source document.`;
+    const stVerifyNote = `This ${stateName} directory (${homes.length} ${st} funeral ${homes.length === 1 ? 'home' : 'homes'} across ${cities.length} ${cities.length === 1 ? 'city' : 'cities'}) includes ${st2026Count} lists dated in 2026 and ${st2025Count} dated in 2025 (effective ${stOldestEff} through ${stNewestEff}), transcribed exclusively from each ${stateName} provider's own GPL with zero synthetic estimates and scheduled for full ${st} re-verification every January.`;
     const title = `Verified ${stateName} Funeral Home General Price Lists (2026 Directory)`;
     const description = `Compare ${homes.length} verified ${stateName} funeral home General Price Lists across ${cities.length} ${cities.length === 1 ? 'city' : 'cities'} with direct source links, effective dates, direct cremation prices, and basic services fees.`;
 
@@ -221,10 +235,10 @@ function main() {
         <a href="/">Home</a> &rsaquo; <a href="funeral-home-gpl-directory.html">Verified GPL Directory</a> &rsaquo; <span aria-current="page">${esc(stateName)}</span>
       </nav>
       <h1>Verified ${esc(stateName)} Funeral Home General Price Lists (2026)</h1>
-      <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a>, Founder &amp; Editor &middot; Verified <time datetime="${today}">December 24, 2026</time></p>
+      <p class="article-byline small muted">By <a href="author-paul-paradis.html">Paul Paradis</a> &middot; ${esc(stateName)} GPL Index &middot; <time datetime="${today}">Dec 24, 2026</time></p>
 
       <div class="gpl-answer-box">
-        <p><strong>Direct answer:</strong> Across <strong>${homes.length} verified ${esc(stateName)} funeral ${homes.length === 1 ? 'home' : 'homes'}</strong> in ${cities.length} ${cities.length === 1 ? 'city' : 'cities'} with published 2025&ndash;2026 General Price Lists, the verified median <strong>direct cremation</strong> starting price is <strong>${fmt$(sDc.median)}</strong>${sDc.n >= 2 ? ` (range ${fmt$(sDc.min)}&ndash;${fmt$(sDc.max)})` : ''} and the verified median <strong>basic services fee</strong> is <strong>${fmt$(sBasic.median)}</strong>${sBasic.n >= 2 ? ` (range ${fmt$(sBasic.min)}&ndash;${fmt$(sBasic.max)})` : ''}. Every figure below is transcribed directly from the funeral home&rsquo;s own posted General Price List; unlisted items are left blank (&mdash;).</p>
+        <p><strong>Direct answer:</strong> Across <strong>${homes.length} verified ${esc(stateName)} funeral ${homes.length === 1 ? 'home' : 'homes'}</strong> in ${cities.length} ${cities.length === 1 ? 'city' : 'cities'} with published 2025&ndash;2026 General Price Lists, the verified median <strong>direct cremation</strong> starting price is <strong>${fmt$(sDc.median)}</strong>${sDc.n >= 2 ? ` (range ${fmt$(sDc.min)}&ndash;${fmt$(sDc.max)})` : ''} and the verified median <strong>basic services fee</strong> is <strong>${fmt$(sBasic.median)}</strong>${sBasic.n >= 2 ? ` (range ${fmt$(sBasic.min)}&ndash;${fmt$(sBasic.max)})` : ''}. ${esc(stSpreadNote)}</p>
       </div>
 
       <div class="gpl-kpi-grid">
@@ -252,7 +266,7 @@ function main() {
 
       <section>
         <h2>Verified ${esc(stateName)} General Price List Table</h2>
-        <p>Under the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener noreferrer">FTC Funeral Rule (16 CFR Part 453)</a>, every funeral home must provide an itemized General Price List (GPL) upon request. Click any &ldquo;Official GPL&rdquo; link below to inspect the provider&rsquo;s own source document and confirm current pricing before signing a contract.</p>
+        <p>${esc(stTableIntro)}</p>
         <div class="guide-table-wrapper">
           <table class="guide-table">
             <caption class="gpl-table-caption">Verified ${esc(stateName)} Funeral Home General Price Lists (2025&ndash;2026 Effective Dates)</caption>
@@ -278,7 +292,7 @@ ${rowsHtml}
 
       <section>
         <h2>Verification Standards &amp; Related Resources</h2>
-        <p>All rows in this ${esc(stateName)} directory are verified against primary General Price Lists published by each licensed funeral establishment. We never publish estimated, aggregated, or synthetic prices. Our national directory undergoes an annual full refresh each January, plus rolling updates as new verified lists are audited.</p>
+        <p>${esc(stVerifyNote)}</p>
         <ul>
           ${relatedLinks}
         </ul>
@@ -1058,6 +1072,37 @@ ${bsCityRowsHtml}
     );
     fs.writeFileSync(smIndexPath, smIndex, 'utf8');
   }
+
+
+  // 5. HARD GUARD: Zero repeated 9+ word <p> sentences across all state directory pages
+  const sentenceMap = new Map();
+  const dupSentences = [];
+  for (const s of stateSummaries) {
+    const html = fs.readFileSync(path.join(ROOT, s.filename), 'utf8');
+    const mainM = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    const body = mainM ? mainM[1] : html;
+    const pMatches = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+    for (const pm of pMatches) {
+      const plain = pm[1].replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+      const sents = plain.split(/(?<=[.!?])\s+/);
+      for (const sent of sents) {
+        const normSent = sent.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        const words = normSent.split(' ').filter(Boolean);
+        if (words.length >= 9) {
+          if (sentenceMap.has(normSent) && sentenceMap.get(normSent) !== s.filename) {
+            dupSentences.push(`"${sent}" in ${sentenceMap.get(normSent)} AND ${s.filename}`);
+          } else {
+            sentenceMap.set(normSent, s.filename);
+          }
+        }
+      }
+    }
+  }
+  if (dupSentences.length) {
+    console.error('STATE PAGE DUPLICATE SENTENCE GUARD FAIL:', dupSentences.slice(0, 10));
+    process.exit(1);
+  }
+  console.log('State-page uniqueness guard [PASS]: 0 repeated 9+ word <p> sentences across all ' + stateSummaries.length + ' state directories.');
 
   console.log('Generated', generatedUrls.length, 'Phase 2 pages (1 Hub + 2 Studies + ' + stateCodes.length + ' State GPL Directories) + sitemap-directory.xml');
   console.log('National verified stats:', JSON.stringify({ homes: data.total_homes, states: data.states_covered, cities: data.cities_covered, natDc, natBasic, natEmb, natIb, topCitySpread }));
