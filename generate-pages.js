@@ -2716,7 +2716,7 @@ const existingPages = [
   'funeral-costs-rising-2026.html', 'burial-plot-cost.html',
   'funeral-costs-near-me.html', 'gpl-request-letter.html', 'funeral-planning-kit.html',
   'funeral-cost-comparisons.html', 'parting-vs-funeral-cost-analyzer.html', 'funeralocity-vs-funeral-cost-analyzer.html',
-  'everplans-vs-funeral-cost-analyzer.html', 'lincoln-heritage-vs-funeral-cost-analyzer.html', 'us-funerals-vs-funeral-cost-analyzer.html', 'honestfarewell-vs-funeral-cost-analyzer.html', 'honest-funeral-co-vs-funeral-cost-analyzer.html', 'funeral-home-prices-new-york-city.html', 'funeral-home-prices-los-angeles.html', 'funeral-home-prices-chicago.html', 'funeral-home-prices-houston.html', 'funeral-home-prices-phoenix.html', 'funeral-home-prices-austin.html', 'funeral-home-prices-san-diego.html', 'funeral-home-prices-dallas.html', 'funeral-home-prices-boston.html', 'funeral-home-prices-philadelphia.html', 'funeral-home-prices-miami.html', 'funeral-home-prices-denver.html', 'funeral-home-prices-las-vegas.html', 'end-of-life-planner.html'
+  'everplans-vs-funeral-cost-analyzer.html', 'lincoln-heritage-vs-funeral-cost-analyzer.html', 'us-funerals-vs-funeral-cost-analyzer.html', 'honestfarewell-vs-funeral-cost-analyzer.html', 'funeral-home-prices-new-york-city.html', 'funeral-home-prices-los-angeles.html', 'funeral-home-prices-chicago.html', 'funeral-home-prices-houston.html', 'funeral-home-prices-phoenix.html', 'funeral-home-prices-austin.html', 'funeral-home-prices-san-diego.html', 'funeral-home-prices-dallas.html', 'funeral-home-prices-boston.html', 'funeral-home-prices-philadelphia.html', 'funeral-home-prices-miami.html', 'funeral-home-prices-denver.html', 'funeral-home-prices-las-vegas.html', 'end-of-life-planner.html'
 ];
 
 // Priority tiers: differentiate money pages from support pages
@@ -2926,6 +2926,10 @@ const notFoundRules = [
   rule('/sitemap-metro-cremation.xml/', '/sitemap.xml'),
   rule('/sitemap-metro-burial.xml', '/sitemap.xml'),
   rule('/sitemap-metro-burial.xml/', '/sitemap.xml'),
+  // Honest Funeral comparison page removed entirely (Dec 24, 2026).
+  rule('/honest-funeral-co-vs-funeral-cost-analyzer.html', '/funeral-cost-comparisons.html'),
+  rule('/honest-funeral-co-vs-funeral-cost-analyzer', '/funeral-cost-comparisons.html'),
+  rule('/honest-funeral-co-vs-funeral-cost-analyzer/', '/funeral-cost-comparisons.html'),
 ];
 const redirectRules = notFoundRules.concat(consolidationRules).concat(allSitemapPages
   .filter(p => p !== 'index.html' && p.endsWith('.html'))
