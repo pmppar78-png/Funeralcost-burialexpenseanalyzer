@@ -4666,7 +4666,7 @@ a:hover {
 }
 .email-capture .email-privacy {
   font-size: 0.8rem;
-  color: var(--brown-400, #9a8472);
+  color: #5c4734;
   margin-top: 0.75rem;
   width: 100%;
 }
@@ -4849,7 +4849,7 @@ a:hover {
   color: var(--brown-700);
 }
 .footer-link-muted {
-  color: var(--warm-400);
+  color: #5c4734;
   text-decoration: none;
 }
 .honeypot-field { display: none; }
