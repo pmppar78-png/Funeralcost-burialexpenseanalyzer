@@ -982,6 +982,7 @@
 
         siteNav.querySelectorAll(".nav-link").forEach(function (link) {
           link.addEventListener("click", function () {
+            if (link.classList.contains("nav-dropdown-toggle")) return;
             siteNav.classList.remove("nav-open");
             navToggle.setAttribute("aria-expanded", "false");
           });
