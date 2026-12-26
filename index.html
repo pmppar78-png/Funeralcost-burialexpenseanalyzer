@@ -3919,7 +3919,7 @@ img {
      has loaded and the browser is idle, whichever comes first. */
   (function(){
     var started=false;
-    function start(){ if(started) return; started=true; var s=document.createElement('script'); s.src='calculator.js?v=20261224a'; document.body.appendChild(s); }
+    function start(){ if(started) return; started=true; var s=document.createElement('script'); s.src='calculator.js?v=20261226a'; document.body.appendChild(s); }
     if(/[?&](zip|state)=/.test(location.search)||location.hash==='#calculator'||location.hash.indexOf('#est=')===0){ start(); }
     var calc=document.getElementById('calculator');
     if(calc && 'IntersectionObserver' in window){
