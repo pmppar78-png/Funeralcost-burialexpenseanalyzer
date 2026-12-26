@@ -376,6 +376,7 @@ ${rowsHtml}
         name: title,
         description,
         url: 'https://funeralcostanalyzer.com/' + filename,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
         datePublished: today,
         dateModified: today,
         creator: { '@type': 'Organization', name: 'FuneralCostAnalyzer', url: 'https://funeralcostanalyzer.com/' },
@@ -573,6 +574,7 @@ ${additionalStatesRowsHtml}
       name: hubTitle,
       description: hubDesc,
       url: 'https://funeralcostanalyzer.com/' + hubFilename,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
       datePublished: today,
       dateModified: today,
       creator: { '@type': 'Organization', name: 'FuneralCostAnalyzer', url: 'https://funeralcostanalyzer.com/' },
@@ -841,6 +843,7 @@ ${studyStateRows}
       name: '2026 U.S. Verified Funeral Home GPL Dispersion Dataset',
       description: studyDesc,
       url: 'https://funeralcostanalyzer.com/' + studyFilename,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
       distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://funeralcostanalyzer.com/local-gpl-2026.csv' }]
     },
     {
@@ -1149,6 +1152,7 @@ ${bsCityRowsHtml}
       name: '2026 U.S. Funeral Home Basic Services Fee & Online GPL Transparency Dataset',
       description: study2Desc,
       url: 'https://funeralcostanalyzer.com/' + study2Filename,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
       distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://funeralcostanalyzer.com/local-gpl-2026.csv' }]
     },
     {
