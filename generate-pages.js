@@ -1799,7 +1799,7 @@ ${header()}
         <li><strong>There is no single right answer</strong> — Every family's needs, values, and budget are different. What matters most is that you feel informed and at peace with your decisions.</li>
         <li><strong>Help is available</strong> — From government assistance programs to community resources, there are options if cost is a concern. <a href="funeral-payment-assistance.html">Explore payment assistance</a></li>
         <li><strong>Planning ahead saves money and stress</strong> — Families who research options before an immediate need arises often pay less and experience less decision-making stress.</li>
-        <li><strong>Cremation is often the lower-cost option</strong> — The NFDA 2023 direct-cremation medians (latest available) are $2,645 and $2,750 depending on who supplies the container. NFDA's 2026 Cremation and Burial Report projects a 2025 cremation rate of 64.3%. <a href="cremation-vs-burial-cost.html">Cremation vs. burial comparison</a></li>
+        <li><strong>Cremation is often the lower-cost option</strong> — The NFDA 2023 direct-cremation medians (latest available) are $2,645 and $2,750 depending on who supplies the container. NFDA's 2026 Cremation and Burial Report projects a 2026 cremation rate of 64.3%. <a href="cremation-vs-burial-cost.html">Cremation vs. burial comparison</a></li>
         <li><strong>Compare at least 2–3 providers</strong> — Use the <a href="funeral-cost-comparison-worksheet.html">funeral cost comparison worksheet</a> to organize your research</li>
       </ul>
 
@@ -3270,3 +3270,6 @@ writeXmlSitemaps();
   fs.writeFileSync(robotsPath, text);
   console.log('  robots.txt last-reviewed set to 2026-10-22; metro sitemaps removed');
 })();
+
+// Final pass preserves the December 30, 2026 accuracy and date corrections.
+require('./scripts/accuracy-2026-12-30').run(OUT);
