@@ -11,8 +11,8 @@
       "pages": [
         "author-paul-paradis.html"
       ],
-      "before": "projected 2025 United States cremation and burial rates (64.3% / 31.6%)",
-      "after": "projected 2026 United States cremation and burial rates (64.3% / 31.6%)"
+      "before": "public headlines for the projected 2025 United States cremation and burial rates (64.3% / 31.6%) and the 2045 outlook.",
+      "after": "public headlines for the projected 2026 United States cremation and burial rates (64.3% / 29.2%) and the 2045 outlook, with cremation projected to reach 79.3% by 2045 (<a href=\"https://www.nfda.org/news/statistics\" target=\"_blank\" rel=\"noopener\">NFDA statistics, updated December 8, 2026</a>)."
     },
     {
       "kind": "NFDA year",
@@ -67,8 +67,8 @@
       "pages": [
         "editorial-standards.html"
       ],
-      "before": "(64.3% / 31.6% for 2025; 82.3% cremation by 2045)",
-      "after": "(64.3% / 31.6% for 2026; 82.3% cremation by 2045)"
+      "before": "(64.3% / 31.6% for 2025; 82.3% cremation by 2045).</li>",
+      "after": "(64.3% / 29.2% for 2026; 79.3% cremation by 2045; see <a href=\"https://www.nfda.org/news/statistics\" target=\"_blank\" rel=\"noopener\">NFDA statistics, updated December 8, 2026</a>).</li>"
     },
     {
       "kind": "NFDA year",
@@ -212,15 +212,15 @@
         "national-funeral-cost-index.html"
       ],
       "before": "projected a 64.3% United States cremation rate and a 31.6% burial rate for 2025",
-      "after": "projected a 64.3% United States cremation rate and a 31.6% burial rate for 2026"
+      "after": "projected a 64.3% United States cremation rate and a 29.2% burial rate for 2026"
     },
     {
       "kind": "NFDA year",
       "pages": [
         "nfda-vs-funeral-cost-analyzer.html"
       ],
-      "before": "The public 2025 figures we cite are: a projected 2025 U.S. cremation rate of 64.3% and a projected burial rate of 31.6%; by 2045,",
-      "after": "NFDA's <a href=\"https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/\" target=\"_blank\" rel=\"noopener\">2026 Cremation &amp; Burial Report</a> projects a 2026 U.S. cremation rate of 64.3% and a 2026 burial rate of 31.6%. The other public figures in this section come from the 2025 report: by 2045,"
+      "before": "The public 2025 figures we cite are: a projected 2025 U.S. cremation rate of 64.3% and a projected burial rate of 31.6%; by 2045, cremation at 82.3% and burial expected to decline to 13.0%; and deaths projected to climb 26% over the next two decades, reaching about 3.91 million annually by 2045. Among people who would prefer cremation for themselves,",
+      "after": "NFDA's <a href=\"https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/\" target=\"_blank\" rel=\"noopener\">2026 Cremation &amp; Burial Report</a> projects a 2026 U.S. cremation rate of 64.3% and a 2026 burial rate of 29.2%. NFDA expects cremation to reach 79.3% by 2045 (<a href=\"https://www.nfda.org/news/statistics\" target=\"_blank\" rel=\"noopener\">NFDA statistics, updated December 8, 2026</a>). NFDA's earlier 2025 Cremation and Burial Report projected that burial would decline to 13.0% by 2045 and that deaths would climb 26% over the following two decades, reaching about 3.91 million annually by 2045. Among people who would prefer cremation for themselves,"
     },
     {
       "kind": "NFDA year",
@@ -228,7 +228,7 @@
         "nfda-vs-funeral-cost-analyzer.html"
       ],
       "before": "2025 public projections: 64.3% / 31.6% in 2025; 82.3% / 13.0% by 2045",
-      "after": "2026 public projections: 64.3% / 31.6% in 2026; 82.3% / 13.0% by 2045"
+      "after": "2026 public projections: 64.3% cremation / 29.2% burial in 2026; 79.3% cremation by 2045 (NFDA 2026 Cremation &amp; Burial Report). Historical NFDA 2025 projection: 13.0% burial by 2045"
     },
     {
       "kind": "NFDA year",
@@ -236,7 +236,7 @@
         "cremation-costs-oklahoma.html"
       ],
       "before": "That same report puts the projected 2025 national burial rate at 31.6%",
-      "after": "That same report puts the projected 2026 national burial rate at 31.6%"
+      "after": "That same report puts the projected 2026 national burial rate at 29.2%"
     },
     {
       "kind": "NFDA year",
@@ -302,6 +302,38 @@
       ],
       "before": "plus 7 ways families can pay less.",
       "after": "plus 5 ways families can manage rising costs."
+    },
+    {
+      "kind": "NFDA rate",
+      "pages": [
+        "cremation-costs-oklahoma.html"
+      ],
+      "before": "and expects cremation to reach 82.3% of U.S. deaths by 2045",
+      "after": "and expects cremation to reach 79.3% of U.S. deaths by 2045"
+    },
+    {
+      "kind": "NFDA rate",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "and it expects cremation to reach 82.3% of deaths by 2045.",
+      "after": "and it expects cremation to reach 79.3% of deaths by 2045 (<a href=\"https://www.nfda.org/news/statistics\" target=\"_blank\" rel=\"noopener\">NFDA statistics, updated December 8, 2026</a>)."
+    },
+    {
+      "kind": "NFDA rate",
+      "pages": [
+        "cremation-costs-ohio.html"
+      ],
+      "before": "cremation rates projected to reach 82.3% by 2045.",
+      "after": "cremation rates projected to reach 79.3% by 2045 (<a href=\"https://www.nfda.org/news/statistics\" target=\"_blank\" rel=\"noopener\">NFDA statistics, December 8, 2026</a>)."
+    },
+    {
+      "kind": "NFDA rate",
+      "pages": [
+        "cremation-costs-wisconsin.html"
+      ],
+      "before": "which forecasts 82.3% nationally by 2045.",
+      "after": "which forecasts 79.3% nationally by 2045."
     }
   ],
   "inserts": [
@@ -347,10 +379,12 @@
     "cremation-costs-arizona.html",
     "cremation-costs-by-state.html",
     "cremation-costs-california.html",
+    "cremation-costs-ohio.html",
     "cremation-costs-oklahoma.html",
     "cremation-costs-tennessee.html",
     "cremation-costs-utah.html",
     "cremation-costs-washington-dc.html",
+    "cremation-costs-wisconsin.html",
     "editorial-standards.html",
     "funeral-cost-index-pdf.html",
     "funeral-cost-widget.html",
@@ -417,5 +451,10 @@
     "green-burial-options.html",
     "privacy-policy.html",
     "senior-benefits-and-end-of-life-planning.html"
-  ]
+  ],
+  "statisticsSource": {
+    "url": "https://www.nfda.org/news/statistics",
+    "updated": "2026-12-08",
+    "quote": "Data on this page was last updated December 8, 2026. 64.3% The projected 2026 cremation rate, according to NFDA’s 2026 Cremation & Burial Report. The burial rate is projected at 29.2%. By 2045, cremation is expected to reach 79.3%."
+  }
 }
