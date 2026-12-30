@@ -366,6 +366,14 @@
       ],
       "before": "In the National Funeral Directors Association&rsquo;s 2025 Consumer Awareness and Preferences Report, <strong>61.4 percent of respondents</strong> said they would be interested in exploring green funeral options, up from 55.7 percent in 2021.",
       "after": "In the National Funeral Directors Association&rsquo;s 2026 Consumer Awareness and Preferences Report, <strong>70.5 percent of respondents</strong> said they would be interested in exploring green funeral options, up from 55.7 percent in 2021 (<a href=\"https://www.nfda.org/news/statistics\" target=\"_blank\" rel=\"noopener\">NFDA statistics</a>)."
+    },
+    {
+      "kind": "source date",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "64.3% projected for 2026 in NFDA&rsquo;s 2026 Cremation &amp; Burial Report, the figure on NFDA&rsquo;s statistics page as of its September 29, 2025 update",
+      "after": "64.3% projected for 2026 in NFDA&rsquo;s 2026 Cremation &amp; Burial Report, the figure on NFDA&rsquo;s statistics page as of its December 8, 2026 update"
     }
   ],
   "inserts": [
@@ -395,7 +403,7 @@
       "id": "cremation-hub-florida-overview",
       "anchor": "<h2 id=\"most-read\">Where Readers Start with Cremation</h2>\n      <p>These are the cremation guides readers open most often, a good place to start if you are weighing cremation against burial or want the cheapest workable option:</p>\n      <ul><li><a href=\"cremation-costs-michigan.html\">Cremation costs in Michigan</a></li><li><a href=\"direct-cremation-cost.html\">What direct cremation costs</a></li><li><a href=\"cremation-vs-burial-cost.html\">Cremation vs. burial cost</a></li><li><a href=\"cremation-vs-burial-calculator.html\">Cremation vs. burial calculator</a></li></ul>",
       "position": "after",
-      "html": "\n      <p id=\"cremation-hub-florida-overview\">Compare burial and cremation together, including prices in Miami, Orlando, Tampa and Jacksonville, in our guide to <a href=\"/funeral-costs-florida.html\">funeral costs in Florida</a>.</p>"
+      "html": "\n      <p id=\"cremation-hub-florida-overview\">For cremation estimates in Central Florida and posted prices from local providers, see what families pay for a <a href=\"/funeral-costs-florida.html\">cremation in Florida</a>.</p>"
     }
   ],
   "contentChanged": [
@@ -519,6 +527,270 @@
       ],
       "before": "            Funeral Cost &amp; Burial Expense Analyzer. &ldquo;2026 National Funeral Cost Index.&rdquo; Last modified December 30, 2026. Https://funeralcostanalyzer.com/national-funeral-cost-index.html.",
       "after": "            Funeral Cost &amp; Burial Expense Analyzer. &ldquo;2026 National Funeral Cost Index.&rdquo; Last modified November 26, 2026. Https://funeralcostanalyzer.com/national-funeral-cost-index.html."
+    }
+  ],
+  "historicalDates": {
+    "affiliate-disclosure.html": {
+      "date": "2026-12-10",
+      "gitCommit": "55903c96",
+      "gitContentDate": "2026-12-10"
+    },
+    "body-donation-guide.html": {
+      "date": "2026-12-06",
+      "gitCommit": "cd92162d",
+      "gitContentDate": "2026-12-06"
+    },
+    "burial-costs-california.html": {
+      "date": "2026-12-27",
+      "gitCommit": "0e595bd0",
+      "gitContentDate": "2026-12-27"
+    },
+    "burial-insurance-seniors.html": {
+      "date": "2026-12-06",
+      "gitCommit": "f6e2a6f0",
+      "gitContentDate": "2026-12-06"
+    },
+    "burial-plot-cost.html": {
+      "date": "2026-12-10",
+      "gitCommit": "2dd3c490",
+      "gitContentDate": "2026-12-10"
+    },
+    "chat.html": {
+      "date": "2026-12-30",
+      "gitCommit": "ec73418b",
+      "gitContentDate": "2026-12-30"
+    },
+    "cremation-costs-massachusetts.html": {
+      "date": "2026-12-17",
+      "gitCommit": "f2659027",
+      "gitContentDate": "2026-12-16"
+    },
+    "cremation-insurance-guide.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-alaska.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-arkansas.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-connecticut.html": {
+      "date": "2026-12-28",
+      "gitCommit": "5d557007",
+      "gitContentDate": "2026-12-16"
+    },
+    "funeral-costs-delaware.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-hawaii.html": {
+      "date": "2026-12-11",
+      "gitCommit": "1ba46054",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-costs-idaho.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-illinois.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-indiana.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-indianapolis.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-iowa.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-kansas.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-kentucky.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-louisiana.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-maine.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-maryland.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-massachusetts.html": {
+      "date": "2026-12-17",
+      "gitCommit": "5d557007",
+      "gitContentDate": "2026-12-16"
+    },
+    "funeral-costs-minnesota.html": {
+      "date": "2026-12-11",
+      "gitCommit": "b6cca0fd",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-costs-montana.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-nebraska.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-nevada.html": {
+      "date": "2026-12-11",
+      "gitCommit": "1ba46054",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-costs-new-hampshire.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-new-mexico.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-new-york.html": {
+      "date": "2026-12-27",
+      "gitCommit": "0e595bd0",
+      "gitContentDate": "2026-12-27"
+    },
+    "funeral-costs-north-dakota.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-ohio.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-oklahoma.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-oregon.html": {
+      "date": "2026-12-11",
+      "gitCommit": "913a6ee5",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-costs-pennsylvania.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-rhode-island.html": {
+      "date": "2026-12-17",
+      "gitCommit": "5d557007",
+      "gitContentDate": "2026-12-16"
+    },
+    "funeral-costs-south-carolina.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-south-dakota.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-texas.html": {
+      "date": "2026-12-11",
+      "gitCommit": "1ba46054",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-costs-utah.html": {
+      "date": "2026-12-23",
+      "gitCommit": "009aa808",
+      "gitContentDate": "2026-12-23"
+    },
+    "funeral-costs-vermont.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-virginia.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-washington-dc.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    },
+    "funeral-costs-washington.html": {
+      "date": "2026-12-11",
+      "gitCommit": "913a6ee5",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-costs-west-virginia.html": {
+      "date": "2026-12-17",
+      "gitCommit": "5d557007",
+      "gitContentDate": "2026-12-16"
+    },
+    "funeral-costs-wisconsin.html": {
+      "date": "2026-12-28",
+      "gitCommit": "34e6ae71",
+      "gitContentDate": "2026-12-28"
+    },
+    "funeral-costs-wyoming.html": {
+      "date": "2026-12-11",
+      "gitCommit": "913a6ee5",
+      "gitContentDate": "2026-12-11"
+    },
+    "funeral-insurance-guide.html": {
+      "date": "2026-11-19",
+      "gitCommit": "9e7cd0d3",
+      "gitContentDate": "2026-11-19"
+    },
+    "privacy-policy.html": {
+      "date": "2026-12-11",
+      "gitCommit": "09351c11",
+      "gitContentDate": "2026-12-11"
+    },
+    "senior-benefits-and-end-of-life-planning.html": {
+      "date": "2026-12-24",
+      "gitCommit": "1fc3b3b0",
+      "gitContentDate": "2026-12-24"
+    }
+  },
+  "insertRepairs": [
+    {
+      "page": "cremation-costs-by-state.html",
+      "before": "<p id=\"cremation-hub-florida-overview\">Compare burial and cremation together, including prices in Miami, Orlando, Tampa and Jacksonville, in our guide to <a href=\"/funeral-costs-florida.html\">funeral costs in Florida</a>.</p>",
+      "after": "<p id=\"cremation-hub-florida-overview\">For cremation estimates in Central Florida and posted prices from local providers, see what families pay for a <a href=\"/funeral-costs-florida.html\">cremation in Florida</a>.</p>"
     }
   ]
 }

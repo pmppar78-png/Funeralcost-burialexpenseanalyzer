@@ -43,6 +43,7 @@ function run(root = path.resolve(__dirname, '..')) {
       put(f,next);
     }
   }
+  for (const r of cfg.insertRepairs || []) put(r.page,get(r.page).split(r.before).join(r.after));
   for (const ins of cfg.inserts) {
     const h=get(ins.page);
     if (h.includes('id="' + ins.id + '"')) continue;
@@ -123,11 +124,54 @@ function run(root = path.resolve(__dirname, '..')) {
     dates[f]=visibleDate(f,h);
     put(f,h);
   }
-  for (const f of cfg.alignDates) if (!dates[f]) dates[f]=visibleDate(f,get(f));
+  const siteMaps=fs.readdirSync(root).filter(f=>/^sitemap-.*\.xml$/.test(f));
+  function existingDates(f,h) {
+    const out=[visibleDate(f,h)];
+    for(const m of h.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi))
+      for(const d of m[1].matchAll(/"dateModified"\s*:\s*"([^"]+)"/g))out.push(d[1].slice(0,10));
+    const meta=h.match(/<meta name="last-modified" content="(\d{4}-\d{2}-\d{2})"/);
+    if(meta)out.push(meta[1]);
+    for(const sm of siteMaps){
+      for(const block of read(sm).matchAll(/<url>[\s\S]*?<\/url>/g)){
+        const loc=block[0].match(/<loc>https:\/\/funeralcostanalyzer\.com\/([^<]*)<\/loc>/);
+        if(loc && (loc[1]||'index.html')===f){
+          const lm=block[0].match(/<lastmod>(.*?)<\/lastmod>/);
+          if(lm)out.push(lm[1].slice(0,10));
+        }
+      }
+    }
+    return out;
+  }
+  for (const f of cfg.alignDates) if (!dates[f]) {
+    const recorded=cfg.historicalDates && cfg.historicalDates[f];
+    if(!recorded)throw new Error('Missing historical content date for '+f);
+    dates[f]=[recorded.date,...existingDates(f,get(f))].sort().pop();
+    let h=get(f);
+    const d=dates[f];
+    if(visibleDate(f,h)!==d){
+      if(f==='burial-plot-cost.html'){
+        h=h.replace(/(<span class="article-meta-label">Updated:<\/span>\s*<span class="article-meta-value">)\d{4}-\d{2}-\d{2}(<\/span>)/,(m,a,b)=>a+d+b);
+      }else{
+        for(const m of matches(h,f).slice().reverse()){
+          let replacement=m[0];
+          if(/<time\b/.test(replacement))
+            replacement=replacement.replace(/<time\b[^>]*>[\s\S]*?<\/time>/,()=>'<time datetime="'+d+'">'+long(d)+'<\/time>');
+          else replacement=replacement.replace(m[1],()=>/^\d{4}-/.test(m[1])?d:long(d));
+          h=h.slice(0,m.index)+replacement+h.slice(m.index+m[0].length);
+        }
+      }
+      if(visibleDate(f,h)!==d)throw new Error('Could not update visible date on '+f);
+      put(f,h);
+    }
+  }
+  for (const f of cfg.contentChanged) {
+    const latest=[dates[f],...existingDates(f,get(f))].sort().pop();
+    if(latest!==dates[f])throw new Error('Date alignment would move '+f+' backward from '+latest);
+  }
 
   for (const [f,d] of Object.entries(dates)) {
     let h=get(f);
-    // Date alignment changes machine-readable metadata, not the page's visible date.
+    // Keep all update dates synchronized and never move them backward.
     h=h.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
       (all,a,body,c)=>a+body.replace(/("dateModified"\s*:\s*")([^"]+)(")/g,(m,x,old,y)=>x+d+y)+c);
     {
@@ -145,7 +189,7 @@ function run(root = path.resolve(__dirname, '..')) {
       const p=loc[1]||'index.html';
       if(!dates[p])return block;
       if(!/<lastmod>/.test(block))throw new Error('Missing sitemap lastmod for '+p);
-      return block.replace(/<lastmod>.*?<\/lastmod>/,()=>'<lastmod>'+dates[p]+'</lastmod>');
+      return block.replace(/<lastmod>(.*?)<\/lastmod>/,(m,d)=>'<lastmod>'+[d,dates[p]].sort().pop()+'<\/lastmod>');
     });
     if(next!==old)fs.writeFileSync(path.join(root,f),next);
     if(next!==old)mapDates[f]=[...next.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map(m=>m[1]).sort().pop();
