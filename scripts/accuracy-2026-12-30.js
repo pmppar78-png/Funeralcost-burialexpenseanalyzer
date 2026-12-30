@@ -30,6 +30,11 @@ function run(root = path.resolve(__dirname, '..')) {
     return out + fn(h.slice(last));
   }
 
+  // Repair source dates overwritten by the previous revision of this pass.
+  for (const r of cfg.sourceDateRepairs || []) {
+    for (const f of r.pages) put(f,get(f).split(r.before).join(r.after));
+  }
+
   for (const r of cfg.rules) {
     for (const f of r.pages) {
       const h = get(f);
@@ -45,12 +50,36 @@ function run(root = path.resolve(__dirname, '..')) {
     put(ins.page,h.replace(ins.anchor,() => ins.position === 'before' ? ins.html + ins.anchor : ins.anchor + ins.html));
   }
 
-  function external(h, index) {
-    // Source citations describing when an outside agency updated its own page.
-    return /(?:VA page|page|website|site)\s+$/i.test(h.slice(Math.max(0,index-20),index)) && h.slice(index,index+4)==='last';
-  }
-  function matches(h) {
-    return [...h.matchAll(visibleRe())].filter(m => !external(h,m.index));
+  // Positive whitelist: only structural page-level update labels are editable.
+  // Dates in body text, source notes, and external citations are never changed.
+  function matches(h, currentPage) {
+    const D=datePattern;
+    const T='(?:<time\\b[^>]*>)?\\s*('+D+')(?:</time>)?';
+    const patterns=[
+      '<span class="article-meta-label">Last updated:</span>\\s*<span class="article-meta-value">'+T+'(?=</span>)',
+      '<p class="article-byline[^"]*">(?:(?!</p>)[\\s\\S])*?\\bLast updated '+T+'(?=\\s*(?:</p>|&middot;))',
+      '<p class="report-date">Last updated: '+T+'(?=\\s*&middot;)',
+      '<p class="small muted page-last-updated">Last updated '+T+'(?=</p>)',
+      '<p class="index-hero-meta">Published January 2026 &middot; Last updated '+T+'(?=\\s*&middot;)',
+      '<p class="small muted" style="margin-top: -0\\.5rem;">\\s*Last updated: '+T+'(?=\\s*&middot;)',
+      '<strong>Last updated:</strong>\\s*'+T+'(?=\\s*</p>)'
+    ];
+    const found=new Map();
+    for(const pattern of patterns){
+      if((pattern.startsWith('<strong>') || pattern.includes('style="margin-top')) && currentPage!=='privacy-policy.html')continue;
+      for(const m of h.matchAll(new RegExp(pattern,'g'))){
+        // Narrow the captured match to the date markup itself.
+        const label=m[0].lastIndexOf('Last updated');
+        const start=m.index+label;
+        const whole=m[0].slice(label);
+        const one=new RegExp(visibleRe().source).exec(whole);
+        if(one){
+          one.index=start+one.index;
+          found.set(one.index,one);
+        }
+      }
+    }
+    return [...found.values()].sort((a,b)=>a.index-b.index);
   }
   function visibleDate(f,h) {
     if (f === 'burial-plot-cost.html') {
@@ -58,7 +87,7 @@ function run(root = path.resolve(__dirname, '..')) {
       if (!m) throw new Error('Missing visible update date: '+f);
       return m[1];
     }
-    const ds=[...new Set(matches(h).map(m=>parse(m[1])))];
+    const ds=[...new Set(matches(h,f).map(m=>parse(m[1])))];
     if (ds.length!==1) throw new Error('Expected one visible update date on '+f+', found '+JSON.stringify(ds));
     return ds[0];
   }
@@ -71,7 +100,7 @@ function run(root = path.resolve(__dirname, '..')) {
     // Never roll a page back if a later release has given it a newer date.
     if (meta && meta[1]>today) { dates[f]=meta[1]; continue; }
     const tm='<time datetime="'+today+'">'+long(today)+'</time>';
-    const ms=matches(h);
+    const ms=matches(h,f);
     for (const m of ms.slice().reverse()) {
       let replacement=m[0];
       if (/<time\b/.test(replacement)) replacement=replacement.replace(/<time\b[^>]*>[\s\S]*?<\/time>/,()=>tm);
@@ -83,7 +112,6 @@ function run(root = path.resolve(__dirname, '..')) {
         h=h.replace(/(<p class="index-hero-meta">Published January 2026 &middot; )(?:Last updated|Updated) [^<&]+(&middot;)/,(m,a,b)=>a+'Last updated '+tm+' '+b);
         h=h.replace(/<\/svg> Updated \d{4}-\d{2}-\d{2}(\s*<\/span>)/,(m,a)=> '</svg> Updated '+today+a);
         h=h.replace(/(reviewed this index\. Updated )\d{4}-\d{2}-\d{2}/,(m,a)=>a+today);
-        h=h.replace(/Last modified [A-Z][a-z]+ \d{1,2}, \d{4}/,()=> 'Last modified '+long(today));
       } else if (f==='cheap-funeral-options.html' || f==='funeral-costs-rising-2026.html') {
         h=h.replace(/(<div class="article-meta">\s*)/,(m,a)=>a+'<span class="article-meta-item"><span class="article-meta-label">Last updated:</span> <span class="article-meta-value">'+tm+'</span></span>\n        ');
         if (f==='cheap-funeral-options.html') h=h.replace(/(reviewed this guide to low-cost options\. Updated )\d{4}-\d{2}-\d{2}/,(m,a)=>a+today);
