@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "node scripts/build-local-gpl-json.js && node scripts/write-og-image.js && node generate-pages.js && node scripts/inline-critical-css.js && node scripts/check-desc-totals.js && node scripts/check-figures.js && node scripts/check-json-ld.js",
+    "build": "node scripts/accuracy-2026-12-30.js && node scripts/build-local-gpl-json.js && node scripts/write-og-image.js && node generate-pages.js && node scripts/inline-critical-css.js && node scripts/check-desc-totals.js && node scripts/check-figures.js && node scripts/check-json-ld.js",
     "check:desc-totals": "node scripts/check-desc-totals.js",
     "check:figures": "node scripts/check-figures.js",
     "check:repeats": "node scripts/check-repeated-sentences.js",

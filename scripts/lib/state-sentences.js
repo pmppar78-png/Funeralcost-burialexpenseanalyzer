@@ -104,9 +104,9 @@ function rulesFor(c, g) {
   add(/Only direct cremation at (\$[\d,]+) omits the service entirely\./g,
     (m, x) => `Of the ${n} prices above, only direct cremation at ${x} omits the service entirely.`);
   add(/Factors driving cremation adoption include lower cost compared to traditional burial \(an estimated (\$[\d,]+) less\), greater flexibility for memorial services, environmental considerations, and changing cultural preferences\./g,
-    (m, x) => cr ? `In ${n}, cremation costs an estimated ${x} less than a traditional burial and leaves the memorial date open; the state's ${cr}% cremation rate is ${rateVsNational(cr)} that NFDA projected for 2025.` : m);
+    (m, x) => cr ? `In ${n}, cremation costs an estimated ${x} less than a traditional burial and leaves the memorial date open; the state's ${cr}% cremation rate is ${rateVsNational(cr)} that NFDA projected for 2026.` : m);
   add(/The state's cremation rate — currently (\d+)% — reflects a steady national shift toward simpler, lower-cost services\./g,
-    (m, x) => `${n}'s cremation rate, currently ${x}%, is ${rateVsNational(+x)} NFDA projected for 2025.`);
+    (m, x) => `${n}'s cremation rate, currently ${x}%, is ${rateVsNational(+x)} NFDA projected for 2026.`);
   add(/The total depends on the level of service you choose\./g,
     () => g.dc && g.c ? `Before those extras, the ${n} base ranges from ${money(g.dc)} for direct cremation to ${money(g.c)} with a service.` : `The ${n} total depends on the level of service you choose.`);
   add(/Pacemakers, implanted defibrillators, and certain other implants are removed beforehand\./g,
@@ -158,7 +158,7 @@ function rulesFor(c, g) {
   add(/(Direct burial comes next at around \$[\d,]+) and still avoids viewing, ceremony, and embalming\./g,
     (m, x) => `${x} and still avoids viewing, ceremony, and embalming${g.plot ? `, though the ${money(g.plot)} ${n} plot estimate still applies` : ''}.`);
   add(/The state's (\d+)% cremation rate shapes pricing too\./g,
-    (m, x) => `At ${x}%, ${n}'s cremation rate is ${rateVsNational(+x)} that NFDA projected for 2025.`);
+    (m, x) => `At ${x}%, ${n}'s cremation rate is ${rateVsNational(+x)} that NFDA projected for 2026.`);
   add(/Where cremation adoption is high, direct cremation providers tend to post competitive flat rates\./g,
     () => g.dc ? `Direct cremation providers tend to post flat rates; in ${n} the table puts that rate near ${money(g.dc)}.` : `Direct cremation providers in ${n} tend to post flat rates.`);
   // Review r4 item 6: this claim was unsourced and also appeared on

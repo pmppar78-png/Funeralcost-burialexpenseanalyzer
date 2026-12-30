@@ -1,0 +1,421 @@
+{
+  "source": {
+    "url": "https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/",
+    "released": "2026-11-09",
+    "quote": "Cremation is projected to account for 64.3% of all U.S. final dispositions in 2026 – more than double the rate of casketed burials – as consumer expectations lean heavily toward flexibility, simplicity, and personalized celebrations."
+  },
+  "date": "2026-12-30",
+  "rules": [
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "author-paul-paradis.html"
+      ],
+      "before": "projected 2025 United States cremation and burial rates (64.3% / 31.6%)",
+      "after": "projected 2026 United States cremation and burial rates (64.3% / 31.6%)"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "average-funeral-cost-2026.html"
+      ],
+      "before": "NFDA's statistics page, updated September 29, 2025, cites a projected 2025 United States cremation rate of 64.3% from its Cremation and Burial Report, so cremation prices now describe most funerals.",
+      "after": "NFDA's <a href=\"https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/\" target=\"_blank\" rel=\"noopener\">2026 Cremation &amp; Burial Report</a>, released November 9, 2026, projects a 2026 United States cremation rate of 64.3%, so cremation prices now describe most funerals."
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "cremation-costs-california.html"
+      ],
+      "before": "64.3% that NFDA projected for the whole country in 2025",
+      "after": "64.3% that NFDA projected for the whole country in 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "cremation-costs-tennessee.html"
+      ],
+      "before": "NFDA's 2025 national projection of 64.3%",
+      "after": "NFDA's 2026 national projection of 64.3%"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "cremation-costs-utah.html"
+      ],
+      "before": "NFDA projected nationally for 2025 (64.3%)",
+      "after": "NFDA projected nationally for 2026 (64.3%)"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "cremation-costs-washington-dc.html"
+      ],
+      "before": "U.S. Cremation Rate (2025, NFDA projection):",
+      "after": "U.S. Cremation Rate (2026, NFDA projection):"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "cremation-costs-washington-dc.html"
+      ],
+      "before": "U.S. Cremation Rate, 2025 (NFDA projection)",
+      "after": "U.S. Cremation Rate, 2026 (NFDA projection)"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "editorial-standards.html"
+      ],
+      "before": "(64.3% / 31.6% for 2025; 82.3% cremation by 2045)",
+      "after": "(64.3% / 31.6% for 2026; 82.3% cremation by 2045)"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "editorial-standards.html"
+      ],
+      "before": "rate projections from the NFDA 2025 Cremation &amp; Burial Report",
+      "after": "rate projections from the NFDA 2026 Cremation &amp; Burial Report"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-index-pdf.html"
+      ],
+      "before": "the projected U.S. cremation rate for 2025 is 64.3%",
+      "after": "the projected U.S. cremation rate for 2026 is 64.3%"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-widget.html"
+      ],
+      "before": "NFDA 2025 cremation-rate projection",
+      "after": "NFDA 2026 cremation-rate projection"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-widget.html"
+      ],
+      "before": "NFDA 2025 cremation-rate citation",
+      "after": "NFDA 2026 cremation-rate citation"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-widget.html"
+      ],
+      "before": "NFDA 2025 projection of 64.3% for 2026",
+      "after": "NFDA 2026 projection of 64.3% for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-widget.html"
+      ],
+      "before": "Rate: NFDA 2025 projection for 2025",
+      "after": "Rate: NFDA 2026 projection for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-widget.html"
+      ],
+      "before": "NFDA 2025 Cremation &amp; Burial Report, projected for 2025",
+      "after": "NFDA 2026 Cremation &amp; Burial Report, projected for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-cost-widget.html"
+      ],
+      "before": "NFDA 2026 Cremation &amp; Burial Report, projected for 2025",
+      "after": "NFDA 2026 Cremation &amp; Burial Report, projected for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "funeral-costs-tennessee.html"
+      ],
+      "before": "NFDA projected 64.3% for the country in 2025",
+      "after": "NFDA projected 64.3% for the country in 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "index.html"
+      ],
+      "before": "<strong>NFDA 2025 Cremation &amp; Burial Report &amp; CANA",
+      "after": "<strong>NFDA 2026 Cremation &amp; Burial Report &amp; CANA"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "index.html"
+      ],
+      "before": "The 2025 NFDA report is the source of the 64.3% United States cremation-rate projection",
+      "after": "The <a href=\"https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/\" target=\"_blank\" rel=\"noopener\">2026 NFDA report</a> is the source of the 64.3% United States cremation-rate projection"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "index.html"
+      ],
+      "before": "to a projected 64.3% in 2025 (NFDA 2026 Cremation &amp; Burial Report)",
+      "after": "to a projected 64.3% in 2026 (NFDA 2026 Cremation &amp; Burial Report)"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "methodology.html"
+      ],
+      "before": "the 64.3% projected 2025 cremation rate",
+      "after": "the 64.3% projected 2026 cremation rate"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "Nationally the rate is projected at 64.3% for 2025",
+      "after": "Nationally the rate is projected at 64.3% for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "Nationally the rate is projected at <strong>64.3%</strong> for 2025",
+      "after": "Nationally the rate is projected at <strong>64.3%</strong> for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "U.S. cremation rate, 2025 (NFDA projection)",
+      "after": "U.S. cremation rate, 2026 (NFDA projection)"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "projected a U.S. cremation rate of <strong>64.3%</strong> for 2025",
+      "after": "projected a U.S. cremation rate of <strong>64.3%</strong> for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "national-funeral-cost-index.html"
+      ],
+      "before": "projected a 64.3% United States cremation rate and a 31.6% burial rate for 2025",
+      "after": "projected a 64.3% United States cremation rate and a 31.6% burial rate for 2026"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "nfda-vs-funeral-cost-analyzer.html"
+      ],
+      "before": "The public 2025 figures we cite are: a projected 2025 U.S. cremation rate of 64.3% and a projected burial rate of 31.6%; by 2045,",
+      "after": "NFDA's <a href=\"https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/\" target=\"_blank\" rel=\"noopener\">2026 Cremation &amp; Burial Report</a> projects a 2026 U.S. cremation rate of 64.3% and a 2026 burial rate of 31.6%. The other public figures in this section come from the 2025 report: by 2045,"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "nfda-vs-funeral-cost-analyzer.html"
+      ],
+      "before": "2025 public projections: 64.3% / 31.6% in 2025; 82.3% / 13.0% by 2045",
+      "after": "2026 public projections: 64.3% / 31.6% in 2026; 82.3% / 13.0% by 2045"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "cremation-costs-oklahoma.html"
+      ],
+      "before": "That same report puts the projected 2025 national burial rate at 31.6%",
+      "after": "That same report puts the projected 2026 national burial rate at 31.6%"
+    },
+    {
+      "kind": "NFDA year",
+      "pages": [
+        "about.html"
+      ],
+      "before": "public cremation-rate headlines come from the NFDA 2025 Cremation &amp; Burial Report",
+      "after": "public cremation-rate headlines come from the NFDA 2026 Cremation &amp; Burial Report"
+    },
+    {
+      "kind": "grammar",
+      "pages": [
+        "burial-costs-alaska.html"
+      ],
+      "before": "a Alaska",
+      "after": "an Alaska"
+    },
+    {
+      "kind": "grammar",
+      "pages": [
+        "burial-costs-arkansas.html"
+      ],
+      "before": "a Arkansas",
+      "after": "an Arkansas"
+    },
+    {
+      "kind": "grammar",
+      "pages": [
+        "burial-costs-idaho.html"
+      ],
+      "before": "a Idaho",
+      "after": "an Idaho"
+    },
+    {
+      "kind": "grammar",
+      "pages": [
+        "cremation-costs-alabama.html",
+        "funeral-costs-alabama.html"
+      ],
+      "before": "a Alabama",
+      "after": "an Alabama"
+    },
+    {
+      "kind": "grammar",
+      "pages": [
+        "cremation-costs-arizona.html"
+      ],
+      "before": "a Arizona",
+      "after": "an Arizona"
+    },
+    {
+      "kind": "count",
+      "pages": [
+        "cheap-funeral-options.html"
+      ],
+      "before": "Here are 9 dignified budget options and the cuts worth making.",
+      "after": "Here are 6 dignified budget options and 6 ways to reduce traditional funeral costs."
+    },
+    {
+      "kind": "count",
+      "pages": [
+        "funeral-costs-rising-2026.html"
+      ],
+      "before": "plus 7 ways families can pay less.",
+      "after": "plus 5 ways families can manage rising costs."
+    }
+  ],
+  "inserts": [
+    {
+      "page": "funeral-costs-florida.html",
+      "id": "florida-vs-us",
+      "anchor": "<section class=\"fca-state-zip-bar\" data-state-abbr=\"FL\"",
+      "position": "before",
+      "html": "<section class=\"callout callout-info\" id=\"florida-vs-us\" aria-label=\"Florida vs. U.S. funeral costs\" style=\"overflow-wrap:anywhere;max-width:100%;margin:1.25rem 0;\">\n        <p style=\"margin:0 0 0.6em;\"><strong>Our estimates for a funeral in Florida are slightly below the national medians:</strong> $7,800 for a funeral with burial and $6,200 for a funeral with cremation, compared with the NFDA 2023 national medians of $8,300 and $6,280. Compare these figures with the <a href=\"/national-funeral-cost-index.html\">average cost of a funeral in the U.S.</a></p>\n        <div class=\"cost-table-wrap\" style=\"max-width:100%;overflow-x:auto;\">\n          <table class=\"cost-table\">\n            <caption>Florida vs. U.S. funeral costs</caption>\n            <thead><tr><th scope=\"col\">Service</th><th scope=\"col\">Florida (our 2026 estimate)</th><th scope=\"col\">U.S. (NFDA 2023 median)</th></tr></thead>\n            <tbody>\n              <tr><td data-label=\"Service\">Funeral with viewing and burial</td><td data-label=\"Florida (our 2026 estimate)\">$7,800</td><td data-label=\"U.S. (NFDA 2023 median)\">$8,300</td></tr>\n              <tr><td data-label=\"Service\">Funeral with viewing and cremation</td><td data-label=\"Florida (our 2026 estimate)\">$6,200</td><td data-label=\"U.S. (NFDA 2023 median)\">$6,280</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <p class=\"table-note\" style=\"margin:0.6em 0 0;\">Sources: our <a href=\"/national-funeral-cost-index.html\">National Funeral Cost Index</a> and the <a href=\"https://content.nfda.org/news/media-center/nfda-news-releases/id/8134/2023-nfda-general-price-list-study-shows-inflation-increasing-faster-than-the-cost-of-a-funeral\" target=\"_blank\" rel=\"noopener\">NFDA 2023 General Price List Study</a>. Cemetery costs are extra.</p>\n      </section>\n\n      "
+    },
+    {
+      "page": "funeral-costs-florida.html",
+      "id": "orlando-central-florida-prices",
+      "anchor": "<div class=\"state-grid\"><span class=\"state-card\"><span class=\"state-name\">Miami</span><span class=\"state-cost\">From $9,750</span></span><span class=\"state-card\"><span class=\"state-name\">Orlando</span><span class=\"state-cost\">From $8,580</span></span><span class=\"state-card\"><span class=\"state-name\">Tampa</span><span class=\"state-cost\">From $8,580</span></span><span class=\"state-card\"><span class=\"state-name\">Jacksonville</span><span class=\"state-cost\">From $8,190</span></span></div>",
+      "position": "after",
+      "html": "\n\n      <p id=\"orlando-central-florida-prices\"><strong>Orlando and Central Florida prices:</strong> Our estimate for a traditional funeral in Orlando starts at $8,580, the same starting estimate as Tampa and below Miami's $9,750. For individual services, the posted price list of <a href=\"https://cdn.newcomer.com/prod/price-lists/Orlando%20GPL.pdf\" target=\"_blank\" rel=\"noopener\">Newcomer Cremations, Funerals &amp; Receptions in Orlando</a> shows direct cremation at $1,445–$7,155 and immediate burial at $2,745–$10,635. In nearby Kissimmee, <a href=\"https://tributecenteronline.s3-accelerate.amazonaws.com/Offerings/GlobalPriceLists/059633c0-93f3-46d1-9f39-4a8f095a8753/generallocation_generalpricelist_Conrad%20&%20Thompson_final.pdf\" target=\"_blank\" rel=\"noopener\">Conrad &amp; Thompson Funeral Home</a> lists direct cremation at $1,995 and immediate burial at $2,995 when the family supplies the container or casket. These are individual provider examples; see our <a href=\"gpl-directory-florida.html\">Florida funeral home price directory</a> to compare more posted prices.</p>"
+    },
+    {
+      "page": "burial-costs-by-state.html",
+      "id": "burial-hub-florida-overview",
+      "anchor": "<h2 id=\"most-read\">Burial Pages Families Use Most</h2>\n      <p>Florida, Ohio, Pennsylvania, Tennessee and Georgia get the most burial searches on this site, and the veterans page answers the question we hear most about free graves:</p>\n      <ul><li><a href=\"burial-costs-florida.html\">Burial costs in Florida</a></li><li><a href=\"burial-costs-ohio.html\">Burial costs in Ohio</a></li><li><a href=\"burial-costs-pennsylvania.html\">Burial costs in Pennsylvania</a></li><li><a href=\"burial-costs-tennessee.html\">Burial costs in Tennessee</a></li><li><a href=\"burial-costs-georgia.html\">Burial costs in Georgia</a></li><li><a href=\"veteran-burial-benefits.html\">VA burial benefits for veterans</a></li></ul>",
+      "position": "after",
+      "html": "\n      <p id=\"burial-hub-florida-overview\">Compare burial and cremation together, including prices in Miami, Orlando, Tampa and Jacksonville, in our guide to <a href=\"/funeral-costs-florida.html\">funeral costs in Florida</a>.</p>"
+    },
+    {
+      "page": "cremation-costs-by-state.html",
+      "id": "cremation-hub-florida-overview",
+      "anchor": "<h2 id=\"most-read\">Where Readers Start with Cremation</h2>\n      <p>These are the cremation guides readers open most often, a good place to start if you are weighing cremation against burial or want the cheapest workable option:</p>\n      <ul><li><a href=\"cremation-costs-michigan.html\">Cremation costs in Michigan</a></li><li><a href=\"direct-cremation-cost.html\">What direct cremation costs</a></li><li><a href=\"cremation-vs-burial-cost.html\">Cremation vs. burial cost</a></li><li><a href=\"cremation-vs-burial-calculator.html\">Cremation vs. burial calculator</a></li></ul>",
+      "position": "after",
+      "html": "\n      <p id=\"cremation-hub-florida-overview\">Compare burial and cremation together, including prices in Miami, Orlando, Tampa and Jacksonville, in our guide to <a href=\"/funeral-costs-florida.html\">funeral costs in Florida</a>.</p>"
+    }
+  ],
+  "contentChanged": [
+    "about.html",
+    "author-paul-paradis.html",
+    "average-funeral-cost-2026.html",
+    "burial-costs-alaska.html",
+    "burial-costs-arkansas.html",
+    "burial-costs-by-state.html",
+    "burial-costs-idaho.html",
+    "cheap-funeral-options.html",
+    "cremation-costs-alabama.html",
+    "cremation-costs-arizona.html",
+    "cremation-costs-by-state.html",
+    "cremation-costs-california.html",
+    "cremation-costs-oklahoma.html",
+    "cremation-costs-tennessee.html",
+    "cremation-costs-utah.html",
+    "cremation-costs-washington-dc.html",
+    "editorial-standards.html",
+    "funeral-cost-index-pdf.html",
+    "funeral-cost-widget.html",
+    "funeral-costs-alabama.html",
+    "funeral-costs-florida.html",
+    "funeral-costs-rising-2026.html",
+    "funeral-costs-tennessee.html",
+    "index.html",
+    "methodology.html",
+    "national-funeral-cost-index.html",
+    "nfda-vs-funeral-cost-analyzer.html"
+  ],
+  "alignDates": [
+    "affiliate-disclosure.html",
+    "body-donation-guide.html",
+    "burial-costs-california.html",
+    "burial-insurance-seniors.html",
+    "burial-plot-cost.html",
+    "chat.html",
+    "cremation-costs-massachusetts.html",
+    "cremation-insurance-guide.html",
+    "funeral-costs-alabama.html",
+    "funeral-costs-alaska.html",
+    "funeral-costs-arkansas.html",
+    "funeral-costs-connecticut.html",
+    "funeral-costs-delaware.html",
+    "funeral-costs-hawaii.html",
+    "funeral-costs-idaho.html",
+    "funeral-costs-illinois.html",
+    "funeral-costs-indiana.html",
+    "funeral-costs-indianapolis.html",
+    "funeral-costs-iowa.html",
+    "funeral-costs-kansas.html",
+    "funeral-costs-kentucky.html",
+    "funeral-costs-louisiana.html",
+    "funeral-costs-maine.html",
+    "funeral-costs-maryland.html",
+    "funeral-costs-massachusetts.html",
+    "funeral-costs-minnesota.html",
+    "funeral-costs-montana.html",
+    "funeral-costs-nebraska.html",
+    "funeral-costs-nevada.html",
+    "funeral-costs-new-hampshire.html",
+    "funeral-costs-new-mexico.html",
+    "funeral-costs-new-york.html",
+    "funeral-costs-north-dakota.html",
+    "funeral-costs-ohio.html",
+    "funeral-costs-oklahoma.html",
+    "funeral-costs-oregon.html",
+    "funeral-costs-pennsylvania.html",
+    "funeral-costs-rhode-island.html",
+    "funeral-costs-south-carolina.html",
+    "funeral-costs-south-dakota.html",
+    "funeral-costs-texas.html",
+    "funeral-costs-utah.html",
+    "funeral-costs-vermont.html",
+    "funeral-costs-virginia.html",
+    "funeral-costs-washington-dc.html",
+    "funeral-costs-washington.html",
+    "funeral-costs-west-virginia.html",
+    "funeral-costs-wisconsin.html",
+    "funeral-costs-wyoming.html",
+    "funeral-insurance-guide.html",
+    "green-burial-options.html",
+    "privacy-policy.html",
+    "senior-benefits-and-end-of-life-planning.html"
+  ]
+}
