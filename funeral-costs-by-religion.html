@@ -961,6 +961,31 @@ img {
     padding-bottom: 96px;
   }
 }
+
+/* Religion page: faith jump links and comparison */
+.faith-jump {margin: 1.25rem 0 1.5rem; padding: 1rem; background: var(--warm-50); border: 1px solid var(--gold-200); border-radius: var(--radius-md); max-width: 100%; box-sizing: border-box;}
+.faith-jump .faith-jump-heading {font-weight: 700; color: var(--brown-800); margin: 0 0 .6rem;}
+.faith-jump ul {list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0;}
+.faith-jump li {margin: 0; padding: 0; max-width: 100%;}
+.faith-jump a {display: inline-block; padding: .4rem .75rem; background: #fff; border: 1px solid var(--gold-200); border-radius: 999px; color: var(--brown-800); font-size: .9rem; line-height: 1.3; text-decoration: none; font-weight: 600;}
+.faith-jump a:hover, .faith-jump a:focus-visible, .faith-compare a:hover, .faith-compare a:focus-visible {color: var(--brown-800); text-decoration: underline;}
+.guide-article h2[id] {scroll-margin-top: 120px;}
+.faith-compare-wrap {width: 100%; max-width: 100%; margin: 1.25rem 0 1.75rem; box-sizing: border-box;}
+.faith-compare {width: 100%; max-width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: .875rem; overflow-wrap: anywhere;}
+.faith-compare caption {text-align: left; font-weight: 600; color: var(--brown-800); margin-bottom: .5rem;}
+.faith-compare th, .faith-compare td {min-width: 0; padding: .6rem .5rem; text-align: left; vertical-align: top; white-space: normal; border-bottom: 1px solid var(--warm-200); box-sizing: border-box;}
+.faith-compare thead th {background: var(--warm-50); color: var(--brown-800);}
+.faith-compare thead th:first-child {width: 18%;}
+.faith-compare tbody td {color: var(--text-body);}
+@media (max-width: 640px) {
+  .faith-compare, .faith-compare tbody, .faith-compare tr, .faith-compare th, .faith-compare td {display: block; width: 100%;}
+  .faith-compare caption {display: block;}
+  .faith-compare thead {position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;}
+  .faith-compare thead th:first-child {width: auto;}
+  .faith-compare tbody tr {margin-bottom: .75rem; border: 1px solid var(--warm-200); border-radius: var(--radius-md); padding: .25rem 0; box-sizing: border-box;}
+  .faith-compare tbody th, .faith-compare td {border-bottom: 0; padding: .3rem .75rem;}
+  .faith-compare td::before {content: attr(data-label); display: block; font-size: .78rem; font-weight: 600; color: var(--brown-800);}
+}
 </style><link rel="stylesheet" href="style.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="style.css" /></noscript>
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Funeral Cost & Burial Expense Analyzer","url":"https://funeralcostanalyzer.com/","description":"Funeral costs by religion in 2026: planning ranges from $3,000 to $15,000 for Catholic, Protestant, Jewish, Muslim, Hindu, Buddhist, LDS and Sikh services."}
@@ -1029,7 +1054,8 @@ img {
     "headline":"Funeral Costs by Religion 2026: Catholic, Muslim, Jewish & More",
     "description": "Comprehensive guide to how religious traditions affect funeral costs in 2026, covering Catholic, Protestant, Jewish, Muslim, Hindu, Buddhist, LDS/Mormon, and Sikh funerals.",
     "datePublished": "2026-01-15",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-31",
+    "citation": ["https://content.nfda.org/Portals/0/12-8-2023--2023%20GPL%20Survey.pdf","https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/","https://www.sefaria.org/Deuteronomy.21.23","https://www.sefaria.org/Shulchan_Arukh%2C_Yoreh_De'ah.362.1","https://www.rabbinicalassembly.org/node/48744","https://www.ccarnet.org/ccar-responsa/57761/","https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453"],
     "author": {
       "@type": "Person",
       "name": "Paul Paradis",
@@ -1132,15 +1158,18 @@ img {
       <nav class="toc" aria-label="Table of contents">
         <p class="toc-heading">In This Guide</p>
         <ul class="toc-list">
-          <li><a href="#overview">Cost Overview by Religion</a></li>
-          <li><a href="#catholic">Catholic Funerals</a></li>
-          <li><a href="#protestant">Protestant Funerals</a></li>
-          <li><a href="#jewish">Jewish Funerals</a></li>
-          <li><a href="#muslim">Muslim Funerals</a></li>
-          <li><a href="#hindu">Hindu Funerals</a></li>
-          <li><a href="#buddhist">Buddhist Funerals</a></li>
-          <li><a href="#lds">LDS (Mormon) Funerals</a></li>
-          <li><a href="#sikh">Sikh Funerals</a></li>
+          <li><a href="#faith-comparison">How Funeral Services and Costs Differ by Faith</a></li>
+          <li><a href="#overview">Funeral Cost Ranges by Religion</a></li>
+          <li><a href="#catholic">Catholic Funeral Costs</a></li>
+          <li><a href="#protestant">Protestant Funeral Costs</a></li>
+          <li><a href="#church-funeral-fees">How much do churches charge for a funeral?</a></li>
+          <li><a href="#jewish">Jewish Funeral Costs</a></li>
+          <li><a href="#jewish-cremation">Jewish cremation: cost and what to know</a></li>
+          <li><a href="#muslim">Muslim Funeral Costs</a></li>
+          <li><a href="#hindu">Hindu Funeral Costs</a></li>
+          <li><a href="#buddhist">Buddhist Funeral Costs</a></li>
+          <li><a href="#lds">LDS (Mormon) Funeral Costs</a></li>
+          <li><a href="#sikh">Sikh Funeral Costs</a></li>
           <li><a href="#faq">Frequently Asked Questions</a></li>
         </ul>
       </nav>
@@ -1163,12 +1192,48 @@ img {
       <p class="guide-intro">
         Religious traditions shape nearly every aspect of a funeral -- from the timing of the service to the type of container used, from whether embalming is permitted to whether cremation is acceptable. These requirements directly affect cost. Some traditions call for simplicity that naturally reduces expenses, while others involve multi-day ceremonies with specific requirements that increase costs. This guide walks through eight major religious traditions, explaining how each one approaches death and burial and what the typical service includes. The dollar totals below are planning ranges, not official statistics. Where a national price is cited, it is an NFDA 2023 median (latest available), not a CANA figure and not a Consumer Price Index adjustment.
       </p>
+
+      <nav class="faith-jump" aria-label="Jump to a faith">
+        <p class="faith-jump-heading">Jump to a faith</p>
+        <ul>
+          <li><a href="#catholic">Catholic</a></li>
+          <li><a href="#protestant">Protestant</a></li>
+          <li><a href="#jewish">Jewish</a></li>
+          <li><a href="#muslim">Muslim</a></li>
+          <li><a href="#hindu">Hindu</a></li>
+          <li><a href="#buddhist">Buddhist</a></li>
+          <li><a href="#lds">LDS (Mormon)</a></li>
+          <li><a href="#sikh">Sikh</a></li>
+          <li><a href="#jewish-cremation">Jewish cremation</a></li>
+          <li><a href="#church-funeral-fees">Church fees</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="faith-comparison">How Funeral Services and Costs Differ by Faith</h2>
+      <p>The kind of service a faith holds, and whether it calls for burial or cremation, determines most of what a family pays. Practices can differ between congregations, so use this as a starting point for questions.</p>
+      <div class="faith-compare-wrap" style="width:100%;max-width:100%;min-width:0;overflow-x:auto;box-sizing:border-box;">
+        <table class="faith-compare" role="table">
+          <caption>Funeral customs and main cost drivers for eight faiths</caption>
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Faith</th><th role="columnheader" scope="col">Typical service style</th><th role="columnheader" scope="col">Burial vs. cremation</th><th role="columnheader" scope="col">Main cost drivers</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row"><a href="#catholic">Catholic</a></th><td role="cell" data-label="Typical service style">Vigil, funeral Mass, committal</td><td role="cell" data-label="Burial vs. cremation">Burial preferred; cremation allowed</td><td role="cell" data-label="Main cost drivers">Casket, Mass offerings, cemetery fees</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#protestant">Protestant</a></th><td role="cell" data-label="Typical service style">Church service or celebration of life</td><td role="cell" data-label="Burial vs. cremation">Both burial and cremation</td><td role="cell" data-label="Main cost drivers">Denomination, pastor, music, venue</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#jewish">Jewish</a></th><td role="cell" data-label="Typical service style">Brief rabbi-led service, then shiva</td><td role="cell" data-label="Burial vs. cremation">Prompt burial; views on cremation differ</td><td role="cell" data-label="Main cost drivers">Plain casket, rabbi, Jewish cemetery</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#muslim">Muslim</a></th><td role="cell" data-label="Typical service style">Washing, shrouding, janazah prayer</td><td role="cell" data-label="Burial vs. cremation">Burial; cremation not permitted</td><td role="cell" data-label="Main cost drivers">Cemetery plot, funeral home transfer</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#hindu">Hindu</a></th><td role="cell" data-label="Typical service style">Antyesti rites led by a pandit</td><td role="cell" data-label="Burial vs. cremation">Cremation is traditional</td><td role="cell" data-label="Main cost drivers">Pandit, cremation, handling of ashes</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#buddhist">Buddhist</a></th><td role="cell" data-label="Typical service style">Chanting and meditation with monks</td><td role="cell" data-label="Burial vs. cremation">Cremation in most traditions</td><td role="cell" data-label="Main cost drivers">Length of observances, temple offerings</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#lds">LDS (Mormon)</a></th><td role="cell" data-label="Typical service style">Ward meetinghouse service</td><td role="cell" data-label="Burial vs. cremation">Burial usually chosen</td><td role="cell" data-label="Main cost drivers">Casket, funeral home, cemetery</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><a href="#sikh">Sikh</a></th><td role="cell" data-label="Typical service style">Scripture reading and gurdwara prayers</td><td role="cell" data-label="Burial vs. cremation">Cremation is traditional</td><td role="cell" data-label="Main cost drivers">Cremation fee, transport of ashes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <p class="byline-callout">Paul Paradis, Founder &amp; Editor (Boston, MA), reviewed this faith-by-faith overview. Updated 2026-10-22.</p>
 
       <div class="methodology-note"><h3>How These Ranges Are Built</h3><p>The national anchors on this page are NFDA medians, not a formula that turns those medians into a faith average. The NFDA 2023 General Price List Study (latest available; NFDA's statistics page still cited these medians as of its September 29, 2025 update) reports $8,300 for a funeral with viewing and burial, excluding the cemetery plot, vault, and monument, and $6,280 for a funeral with viewing and cremation. The 2024 NFDA Cremation and Burial Report reprints the 2023 direct-cremation medians of $2,645 and $2,750 and the immediate-burial medians of $2,995 and $3,720. The tradition totals in the table are editorial planning ranges that were already printed on each faith page. They are not adjusted to 2026 with the Consumer Price Index, and they are not a blend of the CANA annual report. Rows for a Mass offering, a simple wood casket, a kafan, a pandit, temple clothing, or a cemetery plot are planning ranges named on the page, not prices from a published church survey. Reviewed 2026-10-24.</p></div>
 
       <!-- ====== Overview ====== -->
-      <h2 id="overview">Cost Overview by Religion</h2>
+      <h2 id="overview">Funeral Cost Ranges by Religion</h2>
       <div class="guide-table-wrapper">
         <table class="guide-table">
           <thead>
@@ -1195,7 +1260,7 @@ img {
       <p id="faith-range-note">Catholic $7,000 to $15,000, Jewish $5,000 to $12,000, Muslim $3,000 to $8,000, Hindu $3,000 to $10,000, Buddhist $3,000 to $12,000, and LDS $6,000 to $14,000 are planning ranges, not official statistics. Each of those six figures was already printed on its own tradition page, and this overview uses the same figure so the two pages do not disagree. None of them is a median from the NFDA 2023 General Price List Study (latest available; NFDA's statistics page still cited these medians as of its September 29, 2025 update), which does not publish costs by faith, and none is taken from a diocese, synagogue, mosque, temple, or church price survey. The burial-leaning ranges (Catholic, Jewish, and LDS) are an editorial bracket around the NFDA median of $8,300 for a funeral with viewing and burial, a median that excludes the cemetery plot, vault, and monument, plus the plot, casket, vault, or marker rows named in that section. The Muslim range starts near the NFDA immediate-burial medians of $2,995 with a family-supplied container and $3,720 with a funeral-home container, reprinted in the 2024 NFDA Cremation and Burial Report, and leaves room for the Islamic cemetery plot named below. The Hindu and Buddhist ranges start near the NFDA direct-cremation medians of $2,645 and $2,750 and can extend through the $6,280 median for a funeral with viewing and cremation, plus the priest, memorial, or multi-day rows named for that tradition. Adding every row in a section will not reproduce the planning range, because a funeral-home service charge overlaps other rows and a family does not buy every row. The dollar figures inside each section are planning ranges too, not surveyed prices. Protestant funerals stay at $5,000 to $14,000 and Sikh funerals stay at $3,000 to $7,000 on this overview only, bracketed the same way around the burial median or the cremation medians, and reviewed 2026-10-24.</p>
 
 
-      <h2 id="faith-guides">Full Funeral Cost Guides for Each Faith</h2>
+      <h2 id="faith-guides">Guides to Religious Funeral Costs by Faith</h2>
       <p>This page compares eight traditions side by side. Six of them also have a full guide of their own, with the rites in order, what each one usually costs, and the questions to ask a funeral home that has not served your community before. Protestant and Sikh funerals are covered in full on this page.</p>
       <div class="comparison-grid">
         <div class="comparison-card"><h3><a href="catholic-funeral-costs.html">Catholic Funeral Costs</a></h3><p>The vigil, the funeral Mass and the committal, usually with burial in a Catholic cemetery. Our planning range is $7,000 to $15,000, and the cemetery and casket choices explain most of that spread.</p><p><a href="catholic-funeral-costs.html"><strong>Read the Catholic guide &rarr;</strong></a></p></div>
@@ -1204,12 +1269,12 @@ img {
         <div class="comparison-card"><h3><a href="hindu-funeral-costs.html">Hindu Funeral Costs</a></h3><p>The antyesti rites, cremation and the memorial observances afterward. A Hindu funeral often costs $3,000 to $10,000.</p><p><a href="hindu-funeral-costs.html"><strong>Read the Hindu guide &rarr;</strong></a></p></div>
         <div class="comparison-card"><h3><a href="buddhist-funeral-costs.html">Buddhist Funeral Costs</a></h3><p>Chanting and meditation services, cremation in most traditions and memorial rites in the weeks after a death. A Buddhist funeral often costs $3,000 to $12,000.</p><p><a href="buddhist-funeral-costs.html"><strong>Read the Buddhist guide &rarr;</strong></a></p></div>
         <div class="comparison-card"><h3><a href="mormon-funeral-costs.html">LDS (Mormon) Funeral Costs</a></h3><p>Temple clothing, a service in the ward meetinghouse and, most often, burial. Our planning range is $6,000 to $14,000.</p><p><a href="mormon-funeral-costs.html"><strong>Read the LDS guide &rarr;</strong></a></p></div>
-        <div class="comparison-card"><h3><a href="#protestant">Protestant Funerals</a></h3><p>Customs and costs vary by denomination, and both burial and cremation are common. Our planning range is $5,000 to $14,000.</p><p><a href="#protestant"><strong>See the Protestant section &rarr;</strong></a></p></div>
-        <div class="comparison-card"><h3><a href="#sikh">Sikh Funerals</a></h3><p>Cremation is required, and the congregation often helps with the services. Our planning range is $3,000 to $7,000.</p><p><a href="#sikh"><strong>See the Sikh section &rarr;</strong></a></p></div>
+        <div class="comparison-card"><h3><a href="#protestant">Protestant Funeral Costs</a></h3><p>Customs and costs vary by denomination, and both burial and cremation are common. Our planning range is $5,000 to $14,000.</p><p><a href="#protestant"><strong>See the Protestant section &rarr;</strong></a></p></div>
+        <div class="comparison-card"><h3><a href="#sikh">Sikh Funeral Costs</a></h3><p>Cremation is required, and the congregation often helps with the services. Our planning range is $3,000 to $7,000.</p><p><a href="#sikh"><strong>See the Sikh section &rarr;</strong></a></p></div>
       </div>
 
       <!-- ====== Catholic ====== -->
-      <h2 id="catholic">Catholic Funerals</h2>
+      <h2 id="catholic">Catholic Funeral Costs</h2>
       <p>The Catholic funeral tradition is among the most structured, typically involving three distinct stages: the Vigil (wake), the Funeral Mass, and the Rite of Committal (burial). Each stage carries its own costs. <a href="catholic-funeral-costs.html">Read our complete Catholic funeral costs guide</a> for a detailed breakdown.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1228,7 +1293,7 @@ img {
       <p>Several diocesan cemeteries publish their prices, which puts the cemetery part of a Catholic burial on firmer footing than a planning range. We read these lists on December 10, 2026. <a href="https://cdn.f1connect.net/cdn/14993D-_Dw/gpl/Catholic%20Cemeteries%20of%20Columbus%20GPL.pdf" target="_blank" rel="noopener">Catholic Cemeteries of Columbus</a>, in Ohio, lists an adult grave with one burial right at $1,450 to $3,650 and a weekday casket interment at $1,700, effective January 1, 2026. <a href="https://dioceseofnashville.com/wp-content/uploads/2026/07/Pricing-10-1-2025-word.pdf" target="_blank" rel="noopener">Calvary Cemetery in Nashville</a> lists a single grave at $3,000 and the interment at $1,800, effective October 1, 2025. The <a href="https://cdom.org/wp-content/uploads/2026/07/PRICE-LIST-07-01-2026.pdf" target="_blank" rel="noopener">Catholic Diocese of Memphis</a> lists graves from $1,200 to $2,250 at Historic Calvary and $1,300 to $1,500 at All Saints, with a weekday interment of $1,300 or $1,400, effective July 1, 2026. <a href="https://www.mountolivet.net/" target="_blank" rel="noopener">Mount Olivet in Chattanooga</a> lists $1,950 for the grave and $1,950 for the interment, on a list it dates to August 1, 2021. Adding the grave to a weekday interment, those posted prices put the cemetery&rsquo;s share of a Catholic burial at about $2,500 to $5,350 before the vault and marker, which is consistent with the plot and opening ranges in the list above. Our <a href="burial-costs-ohio.html#columbus-plot-prices">Ohio</a> and <a href="burial-costs-tennessee.html#tennessee-plot-prices">Tennessee</a> burial guides set these prices beside the other cemeteries in each area.</p>
 
       <!-- ====== Protestant ====== -->
-      <h2 id="protestant">Protestant Funerals</h2>
+      <h2 id="protestant">Protestant Funeral Costs</h2>
       <p>Protestant funeral traditions vary enormously across denominations -- from high-church Anglican and Episcopal services that resemble Catholic rituals to informal evangelical celebrations of life. This diversity means costs range widely.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1243,8 +1308,12 @@ img {
       <h3>How Protestant Tradition Affects Cost</h3>
       <p>The wide range reflects denominational diversity. High-church traditions (Episcopal, Lutheran) tend toward formal services with higher costs. Evangelical and non-denominational churches often have simpler, less formal services. Many Protestant congregations provide significant volunteer support -- church members often organize meals, provide flowers, and handle logistics, which can substantially reduce costs. The acceptance of cremation across most Protestant denominations also provides a lower-cost option.</p>
 
+      <!-- ====== Church fees ====== -->
+      <h2 id="church-funeral-fees">How much do churches charge for a funeral?</h2>
+      <p><strong>Church charges vary widely from one congregation to another, and some churches waive them for members.</strong> A bill or request for offerings can include a church or sanctuary fee for opening and cleaning the building, an honorarium for the priest, pastor, or minister, and separate payments to an organist, singer, or other staff. Nonmembers are sometimes charged more than members. The total depends on the parish and the services chosen, so ask the parish or church office for its written funeral schedule, including which payments are voluntary, which are already included in the funeral home's bill, and whether help is available if money is tight. In the Catholic Church, <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html" target="_blank" rel="noopener">canon law (canon 1181)</a> says the poor must not be denied a proper funeral.</p>
+
       <!-- ====== Jewish ====== -->
-      <h2 id="jewish">Jewish Funerals</h2>
+      <h2 id="jewish">Jewish Funeral Costs</h2>
       <p>Jewish funeral traditions emphasize simplicity, equality in death, and prompt burial. These values naturally align with lower funeral costs, particularly in Orthodox practice. <a href="jewish-funeral-costs.html">Read our complete Jewish funeral costs guide</a> for detailed pricing and traditions.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1257,11 +1326,29 @@ img {
       </ul>
       <h3>Planning Range: $5,000 to $12,000</h3>
       <h3>How Jewish Tradition Affects Cost</h3>
-      <p>Jewish funeral traditions tend to reduce costs in several ways: the prohibition on embalming saves $500 to $1,000; the requirement for a simple casket avoids expensive casket upselling; and the emphasis on prompt burial eliminates extended viewings and multi-day events. However, Jewish cemetery plots can be expensive, particularly in major metropolitan areas. Conservative and Reform Judaism allow more flexibility, including cremation in some cases, which can further reduce costs. The chevra kadisha (burial society) often provides preparation services at minimal or no cost as a community mitzvah.</p>
+      <p>Jewish funeral traditions tend to reduce costs in several ways: the prohibition on embalming saves $500 to $1,000; the requirement for a simple casket avoids expensive casket upselling; and the emphasis on prompt burial eliminates extended viewings and multi-day events. However, Jewish cemetery plots can be expensive, particularly in major metropolitan areas. Some families choose cremation instead; see the <a href="#jewish-cremation">Jewish cremation section</a> for how the movements differ and what each option involves. The chevra kadisha (burial society) often provides preparation services at minimal or no cost as a community mitzvah.</p>
 
+
+      <!-- ====== Jewish cremation ====== -->
+      <h2 id="jewish-cremation">Jewish cremation: cost and what to know</h2>
+      <p><strong>The price of a Jewish cremation depends mainly on how much ceremony you choose, not on a separate "Jewish" rate.</strong> The <a href="https://content.nfda.org/Portals/0/12-8-2023--2023%20GPL%20Survey.pdf" target="_blank" rel="noopener">NFDA 2023 General Price List Study</a> puts the national median for a funeral with viewing and cremation at $6,280, compared with $8,300 for a funeral with viewing and burial. These are prices across all U.S. funeral homes and are not specific to Jewish providers.</p>
+      <h3>Is Cremation Allowed in Judaism?</h3>
+      <p>Jewish tradition generally favors a prompt burial in the ground. The Torah's instruction to bury the dead on the same day (<a href="https://www.sefaria.org/Deuteronomy.21.23" target="_blank" rel="noopener">Deuteronomy 21:23</a>) is the basis for that urgency. Each movement approaches cremation differently:</p>
+      <ul>
+        <li><strong>Orthodox:</strong> Follows traditional Jewish law, which requires burial in the earth as set out in the <a href="https://www.sefaria.org/Shulchan_Arukh%2C_Yoreh_De'ah.362.1" target="_blank" rel="noopener">Shulchan Arukh (Yoreh De'ah 362)</a>. Orthodox funeral homes and cemeteries generally decline to arrange cremation.</li>
+        <li><strong>Conservative:</strong> Discourages cremation. The <a href="https://www.rabbinicalassembly.org/node/48744" target="_blank" rel="noopener">Rabbinical Assembly's 1986 responsum on cremation</a> addresses the movement's position, and some Conservative rabbis and cemeteries decline to take part.</li>
+        <li><strong>Reform:</strong> More accepting, although burial is still the traditional preference. The <a href="https://www.ccarnet.org/ccar-responsa/57761/" target="_blank" rel="noopener">Central Conference of American Rabbis</a> considers cremation a legitimate choice for Reform Jews, and individual rabbis decide whether to officiate.</li>
+      </ul>
+      <h3>Jewish Funeral Home vs. Direct Cremation Provider</h3>
+      <ul>
+        <li><strong>Jewish funeral home:</strong> Expect the higher end of cremation pricing if you add a funeral service, a rabbi, use of a chapel, or tahara beforehand. Ask each home whether it will arrange cremation at all, and coordinate with the rabbi before signing. If you arrange extra rituals, the estimates in our Jewish section above are $200 to $500 for tahara and $200 to $500 for the rabbi. For comparison with a traditional burial, our planning range for a Jewish funeral is $5,000 to $12,000.</li>
+        <li><strong>Direct cremation provider:</strong> This option covers cremation without a ceremony beforehand; request an itemized quote to see the full charge. The provider returns the cremated remains, and the family can hold a separate memorial with a rabbi. See our <a href="direct-cremation-cost.html">direct cremation cost guide</a> for more detail.</li>
+      </ul>
+      <p>Either route may add the cost of an urn and a place for the ashes. Before paying a deposit, confirm with the Jewish cemetery you want to use that it accepts cremated remains. Under the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-453" target="_blank" rel="noopener">FTC Funeral Rule</a>, funeral homes must offer an alternative container for direct cremation, so you do not have to buy a full-size casket.</p>
+      <p>Across the country, the <a href="https://www.nfda.org/new-nfda-2026-report-americans-are-radically-redefining-end-of-life-traditions-as-cremation-rates-soar-past-64/" target="_blank" rel="noopener">NFDA 2026 Cremation &amp; Burial Report</a> projects that 64.3% of U.S. final dispositions in 2026 will be cremations and 29.2% will be burials, a burial figure also listed on the <a href="https://www.nfda.org/media-center/" target="_blank" rel="noopener">NFDA Media Center statistics page</a>. Those national projections do not describe Jewish families specifically.</p>
 
       <!-- ====== Muslim ====== -->
-      <h2 id="muslim">Muslim Funerals</h2>
+      <h2 id="muslim">Muslim Funeral Costs</h2>
       <p>Islamic funeral traditions are among the most cost-effective, emphasizing simplicity, speed, and the return of the body to the earth. The community plays a central role in preparation and support. <a href="muslim-funeral-costs.html">Read our complete Muslim funeral costs guide</a> for detailed pricing and Islamic traditions.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1277,7 +1364,7 @@ img {
       <p>Muslim funeral traditions significantly reduce costs: no embalming, no expensive casket (shroud burial where permitted), simple markers, and strong community volunteer support. The primary costs are the cemetery plot, grave opening, and any required container. In communities with established Islamic cemeteries, costs can be even lower. Many mosques maintain funeral funds supported by community donations (zakat) that can help families in need.</p>
 
       <!-- ====== Hindu ====== -->
-      <h2 id="hindu">Hindu Funerals</h2>
+      <h2 id="hindu">Hindu Funeral Costs</h2>
       <p>Hinduism requires cremation, viewing it as the release of the soul (atman) from the physical body. Traditional Hindu funeral rites (antyesti) follow a structured series of ceremonies. <a href="hindu-funeral-costs.html">Read our complete Hindu funeral and cremation costs guide</a> for detailed pricing.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1293,7 +1380,7 @@ img {
       <p>The requirement for cremation rather than burial typically reduces costs by eliminating cemetery plots, caskets, and vault fees. The emphasis on family participation in preparation also reduces professional service costs. However, some families spend more on multi-day mourning observances and priest services. Transporting ashes to India for immersion in the Ganges is an additional expense some families choose to incur.</p>
 
       <!-- ====== Buddhist ====== -->
-      <h2 id="buddhist">Buddhist Funerals</h2>
+      <h2 id="buddhist">Buddhist Funeral Costs</h2>
       <p>Buddhist funeral traditions vary significantly by cultural background -- Thai, Japanese, Chinese, Tibetan, and Western Buddhist practices can look quite different. However, most share common principles of impermanence, compassion, and simplicity. <a href="buddhist-funeral-costs.html">Read our complete Buddhist funeral costs guide</a> for detailed pricing by tradition.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1308,7 +1395,7 @@ img {
       <p>Buddhist funerals can range widely in cost depending on cultural tradition and the extent of observances. Japanese Buddhist funerals can be among the most expensive due to elaborate multi-day ceremonies, while Thai and Western Buddhist services tend to be simpler. The preference for cremation generally keeps costs lower than burial-centered traditions. Temple communities often provide significant volunteer support.</p>
 
       <!-- ====== LDS ====== -->
-      <h2 id="lds">LDS (Mormon) Funerals</h2>
+      <h2 id="lds">LDS (Mormon) Funeral Costs</h2>
       <p>The Church of Jesus Christ of Latter-day Saints has specific funeral guidelines that reflect the faith's beliefs about the Plan of Salvation and the resurrection. While the Church discourages cremation, it is not prohibited. <a href="mormon-funeral-costs.html">Read our complete LDS/Mormon funeral costs guide</a> for detailed pricing and traditions.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1325,7 +1412,7 @@ img {
       <p>LDS funerals benefit from significant community support: the church building is provided free for the service, the bishop and speakers serve without charge, and the Relief Society typically provides the post-funeral meal. This community support can save $1,000 to $3,000 compared to equivalent services at a non-church venue. However, the strong preference for traditional burial (with casket, embalming, and cemetery plot) keeps overall costs higher than religions that practice cremation. The Church welfare program can also provide financial assistance to members in need.</p>
 
       <!-- ====== Sikh ====== -->
-      <h2 id="sikh">Sikh Funerals</h2>
+      <h2 id="sikh">Sikh Funeral Costs</h2>
       <p>Sikh funeral traditions (Antam Sanskar) center on cremation and the belief that death is a natural stage in the soul's passage. Sikh funerals emphasize community, simplicity, and the reading of scripture.</p>
       <h3>Typical Service Elements</h3>
       <ul>
@@ -1468,5 +1555,21 @@ img {
   });
 })();
 </script>
+<style id="faith-compare-mobile">
+.faith-jump a:hover, .faith-jump a:focus-visible, table.faith-compare a:hover, table.faith-compare a:focus-visible {color: #432818; text-decoration: underline;}
+@media (max-width: 600px) {
+ html body main article .faith-compare-wrap {display:block;width:100% !important;max-width:100% !important;min-width:0 !important;overflow-x:auto;box-sizing:border-box !important;}
+ html body main article table.faith-compare,
+ html body main article table.faith-compare tbody,
+ html body main article table.faith-compare tbody tr,
+ html body main article table.faith-compare tbody th,
+ html body main article table.faith-compare tbody td,
+ html body main article table.faith-compare caption {
+   display:block !important;width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;white-space:normal !important;overflow-wrap:anywhere;
+ }
+ html body main article table.faith-compare thead {display:none !important;}
+ html body main article table.faith-compare tbody td::before {content:attr(data-label);display:block;font-weight:600;}
+}
+</style>
 </body>
 </html>
