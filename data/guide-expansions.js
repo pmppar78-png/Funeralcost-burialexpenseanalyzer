@@ -12,7 +12,7 @@ const SSA = 'https://www.ssa.gov/forms/ssa-8.html';
 function src(label) {
   label = label.replace(/<\/a>/g, '</a> (checked October 22, 2026)');
   label = label.replace('Revised Uniform Anatomical Gift Act (2006)', 'Revised Uniform Anatomical Gift Act (2006) (checked October 22, 2026)');
-  return `<p class="source-note"><strong>Sources for this section:</strong> ${label} Educational only, and the forms, fees, and eligibility named in those sources should be confirmed with the agency or a licensed professional before anyone relies on this section.</p>`;
+  return `<p class="source-note"><strong>Sources for this section:</strong> ${label} Educational only, and the forms, fees, and eligibility named in those sources should be confirmed with the agency or a licensed professional before anyone relies on this section.</p>` + (label.includes('Carrier rate cards were not re-pulled for this section.') ? "<ul class='source-list review-source-record'><li>Burial insurance section (reviewed October 22, 2026)</li></ul>" : '');
 }
 
 const expansions = {
@@ -256,7 +256,7 @@ ${src(`<a href="${NFDA}" target="_blank" rel="noopener">NFDA 2023 GPL medians</a
 <h3>Free look and lapse</h3>
 <p>State insurance law gives a free-look window, often 10 to 30 days, during which you can cancel for a refund. The number of days is on the policy cover and in your state's insurance department brochure, not in a national statute we can quote as one figure. If you miss a premium later, ask about the grace period before you assume the policy died. Reinstatement may require new health questions you can no longer pass.</p>
 <p>The National Association of Insurance Commissioners publishes consumer guides on life insurance. Start at <a href="https://content.naic.org/consumer.htm" target="_blank" rel="noopener">naic.org/consumer</a> and use your state insurance department's complaint form if a seller will not give you the graded-benefit terms in writing.</p>
-${src(`<a href="${NFDA}" target="_blank" rel="noopener">NFDA 2023 medians</a>; <a href="https://content.naic.org/consumer.htm" target="_blank" rel="noopener">NAIC consumer information</a>. Premium examples in the $80 illustration are arithmetic, not a carrier quote. Reviewed October 22, 2026; carrier rate cards were not re-pulled for this section.`)}
+${src(`<a href="${NFDA}" target="_blank" rel="noopener">NFDA 2023 medians</a>; <a href="https://content.naic.org/consumer.htm" target="_blank" rel="noopener">NAIC consumer information</a>. Premium examples in the $80 illustration are arithmetic, not a carrier quote. Carrier rate cards were not re-pulled for this section.`)}
 `,
 
   'cremation-insurance-guide.html': `

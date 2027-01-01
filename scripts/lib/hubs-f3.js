@@ -47,7 +47,7 @@ function cremationRules(states) {
           </tbody>
         </table>
       </div>
-      <p class="muted">Citations as published on each state&rsquo;s cremation page on this site; a waiver, an infectious-disease case or a medical examiner hold can change the timing. Compiled from those state pages in October 2026.</p>`;
+      <p class="muted">Citations as published on each state&rsquo;s cremation page on this site; a waiver, an infectious-disease case or a medical examiner hold can change the timing. Compiled from those state pages.</p><ul class="source-list review-source-record"><li>Cremation waiting-period state pages (compiled October 2026)</li></ul>`;
 }
 
 function burialSummary(st) {
