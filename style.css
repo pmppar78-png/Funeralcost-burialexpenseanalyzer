@@ -5915,3 +5915,12 @@ figure.data-chart img.chart-narrow {
   border-color: #432818;
   color: #fff;
 }
+
+/* These pages needed the binder link only in the phone menu.
+   Keep their existing desktop navigation and preserve the homepage link. */
+@media (min-width: 769px) {
+  #site-nav:not(:has(> a.nav-link[href="#calculator"])) > .nav-link--binder,
+  #chat-nav > .nav-link--binder {
+    display: none;
+  }
+}
