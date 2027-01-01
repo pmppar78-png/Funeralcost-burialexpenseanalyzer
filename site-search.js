@@ -60,7 +60,7 @@
     { t: 'Funeral costs by state', u: '/funeral-costs-by-state.html' },
     { t: 'Cremation costs by state', u: '/cremation-costs-by-state.html' },
     { t: 'Burial costs by state', u: '/burial-costs-by-state.html' },
-    { t: '2026 National Funeral Cost Index', u: '/national-funeral-cost-index.html' }
+    { t: 'National Funeral Cost Index', u: '/national-funeral-cost-index.html' }
   ];
 
   function norm(s) {
