@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="442" viewBox="0 0 360 442" role="img" aria-labelledby="t d">
-<title id="t">Burial Costs in South Dakota (2026)</title>
-<desc id="d">Horizontal bar chart of Burial Costs in South Dakota (2026). Funeral service $6,400; Cemetery plot $2,800; Casket $1,920; Burial vault / liner $1,120; Opening &amp; closing grave $1,400; Headstone / marker $1,500; Embalming $640.</desc>
+<title id="t">Burial Costs in South Dakota (2026 estimates)</title>
+<desc id="d">Horizontal bar chart of Burial Costs in South Dakota (2026 estimates). Funeral service $6,400; Cemetery plot $2,800; Casket $1,920; Burial vault / liner $1,120; Opening &amp; closing grave $1,400; Headstone / marker $1,500; Embalming $640.</desc>
 <rect width="360" height="442" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
 <text x="16" y="26" font-size="16" font-weight="700">Burial Costs in South Dakota</text>
-<text x="16" y="48" font-size="16" font-weight="700">(2026)</text>
+<text x="16" y="48" font-size="16" font-weight="700">(2026 estimates)</text>
 <text x="16" y="76">Funeral service</text><text x="344" y="76" text-anchor="end" font-weight="600">$6,400</text><rect x="16" y="82" width="328" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="128">Cemetery plot</text><text x="344" y="128" text-anchor="end" font-weight="600">$2,800</text><rect x="16" y="134" width="144" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="180">Casket</text><text x="344" y="180" text-anchor="end" font-weight="600">$1,920</text><rect x="16" y="186" width="98" height="16" rx="3" fill="#8a6d3b"/>

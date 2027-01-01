@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="390" viewBox="0 0 360 390" role="img" aria-labelledby="t d">
-<title id="t">Alaska Funeral Cost Averages (2026)</title>
-<desc id="d">Horizontal bar chart of Alaska Funeral Cost Averages (2026). Traditional funeral with burial $9,800; Funeral with cremation $7,200; Direct cremation $2,800; Cemetery / burial plot $4,500; Embalming $980; Casket $2,940.</desc>
+<title id="t">Alaska Funeral Cost Averages (2026 estimates)</title>
+<desc id="d">Horizontal bar chart of Alaska Funeral Cost Averages (2026 estimates). Traditional funeral with burial $9,800; Funeral with cremation $7,200; Direct cremation $2,800; Cemetery / burial plot $4,500; Embalming $980; Casket $2,940.</desc>
 <rect width="360" height="390" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
 <text x="16" y="26" font-size="16" font-weight="700">Alaska Funeral Cost Averages</text>
-<text x="16" y="48" font-size="16" font-weight="700">(2026)</text>
+<text x="16" y="48" font-size="16" font-weight="700">(2026 estimates)</text>
 <text x="16" y="76">Traditional funeral with bu…</text><text x="344" y="76" text-anchor="end" font-weight="600">$9,800</text><rect x="16" y="82" width="328" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="128">Funeral with cremation</text><text x="344" y="128" text-anchor="end" font-weight="600">$7,200</text><rect x="16" y="134" width="241" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="180">Direct cremation</text><text x="344" y="180" text-anchor="end" font-weight="600">$2,800</text><rect x="16" y="186" width="94" height="16" rx="3" fill="#8a6d3b"/>

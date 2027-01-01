@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="304" viewBox="0 0 680 304" role="img" aria-labelledby="t d">
-<title id="t">Funeral Costs by Religion (2026): What Each Tradition Costs</title>
-<desc id="d">Range chart of Funeral Costs by Religion (2026): What Each Tradition Costs. Catholic $7,000 to $15,000; Protestant $5,000 to $14,000; Jewish $5,000 to $12,000; Muslim $3,000 to $8,000; Hindu $3,000 to $10,000; Buddhist $3,000 to $12,000; LDS (Mormon) $6,000 to $14,000; Sikh $3,000 to $7,000.</desc>
+<title id="t">Funeral Costs by Religion (2026 estimates): What Each Tradition Costs</title>
+<desc id="d">Range chart of Funeral Costs by Religion (2026 estimates): What Each Tradition Costs. Catholic $7,000 to $15,000; Protestant $5,000 to $14,000; Jewish $5,000 to $12,000; Muslim $3,000 to $8,000; Hindu $3,000 to $10,000; Buddhist $3,000 to $12,000; LDS (Mormon) $6,000 to $14,000; Sikh $3,000 to $7,000.</desc>
 <rect width="680" height="304" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="13" fill="#2b2b2b">
-<text x="16" y="28" font-size="16" font-weight="700">Funeral Costs by Religion (2026): What Each Tradition Costs</text>
+<text x="16" y="28" font-size="16" font-weight="700">Funeral Costs by Religion (2026 estimates): What Each Tradition Costs</text>
 <line x1="230" y1="48" x2="230" y2="292" stroke="#bbbbbb"/>
 <text x="222" y="67" text-anchor="end">Catholic</text><rect x="230" y="57" width="304" height="12" rx="3" fill="#efe7db"/><rect x="372" y="53" width="162" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="67" text-anchor="end">$7,000–$15,000</text>
 <text x="222" y="97" text-anchor="end">Protestant</text><rect x="230" y="87" width="304" height="12" rx="3" fill="#efe7db"/><rect x="331" y="83" width="183" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="97" text-anchor="end">$5,000–$14,000</text>

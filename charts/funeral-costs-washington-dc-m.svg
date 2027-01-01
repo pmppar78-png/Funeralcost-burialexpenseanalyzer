@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="442" viewBox="0 0 360 442" role="img" aria-labelledby="t d">
-<title id="t">Washington DC Funeral Cost Averages (2026)</title>
-<desc id="d">Horizontal bar chart of Washington DC Funeral Cost Averages (2026). Traditional funeral $8,200; Funeral with cremation $6,400; Direct cremation $1,900; Cemetery plot $4,000; Embalming $820; Casket $2,460; Burial vault / liner $1,600.</desc>
+<title id="t">Washington DC Funeral Cost Averages (2026 estimates)</title>
+<desc id="d">Horizontal bar chart of Washington DC Funeral Cost Averages (2026 estimates). Traditional funeral $8,200; Funeral with cremation $6,400; Direct cremation $1,900; Cemetery plot $4,000; Embalming $820; Casket $2,460; Burial vault / liner $1,600.</desc>
 <rect width="360" height="442" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
 <text x="16" y="26" font-size="16" font-weight="700">Washington DC Funeral Cost</text>
-<text x="16" y="48" font-size="16" font-weight="700">Averages (2026)</text>
+<text x="16" y="48" font-size="16" font-weight="700">Averages (2026 estimates)</text>
 <text x="16" y="76">Traditional funeral</text><text x="344" y="76" text-anchor="end" font-weight="600">$8,200</text><rect x="16" y="82" width="328" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="128">Funeral with cremation</text><text x="344" y="128" text-anchor="end" font-weight="600">$6,400</text><rect x="16" y="134" width="256" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="180">Direct cremation</text><text x="344" y="180" text-anchor="end" font-weight="600">$1,900</text><rect x="16" y="186" width="76" height="16" rx="3" fill="#8a6d3b"/>
