@@ -2403,7 +2403,7 @@ a:hover {
   border-radius: 50%;
   background: var(--gold-100);
   border: 1px solid var(--gold-200);
-  color: var(--gold-600);
+  color: #856331;
   font-size: 0.8rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -5898,4 +5898,20 @@ figure.data-chart img.chart-narrow {
 #estLowerCostBox .fca-lower-cost-link { white-space: nowrap; }
 @media (max-width: 420px) {
   #estLowerCostBox .fca-lower-cost-link { white-space: normal; }
+}
+
+/* $24 Planning Binder in the shared navigation */
+.site-nav .nav-link--binder,
+.chat-page-nav .nav-link--binder {
+  background: #5c3a1e;
+  color: #fffdf9;
+  font-weight: 700;
+  border: 1px solid #5c3a1e;
+  white-space: nowrap;
+}
+.site-nav .nav-link--binder:hover, .site-nav .nav-link--binder:focus,
+.chat-page-nav .nav-link--binder:hover, .chat-page-nav .nav-link--binder:focus {
+  background: #432818;
+  border-color: #432818;
+  color: #fff;
 }
