@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="2678" viewBox="0 0 360 2678" role="img" aria-labelledby="t d">
-<title id="t">2026 National Funeral Cost Index Report</title>
-<desc id="d">Horizontal bar chart of 2026 National Funeral Cost Index traditional funeral averages for 50 states, from Hawaii at $11,000 to Mississippi at $5,900.</desc>
+<title id="t">National Funeral Cost Index Report (2027 Edition)</title>
+<desc id="d">Horizontal bar chart of traditional funeral averages from our 2026 state estimates for 50 states, from Hawaii at $11,000 to Mississippi at $5,900.</desc>
 <rect width="360" height="2678" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
-<text x="16" y="26" font-size="16" font-weight="700">2026 National Funeral Cost Index</text>
-<text x="16" y="48" font-size="16" font-weight="700">Report</text>
+<text x="16" y="26" font-size="16" font-weight="700">National Funeral Cost Index</text>
+<text x="16" y="48" font-size="16" font-weight="700">Report (2027 Edition)</text>
 <text x="16" y="76">Hawaii</text><text x="344" y="76" text-anchor="end" font-weight="600">$11,000</text><rect x="16" y="82" width="328" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="128">New York</text><text x="344" y="128" text-anchor="end" font-weight="600">$10,800</text><rect x="16" y="134" width="322" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="180">California</text><text x="344" y="180" text-anchor="end" font-weight="600">$10,600</text><rect x="16" y="186" width="316" height="16" rx="3" fill="#8a6d3b"/>
