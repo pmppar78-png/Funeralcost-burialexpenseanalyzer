@@ -626,7 +626,7 @@ function relatedGuides(exclude) {
     {h:'funeral-price-comparison.html',t:'How to Compare Funeral Prices (Step-by-Step)'},
     {h:'funeral-insurance-guide.html',t:'Funeral Insurance Guide'},
     {h:'prepaid-funeral-plans-comparison.html',t:'Prepaid Funeral Plans Compared'},
-    {h:'national-funeral-cost-index.html',t:'2026 National Funeral Cost Index'},
+    {h:'national-funeral-cost-index.html',t:'National Funeral Cost Index'},
     {h:'funeral-payment-assistance.html',t:'Payment Assistance Programs'},
     {h:'what-to-do-when-someone-dies.html',t:'What to Do When Someone Dies'},
     {h:'ftc-funeral-rule-guide.html',t:'FTC Funeral Rule — Your Consumer Rights'},
@@ -1225,7 +1225,7 @@ ${header()}
 
       ${ctaBanner()}
 
-      <div class="callout callout-info"><strong>Compare All 50 States</strong> See how ${s.name} funeral costs compare to the national average and all other states in our <a href="national-funeral-cost-index.html">2026 National Funeral Cost Index</a>.</div>
+      <div class="callout callout-info"><strong>Compare All 50 States</strong> See how ${s.name} funeral costs compare to the national average and all other states in our <a href="national-funeral-cost-index.html">National Funeral Cost Index</a>.</div>
 
       <h2 id="faq">Frequently Asked Questions</h2>
       ${faq.map(q => `<details class="faq-item"><summary>${q.q}</summary><div class="faq-answer"><p>${q.a}</p></div></details>`).join('\n      ')}
@@ -2976,7 +2976,7 @@ ${header()}
       <h2 id="core">Core Pages &amp; Tools</h2>
       <ul class="sitemap-list">
         <li><a href="/">Home — Funeral Cost Calculator</a></li>
-        <li><a href="national-funeral-cost-index.html">2026 National Funeral Cost Index</a></li>
+        <li><a href="national-funeral-cost-index.html">National Funeral Cost Index</a></li>
         <li><a href="funeral-costs-by-state.html">Funeral Costs by State — All 50 States</a></li>
         <li><a href="cremation-costs-by-state.html">Cremation Costs by State</a></li>
         <li><a href="burial-costs-by-state.html">Burial Costs by State</a></li>

@@ -110,7 +110,7 @@ function run(OUT, states, metros) {
     }
     if (T.includes('c')) h = h.replace(/<h3>Calculate Your Funeral Costs[^<]*<\/h3>/, `<h3>Calculate ${label} Funeral Costs With the Free Tools</h3>`);
     if (st && T.includes('C')) h = h.replace(/<h3>Calculate Your Funeral Costs[^<]*<\/h3>\s*<p>Use our free calculator to estimate funeral costs in your area, compare cremation vs\. burial prices, and find ways to lower costs\.<\/p>/, ctaIntro(s));
-    if (st && T.includes('K') && !h.includes('-highest of the ')) h = h.replace(/(2026 National Funeral Cost Index<\/a>\.)(<\/div>)/, (a, x, y) => x + rankLine(s, states) + y);
+    if (st && T.includes('K') && !h.includes('-highest of the ')) h = h.replace(/(National Funeral Cost Index<\/a>\.)(<\/div>)/, (a, x, y) => x + rankLine(s, states) + y);
     if (st && T.includes('N')) h = h.replace('<td>Cremation followed by a separate memorial service</td>', `<td>Cremation followed by a separate memorial service; ${s.cr} of ${s.name} deaths now end in cremation</td>`);
     if (st && T.includes('N')) h = h.replace('<td>Full service with viewing, ceremony, and burial</td>', `<td>Full service with viewing, ceremony, and burial, ${natNote(s)}</td>`);
     if (st && T.includes('P')) h = h.replace(`<caption>Most Affordable Funeral Options in ${s.name}</caption>`, `<caption>Most Affordable Funeral Options in ${s.name}, from ${$(s.dc)} to ${$(s.f)}</caption>`);
