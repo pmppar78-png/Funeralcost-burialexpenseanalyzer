@@ -82,7 +82,28 @@ function run(root = path.resolve(__dirname, '..')) {
     }
     return [...found.values()].sort((a,b)=>a.index-b.index);
   }
+  // Own page-level bylines now use a dateless 2027 edition label.
+  // Select only those byline elements; never change source or body text dates.
+  const editionRe = new RegExp([
+    String.raw`<span class="article-meta-item">\s*<span class="article-meta-value">2027 Edition</span>\s*</span>`,
+    String.raw`<p class="(?:article-byline[^"]*|small muted page-last-updated|report-date|index-hero-meta|small muted|byline-callout)"[^>]*>(?:(?!</p>)[\s\S])*?2027 Edition`,
+    '<div class="guide-disclaimer">\s*<p>\s*2027 Edition'
+  ].join('|'));
+  function hasEdition(h) { return editionRe.test(h); }
+  function recordedDate(f,h) {
+    const found=[];
+    const meta=h.match(/<meta name="last-modified" content="(\d{4}-\d{2}-\d{2})"/);
+    if(meta)found.push(meta[1]);
+    for(const m of h.matchAll(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/g))found.push(m[1]);
+    if(!found.length)throw new Error('Missing recorded machine date: '+f);
+    return found.sort().pop();
+  }
+
   function visibleDate(f,h) {
+    if (hasEdition(h) && !matches(h,f).length) {
+      if (f === 'burial-plot-cost.html') return recordedDate(f,h);
+      return recordedDate(f,h);
+    }
     if (f === 'burial-plot-cost.html') {
       const m=h.match(/<span class="article-meta-label">Updated:<\/span>\s*<span class="article-meta-value">(\d{4}-\d{2}-\d{2})<\/span>/);
       if (!m) throw new Error('Missing visible update date: '+f);
@@ -108,7 +129,9 @@ function run(root = path.resolve(__dirname, '..')) {
       else replacement=replacement.replace(m[1],/^\d{4}-/.test(m[1])?today:long(today));
       h=h.slice(0,m.index)+replacement+h.slice(m.index+m[0].length);
     }
-    if (!ms.length) {
+    if (!ms.length && hasEdition(h)) {
+      // Keep the dateless edition label; do not insert a dated update line.
+    } else if (!ms.length) {
       if (f==='national-funeral-cost-index.html') {
         h=h.replace(/(<p class="index-hero-meta">Published January 2026 &middot; )(?:Last updated|Updated) [^<&]+(&middot;)/,(m,a,b)=>a+'Last updated '+tm+' '+b);
         h=h.replace(/<\/svg> Updated \d{4}-\d{2}-\d{2}(\s*<\/span>)/,(m,a)=> '</svg> Updated '+today+a);
@@ -171,6 +194,8 @@ function run(root = path.resolve(__dirname, '..')) {
 
   for (const [f,d] of Object.entries(dates)) {
     let h=get(f);
+    // Preserve existing truthful machine dates on dateless edition pages.
+    if (hasEdition(h) && !cfg.contentChanged.includes(f)) continue;
     // Keep all update dates synchronized and never move them backward.
     h=h.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
       (all,a,body,c)=>a+body.replace(/("dateModified"\s*:\s*")([^"]+)(")/g,(m,x,old,y)=>x+d+y)+c);
