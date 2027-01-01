@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="368" viewBox="0 0 360 368" role="img" aria-labelledby="t d">
-<title id="t">Washington DC Burial Costs (2026 estimates)</title>
-<desc id="d">Horizontal bar chart of Washington DC Burial Costs (2026 estimates). Funeral service (with casket) $8,023; Cemetery plot $5,239; Casket included above ($0 extra); Burial vault / liner $1,204; Opening &amp; closing grave $2,084; Embalming $750.</desc>
+<title id="t">Washington DC Burial Costs (published figures)</title>
+<desc id="d">Horizontal bar chart of Washington DC Burial Costs (published figures). Funeral service (with casket) $8,023; Cemetery plot $5,239; Casket included above ($0 extra); Burial vault / liner $1,204; Opening &amp; closing grave $2,084; Embalming $750.</desc>
 <rect width="360" height="368" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
-<text x="16" y="26" font-size="14.5" font-weight="700">Washington DC Burial Costs (2026 estimates)</text>
+<text x="16" y="26" font-size="14" font-weight="700">Washington DC Burial Costs (published figures)</text>
 <text x="16" y="54">Funeral service (with caske…</text><text x="344" y="54" text-anchor="end" font-weight="600">$8,023</text><rect x="16" y="60" width="328" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="106">Cemetery plot</text><text x="344" y="106" text-anchor="end" font-weight="600">$5,239</text><rect x="16" y="112" width="214" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="158">Casket</text><text x="344" y="158" text-anchor="end" font-weight="600">Included</text><rect x="16" y="164" width="0" height="16" rx="3" fill="#8a6d3b"/>
