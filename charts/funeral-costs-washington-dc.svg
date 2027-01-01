@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="274" viewBox="0 0 680 274" role="img" aria-labelledby="t d">
 <title id="t">Washington DC Funeral Cost Averages (2026 estimates)</title>
-<desc id="d">Horizontal bar chart of Washington DC Funeral Cost Averages (2026 estimates). Traditional funeral $8,200; Funeral with cremation $6,400; Direct cremation $1,900; Cemetery plot $4,000; Embalming $820; Casket $2,460; Burial vault / liner $1,600.</desc>
+<desc id="d">Horizontal bar chart of Washington DC Funeral Cost Averages (2026 estimates). Traditional funeral $8,023; Funeral with cremation $6,103; Direct cremation $1,945; Cemetery plot $5,239; Embalming $750; Casket included in the $8,023; Burial vault / liner $1,204.</desc>
 <rect width="680" height="274" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="13" fill="#2b2b2b">
 <text x="16" y="28" font-size="16" font-weight="700">Washington DC Funeral Cost Averages (2026 estimates)</text>
 <line x1="230" y1="48" x2="230" y2="262" stroke="#bbbbbb"/>
-<text x="222" y="67" text-anchor="end">Traditional funeral</text><rect x="230" y="53" width="304" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="67" text-anchor="end">$8,200</text>
-<text x="222" y="97" text-anchor="end">Funeral with cremation</text><rect x="230" y="83" width="237" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="97" text-anchor="end">$6,400</text>
-<text x="222" y="127" text-anchor="end">Direct cremation</text><rect x="230" y="113" width="70" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="127" text-anchor="end">$1,900</text>
-<text x="222" y="157" text-anchor="end">Cemetery plot</text><rect x="230" y="143" width="148" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="157" text-anchor="end">$4,000</text>
-<text x="222" y="187" text-anchor="end">Embalming</text><rect x="230" y="173" width="30" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="187" text-anchor="end">$820</text>
-<text x="222" y="217" text-anchor="end">Casket</text><rect x="230" y="203" width="91" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="217" text-anchor="end">$2,460</text>
-<text x="222" y="247" text-anchor="end">Burial vault / liner</text><rect x="230" y="233" width="59" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="247" text-anchor="end">$1,600</text>
+<text x="222" y="67" text-anchor="end">Traditional funeral</text><rect x="230" y="53" width="304" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="67" text-anchor="end">$8,023</text>
+<text x="222" y="97" text-anchor="end">Funeral with cremation</text><rect x="230" y="83" width="231" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="97" text-anchor="end">$6,103</text>
+<text x="222" y="127" text-anchor="end">Direct cremation</text><rect x="230" y="113" width="74" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="127" text-anchor="end">$1,945</text>
+<text x="222" y="157" text-anchor="end">Cemetery plot</text><rect x="230" y="143" width="199" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="157" text-anchor="end">$5,239</text>
+<text x="222" y="187" text-anchor="end">Embalming</text><rect x="230" y="173" width="28" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="187" text-anchor="end">$750</text>
+<text x="222" y="217" text-anchor="end">Casket</text><rect x="230" y="203" width="0" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="217" text-anchor="end">Included</text>
+<text x="222" y="247" text-anchor="end">Burial vault / liner</text><rect x="230" y="233" width="46" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="247" text-anchor="end">$1,204</text>
 </g>
 </svg>

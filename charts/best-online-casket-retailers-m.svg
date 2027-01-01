@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="442" viewBox="0 0 360 442" role="img" aria-labelledby="t d">
 <title id="t">Best Online Casket Retailers (2027 Edition): Prices Compared</title>
-<desc id="d">Range chart of Best Online Casket Retailers (2027 Edition): Prices Compared. Titan Casket $799 to $4,999; Costco $949 to $3,999; Walmart $699 to $5,499; Amazon $599 to $6,999; Overnight Caskets $849 to $5,499; Best Price Caskets $549 to $4,999; Batesville Direct $1,299 to $8,999.</desc>
+<desc id="d">Range chart of Best Online Casket Retailers (2027 Edition): Prices Compared. Titan Casket $799 to $4,999; Costco $949 to $3,999; Walmart $699 to $5,499; Amazon $599 to $6,999; Overnight Caskets $849 to $5,499; Best Price Caskets $549 to $4,999; Batesville (via funeral homes) $1,299 to $8,999.</desc>
 <rect width="360" height="442" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
 <text x="16" y="26" font-size="16" font-weight="700">Best Online Casket Retailers</text>
@@ -11,7 +11,7 @@
 <text x="16" y="232">Amazon</text><text x="344" y="232" text-anchor="end" font-weight="600">$599–$6,999</text><rect x="16" y="242" width="328" height="12" rx="3" fill="#efe7db"/><rect x="38" y="238" width="233" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="284">Overnight Caskets</text><text x="344" y="284" text-anchor="end" font-weight="600">$849–$5,499</text><rect x="16" y="294" width="328" height="12" rx="3" fill="#efe7db"/><rect x="47" y="290" width="169" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="336">Best Price Caskets</text><text x="344" y="336" text-anchor="end" font-weight="600">$549–$4,999</text><rect x="16" y="346" width="328" height="12" rx="3" fill="#efe7db"/><rect x="36" y="342" width="162" height="16" rx="3" fill="#8a6d3b"/>
-<text x="16" y="388">Batesville Direct</text><text x="344" y="388" text-anchor="end" font-weight="600">$1,299–$8,999</text><rect x="16" y="398" width="328" height="12" rx="3" fill="#efe7db"/><rect x="63" y="394" width="281" height="16" rx="3" fill="#8a6d3b"/>
+<text x="16" y="388">Batesville (via funeral homes)</text><text x="344" y="388" text-anchor="end" font-weight="600">$1,299–$8,999</text><rect x="16" y="398" width="328" height="12" rx="3" fill="#efe7db"/><rect x="63" y="394" width="281" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="438" font-size="11" fill="#6b5a4a">$0</text><text x="344" y="438" font-size="11" fill="#6b5a4a" text-anchor="end">$8,999</text>
 </g>
 </svg>
