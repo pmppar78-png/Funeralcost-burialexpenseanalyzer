@@ -5924,3 +5924,268 @@ figure.data-chart img.chart-narrow {
     display: none;
   }
 }
+
+/* Keep every table column and jump link inside the available width. */
+@media screen {
+  .table-scroll,
+  .cost-table-wrap,
+  .guide-table-wrapper,
+  .idx27-scroll {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  html body table {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  html body table th,
+  html body table td,
+  html body table th *,
+  html body table td * {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+  }
+
+  html body table caption {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+
+  html body .fca-sticky-jump {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  html body .fca-sticky-jump a {
+    flex: 0 1 auto !important;
+    white-space: normal !important;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+
+  html body textarea.embed-code-textarea {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  html body .idx27-scroll table.idx27-t {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  html body .idx27-scroll table.idx27-t th,
+  html body .idx27-scroll table.idx27-t td {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media screen and (min-width: 481px) {
+  html body table:not(.cmp-table) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  html body table :is(th, td),
+  html body .index-full-table thead th,
+  html body .index-full-table tbody td {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    box-sizing: border-box;
+  }
+
+  html body table thead th,
+  html body .index-full-table thead th {
+    white-space: normal !important;
+    letter-spacing: 0;
+    vertical-align: bottom;
+  }
+
+  html body .idx27-scroll table.idx27-t {
+    display: table;
+    width: 100%;
+    min-width: 0;
+  }
+
+  html body .idx27-scroll table.idx27-t th,
+  html body .idx27-scroll table.idx27-t td {
+    width: auto;
+    position: static;
+    box-shadow: none;
+    padding: 0.4rem 0.3rem;
+  }
+
+  /* Ten columns cannot remain readable as one row; show labeled fields instead. */
+  html body .idx27-scroll table.idx27-t.idx27-2s {
+    display: block;
+  }
+  html body .idx27-scroll table.idx27-t.idx27-2s thead {
+    display: none;
+  }
+  html body .idx27-scroll table.idx27-t.idx27-2s tbody {
+    display: block;
+    width: 100%;
+  }
+  html body .idx27-scroll table.idx27-t.idx27-2s tbody tr {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid var(--border-card, #e4d9cc);
+    border-radius: 0;
+  }
+  html body .idx27-scroll table.idx27-t.idx27-2s tbody td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  html body .idx27-scroll table.idx27-t.idx27-2s tbody td[data-label]::before {
+    content: attr(data-label) !important;
+    display: block !important;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--brown-700, #4a2c17);
+    margin-bottom: 0.15rem;
+  }
+  html body .idx27-hint {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #average-cost-of-funeral-answer,
+  #average-cost-of-funeral-answer *,
+  .table-scroll,
+  .table-scroll *,
+  .cost-table-wrap,
+  .cost-table-wrap *,
+  .guide-table-wrapper,
+  .guide-table-wrapper * {
+    box-sizing: border-box;
+  }
+
+  html body .idx27-scroll {
+    overflow-x: visible;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  html body .idx27-scroll table.idx27-t,
+  html body .idx27-scroll table.idx27-t tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  html body .idx27-scroll table.idx27-t caption {
+    display: block;
+    width: 100%;
+  }
+  html body .idx27-scroll table.idx27-t thead {
+    display: none;
+  }
+  html body .idx27-scroll table.idx27-t tbody tr {
+    display: block;
+    width: 100%;
+    margin: 0 0 0.75rem;
+    padding: 0.55rem 0.7rem;
+    box-sizing: border-box;
+    border: 1px solid var(--border-card, #e4d9cc);
+    border-radius: 8px;
+    background: var(--bg-card, #fff);
+  }
+  html body .idx27-scroll table.idx27-t tbody td {
+    display: block;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.35rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--warm-150, #eee);
+    text-align: left;
+    box-shadow: none;
+    background: transparent;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  html body .idx27-scroll table.idx27-t tbody td:last-child {
+    border-bottom: 0;
+  }
+  html body .idx27-scroll table.idx27-t tbody td[data-label]::before {
+    content: attr(data-label) !important;
+    display: block !important;
+    font-weight: 600;
+    color: var(--brown-700, #4a2c17);
+    text-align: left;
+    margin-bottom: 0.15rem;
+  }
+  html body .idx27-hint {
+    display: none;
+  }
+  html body table.cmp-table thead th.cmp-m {
+    left: auto;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  html body .fca-sticky-jump {
+    position: static !important;
+    gap: 0.3rem;
+    padding: 0.45rem;
+  }
+  html body .fca-sticky-jump a {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+}
+@media screen {
+  html body .idx27-scroll table.idx27-t.idx27-2s tbody td {
+    text-align: left !important;
+  }
+  html body .idx27-scroll table.idx27-t.idx27-2s tbody td * {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+  html body .embed-code-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  html body .embed-code-wrap > .embed-copy-btn {
+    position: static;
+    order: -1;
+    align-self: flex-end;
+    margin-bottom: 0.4rem;
+    background: #7d5c2e;
+    color: #fff;
+  }
+}
