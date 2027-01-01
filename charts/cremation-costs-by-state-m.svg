@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="2656" viewBox="0 0 360 2656" role="img" aria-labelledby="t d">
-<title id="t">Cremation Costs by State (2026)</title>
-<desc id="d">Horizontal bar chart of Cremation Costs by State (2026) with 50 bars, from Mississippi at $1,400 to Hawaii at $3,000.</desc>
+<title id="t">Cremation Costs by State (2026 estimates)</title>
+<desc id="d">Horizontal bar chart of Cremation Costs by State (2026 estimates) with 50 bars, from Mississippi at $1,400 to Hawaii at $3,000.</desc>
 <rect width="360" height="2656" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
-<text x="16" y="26" font-size="16" font-weight="700">Cremation Costs by State (2026)</text>
+<text x="16" y="26" font-size="15.5" font-weight="700">Cremation Costs by State (2026 estimates)</text>
 <text x="16" y="54">Alabama</text><text x="344" y="54" text-anchor="end" font-weight="600">$1,800</text><rect x="16" y="60" width="197" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="106">Alaska</text><text x="344" y="106" text-anchor="end" font-weight="600">$2,800</text><rect x="16" y="112" width="306" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="158">Arizona</text><text x="344" y="158" text-anchor="end" font-weight="600">$1,600</text><rect x="16" y="164" width="175" height="16" rx="3" fill="#8a6d3b"/>

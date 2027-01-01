@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="494" viewBox="0 0 360 494" role="img" aria-labelledby="t d">
-<title id="t">Funeral Costs by Religion (2026): What Each Tradition Costs</title>
-<desc id="d">Range chart of Funeral Costs by Religion (2026): What Each Tradition Costs. Catholic $7,000 to $15,000; Protestant $5,000 to $14,000; Jewish $5,000 to $12,000; Muslim $3,000 to $8,000; Hindu $3,000 to $10,000; Buddhist $3,000 to $12,000; LDS (Mormon) $6,000 to $14,000; Sikh $3,000 to $7,000.</desc>
+<title id="t">Funeral Costs by Religion (2026 estimates): What Each Tradition Costs</title>
+<desc id="d">Range chart of Funeral Costs by Religion (2026 estimates): What Each Tradition Costs. Catholic $7,000 to $15,000; Protestant $5,000 to $14,000; Jewish $5,000 to $12,000; Muslim $3,000 to $8,000; Hindu $3,000 to $10,000; Buddhist $3,000 to $12,000; LDS (Mormon) $6,000 to $14,000; Sikh $3,000 to $7,000.</desc>
 <rect width="360" height="494" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#2b2b2b">
-<text x="16" y="26" font-size="16" font-weight="700">Funeral Costs by Religion (2026):</text>
-<text x="16" y="48" font-size="16" font-weight="700">What Each Tradition Costs</text>
+<text x="16" y="26" font-size="16" font-weight="700">Funeral Costs by Religion</text>
+<text x="16" y="48" font-size="15" font-weight="700">(2026 estimates): What Each Tradition Costs</text>
 <text x="16" y="76">Catholic</text><text x="344" y="76" text-anchor="end" font-weight="600">$7,000–$15,000</text><rect x="16" y="86" width="328" height="12" rx="3" fill="#efe7db"/><rect x="169" y="82" width="175" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="128">Protestant</text><text x="344" y="128" text-anchor="end" font-weight="600">$5,000–$14,000</text><rect x="16" y="138" width="328" height="12" rx="3" fill="#efe7db"/><rect x="125" y="134" width="197" height="16" rx="3" fill="#8a6d3b"/>
 <text x="16" y="180">Jewish</text><text x="344" y="180" text-anchor="end" font-weight="600">$5,000–$12,000</text><rect x="16" y="190" width="328" height="12" rx="3" fill="#efe7db"/><rect x="125" y="186" width="153" height="16" rx="3" fill="#8a6d3b"/>

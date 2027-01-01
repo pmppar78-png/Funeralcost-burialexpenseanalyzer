@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="1564" viewBox="0 0 680 1564" role="img" aria-labelledby="t d">
-<title id="t">Burial Costs by State (2026)</title>
-<desc id="d">Horizontal bar chart of Burial Costs by State (2026) with 50 bars, from Mississippi at $5,900 to Hawaii at $11,000.</desc>
+<title id="t">Burial Costs by State (2026 estimates)</title>
+<desc id="d">Horizontal bar chart of Burial Costs by State (2026 estimates) with 50 bars, from Mississippi at $5,900 to Hawaii at $11,000.</desc>
 <rect width="680" height="1564" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="13" fill="#2b2b2b">
-<text x="16" y="28" font-size="16" font-weight="700">Burial Costs by State (2026)</text>
+<text x="16" y="28" font-size="16" font-weight="700">Burial Costs by State (2026 estimates)</text>
 <line x1="230" y1="48" x2="230" y2="1552" stroke="#bbbbbb"/>
 <text x="222" y="67" text-anchor="end">Alabama</text><rect x="230" y="53" width="177" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="67" text-anchor="end">$6,400</text>
 <text x="222" y="97" text-anchor="end">Alaska</text><rect x="230" y="83" width="271" height="20" rx="3" fill="#8a6d3b"/><text x="668" y="97" text-anchor="end">$9,800</text>
