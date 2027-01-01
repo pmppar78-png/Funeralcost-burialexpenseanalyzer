@@ -299,7 +299,7 @@ ${src(`<a href="${NFDA}" target="_blank" rel="noopener">NFDA 2023 medians</a>; <
 <h2 id="four-weekends">Four weekends, and a correction about the will statistic</h2>
 <p>The end-of-life checklist above is the full file: legal papers, money, and funeral wishes. The <a href="planning-checklist.html">funeral planning checklist</a> is the first 48 hours after a death. The <a href="funeral-planning-checklist-printable.html">printable checklist</a> is the packet to carry to a funeral home. Use this page in advance. Use those two when the time is short or when you want paper.</p>
 <p>An earlier version of this page said that only 34 percent of American adults have a will and that fewer than 30 percent have an advance directive. We could not tie those percentages to a Census Bureau or other official series when we reviewed the page. Treat them as discarded. The action does not depend on them. A will, beneficiary forms, a durable power of attorney, and a health care proxy are worth signing because of what they do, not because of a share of the population.</p>
-<p class="source-note">Source review record: Statistics review for this guide (reviewed October 22, 2026).</p>
+<ul class="source-list review-source-record"><li>Statistics review for this guide (reviewed October 22, 2026)</li></ul>
 <h3>Weekend one: people</h3>
 <p>Name one health care proxy and one backup. Name one person for finances and say whether that is the same person. Tell both of them. A document they do not know about is a document the hospital will not wait for. If you have minor children, name a guardian in the will even if the will does nothing else. That is the clause that matters most for a young parent, and it is described on the <a href="estate-planning-costs.html">estate-planning cost guide</a>.</p>
 <h3>Weekend two: forms that override the will</h3>
@@ -333,28 +333,28 @@ const more = {
 <p>Flowers are not a line in the NFDA 2023 General Price List Study. That study's $8,300 median for a viewing and burial leaves florists out, which is why this flower guide will not invent a national arrangement price. The bill you can audit is the shop's invoice and the funeral home's statement. If both charge for the same spray, you are paying twice, and the second charge is the one to question before you sign.</p>
 <p>Cremation changes the order, not the manners. A family that chose direct cremation may still want flowers at a memorial a week later, in a church, a park, or a living room. Tell the shop the venue and whether there is a casket. A casket spray sent to a memorial with an urn is the wrong object. A basket or a standing piece fits. If the family asked for donations to a named charity, the card can name the charity and the shop does not need to deliver anything.</p>
 <p>Keep the shop's written description, the delivery time, and the card copy. Those three lines are what you compare when a second relative offers to handle the flowers. The national funeral medians cited here are from the NFDA 2023 release, and the ordering steps are practice rather than a price quote.</p>
-<p class="source-note">Source review record: NFDA 2023 release and flower-ordering steps (reviewed October 22, 2026).</p>
+<ul class="source-list review-source-record"><li>NFDA 2023 release and flower-ordering steps (reviewed October 22, 2026)</li></ul>
 `,
   'crowdfunding-funeral-costs.html': `
 <h2 id="after-launch">The week after you publish the funeral fundraiser</h2>
 <p>The first update should be short: what has come in, what the funeral home still needs in writing, and whether the plan is still direct cremation or has changed. People who gave money are owed that, and a silent page looks abandoned. Do not post the General Price List in full if it shows account numbers or a relative's phone. A sentence is enough: the home's written total, labeled as a quote, with the NFDA 2023 direct-cremation median of $2,645 (family-supplied container, latest available) labeled as national context rather than as your bill.</p>
 <p>Withdrawals should match the purpose you wrote. Rent, a headstone, and a relative's airfare are different promises. If you change the purpose, say so on the page the same day. The person whose name is on the bank account is the one a donor will ask. Give that person the funeral contract and the platform's payout receipt, and keep both with the estate papers.</p>
 <p>If a donor asks whether the gift is deductible, do not guess. A gift to a family is not the same thing as a gift to a charity. IRS Publication 525 is the discussion to hand them, and a tax preparer is the person who applies it. This crowdfunding guide does not quote a platform fee. The live GoFundMe pricing page is the fee schedule it points to, and the link's check date is given in the source entry below.</p>
-<p class="source-note">Source review record: GoFundMe pricing page (checked October 22, 2026).</p>
+<ul class="source-list review-source-record"><li>GoFundMe pricing page (checked October 22, 2026)</li></ul>
 `,
   'pet-cremation-costs.html': `
 <h2 id="pet-records">The record to keep after a pet is cremated</h2>
 <p>When the ashes come home, ask for the crematory's name, the date, and the weight that was on the estimate. Staple that note to the clinic invoice. If you later believe the ashes are not your animal's, that pair of papers is what a veterinary board or a small-claims court will ask to see. The AVMA pages linked from this guide discuss identification and carcass disposal. They do not publish a price. This pet-cremation guide still will not print a national dollar range, because no official price survey is its source.</p>
 <p>If more than one pet dies, or a pet dies while you are also arranging a person's funeral, keep the invoices separate. A human funeral board does not license a veterinary crematory, and the FTC Funeral Rule's duties on caskets and price lists do not cross over to a clinic. You can still ask the clinic for an itemized estimate before you agree to a paw print, a clay mold, or an upgraded urn. Decline any line you did not request, and have the clinic email the revised total.</p>
 <p>A memorial at home can be a photograph and the urn. It does not need a funeral-home chapel, and it does not need to happen the day the ashes return. If you want a marker in a pet cemetery, get the cemetery's rule on outside markers in writing.</p>
-<p class="source-note">Source review record: Pet cemetery outside-marker request (reviewed October 22, 2026).</p>
+<ul class="source-list review-source-record"><li>Pet cemetery outside-marker request (reviewed October 22, 2026)</li></ul>
 `,
   'funeral-planning-for-parents.html': `
 <h2 id="two-homes">Comparing two homes while a parent can still read the list</h2>
 <p>The useful visit is the one your parent attends, even by speakerphone. Ask each funeral home to email the General Price List. Federal rules require a home to tell you prices and to hand over that list. Sit together and circle only the lines they want: transfer, a direct cremation, or a viewing. Write the total in the folder beside the NFDA 2023 medians so a package price has something honest next to it. Those medians remain $8,300 for a viewing and burial, $6,280 for a viewing and cremation, and $2,645 or $2,750 for direct cremation, latest available. They are national figures, not a quote for your parent's city.</p>
 <p>Decide who may change the plan later. The health care agent is not always the person who will pay. The person who will sign the funeral contract should be the one who heard the prices. Tell siblings the date of the call and send them both lists. A parent who has named a church and a song has done the part that is hard to guess. The price comparison can be repeated in a year if they move.</p>
 <p>This parent-planning guide does not estimate a lawyer's fee for the will. The estate-planning cost page explains why a national fee is not printed here. What you can finish without that fee is the folder, the two price lists, and the names of who calls whom.</p>
-<p class="source-note">Source review record: Parent-planning folder, price-list and contact steps (reviewed October 22, 2026).</p>
+<ul class="source-list review-source-record"><li>Parent-planning folder, price-list and contact steps (reviewed October 22, 2026)</li></ul>
 `
 };
 
