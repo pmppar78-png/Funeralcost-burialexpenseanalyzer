@@ -196,9 +196,7 @@ function run(root = path.resolve(__dirname, '..')) {
     let h=get(f);
     // Preserve existing truthful machine dates on dateless edition pages.
     if (hasEdition(h) && !cfg.contentChanged.includes(f)) continue;
-    // Keep all update dates synchronized and never move them backward.
-    h=h.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
-      (all,a,body,c)=>a+body.replace(/("dateModified"\s*:\s*")([^"]+)(")/g,(m,x,old,y)=>x+d+y)+c);
+    // Keep JSON-LD datePublished and dateModified exactly as recorded on main.
     {
       h=h.replace(/(<meta name="last-modified" content=")[^"]+(")/,(m,x,y)=>x+d+y);
     }
