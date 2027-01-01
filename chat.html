@@ -1070,6 +1070,24 @@ a:hover {
       color: var(--brown-800);
     }
 
+    @media (min-width: 769px) {
+      nav#chat-nav > a.nav-link--binder { display: none; }
+    }
+
+    #chat-nav .nav-link--binder {
+      background: #5c3a1e;
+      color: #fffdf9;
+      font-weight: 700;
+      border: 1px solid #5c3a1e;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+    #chat-nav .nav-link--binder:hover, #chat-nav .nav-link--binder:focus {
+      background: #432818;
+      border-color: #432818;
+      color: #fff;
+    }
+
     .chat-page-nav .nav-link.active {
       background: var(--gold-50);
       color: var(--brown-800);
@@ -1232,6 +1250,7 @@ a:hover {
       <a href="/#payment-help" class="nav-link">Payment Help</a>
       <a href="chat.html" class="nav-link active" aria-current="page">AI Guide</a>
       <a href="/#faq" class="nav-link">FAQ</a>
+      <a href="funeral-planning-binder.html" class="nav-link nav-link--binder">$24 Planning Binder</a>
       <a href="/#contact" class="nav-link">Contact</a>
     </nav>
   </header>
