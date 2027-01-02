@@ -249,3 +249,9 @@
   document.querySelectorAll('#estButton,#calc-button,.calculator-button').forEach(function(b){
     b.addEventListener('click',function(){
       gtag('event','calculator_use',{calculator_id:this.id||'calculator',page_path:location.pathname});
+    });
+  });
+})();
+  </script>
+</body>
+</html>
